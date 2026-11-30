@@ -231,7 +231,7 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Legacy | `workspace-context` | `1.0.2` | Legacy workspace identity, stack, structure, terminology, and principles | Reference-only, legacy | low / none |
 | Research | `marketing-web-research` | `0.1.002` | Customer-configurable company and professional-profile research with separate action receipts | Manual-only | high / file read, file write, web search, external connector |
 | Research | `research-brief` | `1.0.0` | Drafts a self-contained decision-led brief without executing research | Bounded candidate | low / file read |
-| Sales and marketing | `investor-lead-gen` | `1.6.0` | Investor research, one-to-one first emails, one follow-up, reply hand-over, investor database and weekly learning loop | Manual-only | high / file read, file write, web search, external connector |
+| Sales and marketing | `investor-lead-gen` | `1.6.1` | Investor research, one-to-one first emails, one follow-up, reply hand-over, investor database and weekly learning loop | Manual-only | high / file read, file write, web search, external connector |
 | Sales and marketing | `marketing-lead-generation` | `1.0.1` | Customer prospect research, buying-relevant evidence cards, qualification, observed-route verification and review queue | Manual-only | high / file read, file write, web search, external connector |
 | Sales and marketing | `marketing-one-to-one-outreach` | `1.0.1` | Human, need-led customer email, exact-payload approval, reply stops, human hand-over and bounded learning | Manual-only | high / file read, file write, external connector |
 | Sales and marketing | `social-media-ops` | `1.0.1` | Official-API posting with read-back, weekly AI answer visibility and hiring signals, and third-party tool vetting, with bundled stdlib tools | Manual-only | high / file read, file write, web search, external connector, interpreter |
@@ -241,7 +241,7 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Development | `web-interface-guidelines` | `1.0.0` | Review web UI against the pinned local Vercel snapshot. | Reference-only | medium / file read |
 | Development | `ui-design-engineering` | `1.0.0` | Improve UI craft, input feedback, purposeful motion, gesture continuity and mobile details. | Bounded candidate | medium / file read, file write, interpreter, web search |
 | Development | `flow-of-work` | `0.5.0` | Keep workers and leads moving through one priority- and dependency-ordered work list, with blockers routed and evidence recorded. | Manual-only | medium / file read, file write |
-| Development | `folder-structure` | `0.9.1` | Route project files from one approved structure definition and guide verified, owner-approved adoption. | Manual-only | medium / file read, file write, interpreter |
+| Development | `folder-structure` | `0.11.0` | Route project files from one approved structure definition and guide verified, owner-approved adoption. | Manual-only | medium / file read, file write, interpreter |
 | Development | `gsd-core` | `1.0.0` | Use persistent phase artifacts and bounded context to plan, execute or resume GSD Core work. | Bounded candidate | medium / file read, file write, interpreter, web search |
 | Development | `hyperframes` | `1.0.0` | Author and locally render deterministic HTML video compositions and motion graphics. | Bounded candidate | medium / file read, file write, interpreter, web search |
 | Development | `visual-design-production` | `1.0.0` | Design and inspect branded or editorial graphics, posters, social assets and campaign compositions | Bounded candidate | medium / file read, file write, interpreter |
@@ -449,7 +449,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `folder-structure`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"folder-structure","path":"skills/development/folder-structure.SKILL.md","posture":"manual-only","review_fingerprint":"f5bb53bff8213e06f1471358759e1f14efc7e7d4115ca1acf216b1a4c19f3243","risk_level":"medium","trust_tier":"unvetted","version":"0.9.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"folder-structure","path":"skills/development/folder-structure.SKILL.md","posture":"manual-only","review_fingerprint":"623c2117962fea1abf83934a0d6c0b0f5f8c8a1d04af4730491738f244bd5add","risk_level":"medium","trust_tier":"unvetted","version":"0.11.0"} -->
 
 - **Manifest:** [folder-structure.SKILL.md](../skills/development/folder-structure.SKILL.md)
 - **Function:** Route files from one project-owned structure definition and describe an owner-approved, hash-verified migration.
@@ -1302,7 +1302,7 @@ systems, regions and approvals stay outside this public repository.
 
 ### `investor-lead-gen`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external"],"category":"sales-and-marketing","legacy":false,"name":"investor-lead-gen","path":"skills/sales-and-marketing/investor-lead-gen.SKILL.md","posture":"manual-only","review_fingerprint":"e28dda8603324e3e90227611334c3489eafebe1b7991707d507dd2493a6fb622","risk_level":"high","trust_tier":"unvetted","version":"1.6.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external"],"category":"sales-and-marketing","legacy":false,"name":"investor-lead-gen","path":"skills/sales-and-marketing/investor-lead-gen.SKILL.md","posture":"manual-only","review_fingerprint":"0b6161d4cbea86b851f4cd697fdea9623ce3a51fccaf6296f60a5c96bf944d97","risk_level":"high","trust_tier":"unvetted","version":"1.6.1"} -->
 
 - **Manifest:** [investor-lead-gen.SKILL.md](../skills/sales-and-marketing/investor-lead-gen.SKILL.md)
 - **Function:** Run investor lead generation for an early-stage round: research funds and their decision makers from the funds' own pages, record minimums, competitor conflicts and pitch routes, write one plain first email per person with a deck built for that investor, follow up once, hand replies to the people who take meetings, keep a portable investor database and a dated learning log, and refresh both weekly.
