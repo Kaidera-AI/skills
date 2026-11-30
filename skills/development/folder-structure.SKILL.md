@@ -1,6 +1,6 @@
 ---
 name: folder-structure
-version: 0.9.1
+version: 0.11.0
 description: Define one project file layout, route new work to its home, and migrate existing files
   through an approved, verified table.
 kaidera:
@@ -12,17 +12,17 @@ kaidera:
     - tool:file_write
     - tool:code_interpreter
   allowed_domains: []
-  content_hash: 2c1082c727cc833a900580864749ed5f4f6a5d9db45e648b3a6ebca2de9a1cf0
+  content_hash: 4aadd2ebdbcfe8fcfb44bc587f00f6366c139164f867a42673447c738cb92043
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/development/folder-structure
-    content_sha256: 58c7f8fe585f9b384c5ca5ef83f1a9f7d8a56cd4ac16c992128f620458b4958d
+    content_sha256: 52262a57c2b8b0f0046c97cef54cebceb30fddb2fb5c4509a816786eed18b6c8
 author: Kaidera-AI
 license: CC-BY-4.0
-updated: 2026-11-22
+updated: 2026-11-26
 tags:
   - files
   - structure
@@ -65,7 +65,7 @@ If the project has no accepted target definition, a target path cannot be resolv
 6. **Logs, receipts, and evidence** follow the project's retention and evidence policy. They are not documentation merely because a person may read them.
 7. When a kind of file has no destination in the accepted definition, stop and ask the owner. Do not create a new top-level folder to make the problem disappear.
 
-The starter routes in `references/structure.yaml` distinguish management, release records, user guidance, administration guidance, and developer material. Its project-shape rule selects either `<project>/<product>` roots or the project root itself for a single product. The path table there is the only source for folder names and each location's “goes in” and “stays out” rules. Change that definition through an accepted plan before changing consumers or creating a new structural name.
+The starter routes in `references/structure.yaml` distinguish management, release records, user guidance, administration guidance, and developer material. Its project-shape rule selects either `<project>/<product>` roots or the project root itself for a single product. The path table there is the only source for folder names and each location's "goes in" and "stays out" rules. Change that definition through an accepted plan before changing consumers or creating a new structural name.
 
 This candidate does not bundle an inventory tool, structure validator, mount doctor, generator, housekeeping service, or copy/delete command. The YAML describes the intended contract; it is not executable enforcement. Git branch, review, and push rules remain in the project's accepted Git policy. This skill only locates clean repository checkouts and temporary work inside the configured development store.
 
@@ -76,6 +76,7 @@ This candidate does not bundle an inventory tool, structure validator, mount doc
 - **Project secrets:** the project-code account cannot read the secrets tree. Grant each credential only to the identity that uses it; a compromised project process must not gain access to every worker's token.
 - **Service state:** keep each service's state in its configured service-state location with a service-specific owner and owner-only access. Treat it as secret-bearing data. Never include it in a support bundle or copy it to the cold store except through that service's own approved backup design.
 - **Filesystem walks:** inventory, check, move, and housekeeping walks stay within one authorized filesystem, stop at mount boundaries, and never follow symbolic links outside the approved root. A copy between stores names its source and destination explicitly.
+- **Three stores, and what each must give:** code on fast local disk, documents on a shared store mounted at the same path on every machine, archive on a second store at its own mount. `references/storage.md` carries the requirement provider-neutrally, the mount rules (same path everywhere; a credentials file root reads and never in the tree; a required store that is not mounted stops what depends on it), the archive naming rule for a superseded document, and the one correction that is easy to get wrong: **share-level soft delete protects the share, not the files in it** - recovering an individually deleted file needs a retained snapshot or another backup.
 
 ## Keep one fact in one place
 
@@ -136,11 +137,21 @@ Publishing this source does not install or bind it, grant access to any reposito
 
 # Changelog
 
-## 0.9.1 — 2026-11-22 candidate update
+## 0.11.0 -- 2026-11-26 candidate update
+
+- Added `references/storage.md`: the three stores a project needs and what each must give, provider-neutral; the mount rules; the archive naming rule for a superseded document (dated day folder, the file's own path, a per-day `MANIFEST.sha256` of the old bytes, permissions as the share gives them, nothing deleted by the writer).
+- Corrected a claim the earlier storage text carried: share-level soft delete protects the **share**, not the files in it. Recovering an individually deleted file needs a retained snapshot or another backup; an individually deleted snapshot is outside share soft delete.
+- `SKILL.md` points at the new reference from the storage section and carries the correction in one line.
+- Two custody rules added after review: the deployment record carries **custody references only** - where a credential
+  lives and who reads it - and key or token values stay outside both records in approved secret custody; and a
+  second revision to the same path on the same day **refuses** an archive path already occupied with different
+  bytes, leaving the previous file and its manifest untouched until the owner approves collision handling.
+
+## 0.9.1 -- 2026-11-22 candidate update
 
 - Added the plain-language human guide as `references/human-guide.md`, linked from `SKILL.md` and the repository README. The guide explains the existing rules and changes none of them.
 
-## 0.9.0 — 2026-11-22 candidate update
+## 0.9.0 -- 2026-11-22 candidate update
 
 - Added a portable four-turn clean-up method with explicit holding, consumer, manifest, and count checks.
 - Added the product wireframes area and its editable source, rendered image, and index to the starter definition and template.
@@ -418,6 +429,86 @@ A record is evidence of what was run or decided, such as logs, receipts and seal
 
 **Who decides?**
 The product's lead decides for the product's folders. The project's owner decides on the definition, `structure.yaml`, and on any move or removal that the definition does not already settle.
+
+<a id="file-references-storage-md"></a>
+
+## Bundled file: references/storage.md
+
+# Storage: the three stores, and what each one must do
+
+Owner: the project lead. Applies to every project and every machine this skill is installed on. This page states a requirement, never a product: the customer, or the operator, chooses the service at their own provider, private cloud or local share.
+
+## The rule in one line
+
+Keep **three stores** -- code, documents, archive -- and never let the loss of one device lose all three.
+
+## What each store holds, and what it needs
+
+| Store | Holds | What it needs | Backup |
+|---|---|---|---|
+| **Code** | Tracked source, tests, migrations and the files that ship | A fast local working copy. No sharing requirement: each machine that works keeps its own checkout | The repository and its remote are the backup. A working copy is not a backup |
+| **Documents** | Human-reader documents, plans, programs, evidence and generated pages | Shared storage several machines can mount, online, at ordinary speed | Snapshot and restore, with the restore rehearsed. A share without a restored test is not a store |
+| **Archive** | Superseded versions, cold records and sealed evidence that must be kept but is rarely read | A **separate cold store**, low cost, **no daily backup**, on the cool tier rather than hot | None daily. The weekly snapshot is **create and list only**; restoring from it is a separate, rehearsed operation that needs an owner's explicit approval |
+
+## What the archive is not
+
+- It is **not** a backup of the documents store. A copy in the same failure domain as its source is a second copy, not a backup.
+- It is **not** a place to delete from on a schedule. A removal is an owner decision with a receipt, never a retention rule nobody read.
+- **Share soft delete protects the SHARE, not the files in it.** It retains a deleted share for the
+  retention period and restores everything in it, snapshots included, when undeleted. Recovering an
+  individually deleted **file** needs a retained snapshot or another backup - soft delete is not a
+  14-day safety net for files.
+- **A snapshot deleted individually is not covered by share-level soft delete either**, so deleting one is
+  an owner decision with a receipt like any other removal.
+- It is **not** on the same device as the other two stores.
+
+## Naming and keeping a superseded document
+
+When a document is revised, the older version goes to the archive in this shape:
+
+```
+<cold-store-root>/<project>/<product>/docs-prev/<yyyy-mm-dd>/<the file's own path below the product's documents folder>
+```
+
+- **Name unchanged** - the archive repeats the path, it does not invent a new one.
+- **Copied with timestamps preserved**, never moved out of the live tree by the writer.
+- **One `MANIFEST.sha256` in that day's folder**, one line per file: the hash of the **old** bytes and the path.
+- **Permissions as the share gives them** - the archive is one account's mount, and changing owners is not the writer's job.
+- **Nothing is deleted from the archive by the writer.** The retention window is counted by the owner later, and
+  deleting a snapshot is never a cleanup step.
+- **A second revision to the same path on the same day collides, on purpose.** Both revisions resolve to the
+  same archive path and the same manifest key. If that path is already occupied with **different bytes**, the
+  copy is **refused**: the writer does not overwrite it, does not merge the manifest, and leaves the previous
+  file and its manifest untouched until the owner approves how the collision is handled. Two different old
+  versions under one name is exactly the state a later reader cannot untangle.
+
+## The mount rules
+
+- **The same path on every machine of the project.** A store reached at a different path on two machines is two stores with one name.
+- **A credentials file that root reads, and it never lives in the tree.** The mount uses it; the documents store does not hold it.
+- **A required store that is not mounted stops what depends on it.** A store that silently disappears from the path is worse than one that fails loudly, because the writer keeps writing into a local directory that looks right.
+
+## What a project definition records, and what it must not
+
+Record in the project's own definition: which three stores exist, the mount or access path each one is reached by, who owns it, the restore test and its date, and the archive's cold-store root.
+
+Record in the project's **storage deployment record** (beside the definition, not in it): the service and account in use, the per-host mount path, the mount and cross-host proofs with their dates, and the retention settings including any snapshot schedule. The definition says what must be true; the deployment record says what is.
+
+**Custody references, never credentials.** The deployment record names *where* a credential lives and *who* reads it - "this host's root-only credentials file", that file's path, its mode and owner - and it holds nothing more. **Key and token values live outside both records, in approved secret custody**, and are read by name at the moment of use. A deployment record carrying a value is not a record of custody; it is a copy of the secret.
+
+Never record in a project definition: a provider name, an account name, a bucket name, a key, a token or a person's machine. Those belong to the deployment, not to the definition, and they change without the structure changing. **Never record a key or token value in the deployment record either** - that record carries the custody reference, and the value stays in approved secret custody.
+
+## What the operator must prove
+
+1. **Mount**: each store is reached at its recorded path on a fresh session, and the check fails loudly when it is absent.
+2. **Separation**: the three stores are not one device. Name the device for each.
+3. **Restore**: a file is restored from the documents snapshot into a scratch path and compared by digest. The result is recorded with its date.
+4. **Archive**: a superseded file is written to the archive, listed back, and read back once. The weekly snapshot lists its contents; it is not restored as part of routine work.
+5. **Absence**: with the archive unreachable, ordinary work continues and says the archive is unavailable -- it does not silently write elsewhere.
+
+## For the customer's own deployment
+
+The product's deployment and configuration guide carries this chapter for the customer's provider: which three stores to create, the tier for each, the restore test to run, and what to record as proof. The guide is written so a person who has never done it can follow it once, and so our own teams can follow it in detail -- and it never assumes a particular vendor.
 
 <a id="file-references-structure-yaml"></a>
 
