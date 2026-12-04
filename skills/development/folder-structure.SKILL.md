@@ -1,6 +1,6 @@
 ---
 name: folder-structure
-version: 0.11.0
+version: 0.11.1
 description: Define one project file layout, route new work to its home, and migrate existing files
   through an approved, verified table.
 kaidera:
@@ -12,17 +12,17 @@ kaidera:
     - tool:file_write
     - tool:code_interpreter
   allowed_domains: []
-  content_hash: 4aadd2ebdbcfe8fcfb44bc587f00f6366c139164f867a42673447c738cb92043
+  content_hash: 0c786e320e5d18430bd7f715a99d7ee8057da2ee23cf99fbcd114a449f3e1f6c
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/development/folder-structure
-    content_sha256: 52262a57c2b8b0f0046c97cef54cebceb30fddb2fb5c4509a816786eed18b6c8
+    content_sha256: ad00abf81637a64cc96c17b92fd065d69282407444f10f07648545d146a227cd
 author: Kaidera-AI
 license: CC-BY-4.0
-updated: 2026-11-26
+updated: 2026-12-04
 tags:
   - files
   - structure
@@ -68,6 +68,12 @@ If the project has no accepted target definition, a target path cannot be resolv
 The starter routes in `references/structure.yaml` distinguish management, release records, user guidance, administration guidance, and developer material. Its project-shape rule selects either `<project>/<product>` roots or the project root itself for a single product. The path table there is the only source for folder names and each location's "goes in" and "stays out" rules. Change that definition through an accepted plan before changing consumers or creating a new structural name.
 
 This candidate does not bundle an inventory tool, structure validator, mount doctor, generator, housekeeping service, or copy/delete command. The YAML describes the intended contract; it is not executable enforcement. Git branch, review, and push rules remain in the project's accepted Git policy. This skill only locates clean repository checkouts and temporary work inside the configured development store.
+
+## Route brand and web design work
+
+Use the owner-approved project brand home in the documents store. The starter routes it to `<project>/_project/brand/` under the existing project-level area. Keep the authoritative brand guide and shared masters there. Put product, application, and website variants in named subfolders under the same brand home. Use those subfolders for scoped logo variants, palettes, web design briefs, reference sites, research, prototypes, and historical design material. An application can have its own design subfolder without becoming a new registered product.
+
+Link to shared masters from each variant. Keep tracked website or app source and build-time asset copies in their repositories. Preserve the source revision and provenance when bringing a design snapshot into the brand home. Apply the existing migration and link checks before retiring the previous location.
 
 ## Keep storage, access, and walks bounded
 
@@ -136,6 +142,11 @@ Publishing this source does not install or bind it, grant access to any reposito
 ## Bundled file: CHANGELOG.md
 
 # Changelog
+
+## 0.11.1 -- 2026-12-04 candidate update
+
+- Added project-level brand routing for shared masters and scoped product, application and website design work.
+- Kept tracked website source and runtime asset copies in their repositories, with source provenance on brand design snapshots.
 
 ## 0.11.0 -- 2026-11-26 candidate update
 
@@ -325,6 +336,7 @@ Documents vault (documents store)
 <project>/
 ├── README.md                  entry point that links to each product
 ├── _project/                  current documents and records shared across products
+│   └── brand/                shared masters, brand guide, and scoped web design work
 └── <product>/
     ├── README.md              one-screen entry point for the product
     ├── product.yaml           product identity: id, name, stage, lead, team, visibility
@@ -339,6 +351,8 @@ Documents vault (documents store)
 ```
 
 In a project with exactly one product, the product folders sit directly at the project root in both vaults, and the project README also serves as the product README.
+
+A project that adopts the brand route keeps its shared identity masters in `_project/brand/assets/`. Give a product, application, or website its own subfolder for variations and design work. The deployable site and its tracked asset copies stay in the code repository.
 
 Two details matter for daily use. First, the two vaults are separate stores. If a required store is not mounted, the services that depend on it stop rather than write into an empty folder. Second, the secrets folder is readable only by the identity that uses each credential. The account that runs project code cannot read the whole secrets tree, so one compromised process does not expose every worker's token.
 
@@ -601,6 +615,18 @@ layout:
     "<project>/_project/":
       goes_in: current documents and program records shared across products, using the same program and docs areas as a product
       stays_out: product-specific source, secrets, logs, and evidence payloads
+    "<project>/_project/brand/":
+      goes_in: project brand guide, shared identity, and cross-surface web design direction
+      stays_out: deployable source, runtime configuration, credentials, and generated build output
+      audience: internal
+    "<project>/_project/brand/assets/":
+      goes_in: authoritative shared logo masters, palette, and identity assets
+      stays_out: scoped variations and tracked runtime asset copies
+      audience: internal
+    "<project>/_project/brand/<brand_area>/":
+      goes_in: scoped product, application, or website identity variants, assets, briefs, research, prototypes, and historical design records
+      stays_out: duplicated shared masters, deployable code, and operational evidence
+      audience: internal
     "<product_root>/README.md":
       goes_in: a one-screen entry point for the product
       stays_out: copied project-wide facts and generated progress data
@@ -741,6 +767,8 @@ sort_questions:
     route: its declared DocsVault destination; the named generator writes it, even though a program produces it
   - question: Does a program read or produce it?
     route: development store; repository for tracked source, named temporary area for other program data and output
+  - question: Is it a brand asset or web design record?
+    route: the approved project brand home in DocsVault; use shared assets or the named brand area
   - question: Is it human-authored material for a reader?
     route: product documents, or the project-level documents area if shared
   - question: Which reader needs it?

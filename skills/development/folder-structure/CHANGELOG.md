@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.1 -- 2026-12-04 candidate update
+
+- Added project-level brand routing for shared masters and scoped product, application and website design work.
+- Kept tracked website source and runtime asset copies in their repositories, with source provenance on brand design snapshots.
+
 ## 0.11.0 -- 2026-11-26 candidate update
 
 - Added `references/storage.md`: the three stores a project needs and what each must give, provider-neutral; the mount rules; the archive naming rule for a superseded document (dated day folder, the file's own path, a per-day `MANIFEST.sha256` of the old bytes, permissions as the share gives them, nothing deleted by the writer).

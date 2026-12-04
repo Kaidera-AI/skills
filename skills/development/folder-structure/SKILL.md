@@ -3,13 +3,13 @@ name: folder-structure
 description: "Define one project file layout, route new work to its home, and migrate existing files through an approved, verified table."
 license: CC-BY-4.0
 metadata:
-  version: "0.11.0"
+  version: "0.11.1"
   authority: "A project's accepted structure definition and explicit migration approvals; this candidate grants no authority by itself."
   sources: "Project structure, custody, migration, and housekeeping practices authored for this candidate."
   risk_level: "medium"
   capabilities_required: ["tool:file_read", "tool:file_write", "tool:code_interpreter"]
   allowed_domains: []
-  updated: "2026-11-26"
+  updated: "2026-12-04"
   tags: ["files", "structure", "custody", "migration"]
   safety_constraints:
     - "A layout or dry-run classification does not authorise file creation, movement, publication, or deletion."
@@ -48,6 +48,12 @@ If the project has no accepted target definition, a target path cannot be resolv
 The starter routes in `references/structure.yaml` distinguish management, release records, user guidance, administration guidance, and developer material. Its project-shape rule selects either `<project>/<product>` roots or the project root itself for a single product. The path table there is the only source for folder names and each location's "goes in" and "stays out" rules. Change that definition through an accepted plan before changing consumers or creating a new structural name.
 
 This candidate does not bundle an inventory tool, structure validator, mount doctor, generator, housekeeping service, or copy/delete command. The YAML describes the intended contract; it is not executable enforcement. Git branch, review, and push rules remain in the project's accepted Git policy. This skill only locates clean repository checkouts and temporary work inside the configured development store.
+
+## Route brand and web design work
+
+Use the owner-approved project brand home in the documents store. The starter routes it to `<project>/_project/brand/` under the existing project-level area. Keep the authoritative brand guide and shared masters there. Put product, application, and website variants in named subfolders under the same brand home. Use those subfolders for scoped logo variants, palettes, web design briefs, reference sites, research, prototypes, and historical design material. An application can have its own design subfolder without becoming a new registered product.
+
+Link to shared masters from each variant. Keep tracked website or app source and build-time asset copies in their repositories. Preserve the source revision and provenance when bringing a design snapshot into the brand home. Apply the existing migration and link checks before retiring the previous location.
 
 ## Keep storage, access, and walks bounded
 
