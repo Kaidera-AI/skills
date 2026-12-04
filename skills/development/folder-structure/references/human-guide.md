@@ -44,6 +44,7 @@ Documents vault (documents store)
 <project>/
 ├── README.md                  entry point that links to each product
 ├── _project/                  current documents and records shared across products
+│   └── brand/                shared masters, brand guide, and scoped web design work
 └── <product>/
     ├── README.md              one-screen entry point for the product
     ├── product.yaml           product identity: id, name, stage, lead, team, visibility
@@ -58,6 +59,8 @@ Documents vault (documents store)
 ```
 
 In a project with exactly one product, the product folders sit directly at the project root in both vaults, and the project README also serves as the product README.
+
+A project that adopts the brand route keeps its shared identity masters in `_project/brand/assets/`. Give a product, application, or website its own subfolder for variations and design work. The deployable site and its tracked asset copies stay in the code repository.
 
 Two details matter for daily use. First, the two vaults are separate stores. If a required store is not mounted, the services that depend on it stop rather than write into an empty folder. Second, the secrets folder is readable only by the identity that uses each credential. The account that runs project code cannot read the whole secrets tree, so one compromised process does not expose every worker's token.
 

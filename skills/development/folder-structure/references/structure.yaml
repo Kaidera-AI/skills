@@ -85,6 +85,18 @@ layout:
     "<project>/_project/":
       goes_in: current documents and program records shared across products, using the same program and docs areas as a product
       stays_out: product-specific source, secrets, logs, and evidence payloads
+    "<project>/_project/brand/":
+      goes_in: project brand guide, shared identity, and cross-surface web design direction
+      stays_out: deployable source, runtime configuration, credentials, and generated build output
+      audience: internal
+    "<project>/_project/brand/assets/":
+      goes_in: authoritative shared logo masters, palette, and identity assets
+      stays_out: scoped variations and tracked runtime asset copies
+      audience: internal
+    "<project>/_project/brand/<brand_area>/":
+      goes_in: scoped product, application, or website identity variants, assets, briefs, research, prototypes, and historical design records
+      stays_out: duplicated shared masters, deployable code, and operational evidence
+      audience: internal
     "<product_root>/README.md":
       goes_in: a one-screen entry point for the product
       stays_out: copied project-wide facts and generated progress data
@@ -225,6 +237,8 @@ sort_questions:
     route: its declared DocsVault destination; the named generator writes it, even though a program produces it
   - question: Does a program read or produce it?
     route: development store; repository for tracked source, named temporary area for other program data and output
+  - question: Is it a brand asset or web design record?
+    route: the approved project brand home in DocsVault; use shared assets or the named brand area
   - question: Is it human-authored material for a reader?
     route: product documents, or the project-level documents area if shared
   - question: Which reader needs it?
