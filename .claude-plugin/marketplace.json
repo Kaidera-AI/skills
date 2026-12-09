@@ -3,7 +3,7 @@
   "description": "Locally validated, provenance-aware skills for Kaidera agents",
   "version": "1.0.0",
   "source": "https://github.com/Kaidera-AI/skills",
-  "generated_at": "2026-11-30T00:00:00.000Z",
+  "generated_at": "2026-12-09T00:00:00.000Z",
   "generation_basis": "maximum skill updated date",
   "skills": [
     {
@@ -349,7 +349,7 @@
     },
     {
       "name": "folder-structure",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "description": "Define one project file layout, route new work to its home, and migrate existing files through an approved, verified table.",
       "category": "development",
       "trust_tier": "unvetted",
@@ -371,14 +371,14 @@
       "parameters": {},
       "author": "Kaidera-AI",
       "license": "CC-BY-4.0",
-      "updated": "2026-11-26",
+      "updated": "2026-12-09",
       "tags": [
         "files",
         "structure",
         "custody",
         "migration"
       ],
-      "content_hash": "4aadd2ebdbcfe8fcfb44bc587f00f6366c139164f867a42673447c738cb92043",
+      "content_hash": "4abd07d2bd6f777f97b4f470cf0539b116309683b4c092a7b986cdf56273cc4f",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",

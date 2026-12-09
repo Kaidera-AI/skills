@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0 -- 2026-12-09 active
+
+- Status changed from candidate to **active**. The skill's authority line points at the project's accepted structure definition (for helix, `/srv/documents/helix/_project/docs/developer/folder-structure/structure.yaml`); the skill still grants no authority by itself.
+- Added one rule: a shared documents store holds several projects, so a clean-up works only inside its own project folder and never moves another project's folder. It is in `SKILL.md` and in `references/cleanup-method.md`.
+- Migration note for the 0.9.1 wireframe naming (`<area>.excalidraw`, `<area>.png`, `index.md`): it applies to **new** wireframes. An older wireframe is renamed when someone next touches it; nothing is renamed in bulk.
+- The word "candidate" is removed from the skill text and the status section. No other rule changes.
+
 ## 0.11.0 -- 2026-11-26 candidate update
 
 - Added `references/storage.md`: the three stores a project needs and what each must give, provider-neutral; the mount rules; the archive naming rule for a superseded document (dated day folder, the file's own path, a per-day `MANIFEST.sha256` of the old bytes, permissions as the share gives them, nothing deleted by the writer).

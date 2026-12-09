@@ -2,6 +2,8 @@
 
 Use this method only after the project owner has accepted the structure definition and the authorized decision-maker has approved an exact disposition table. It guides inventory and review; it does not itself authorize a write, move, archive, or deletion.
 
+**Shared stores.** A shared documents store holds several projects. Work only inside your own project folder and never move another project's folder, whatever the share holds.
+
 ## The four turns
 
 Work on one product at a time. Keep the inventory read-only until every proposed row has a class, an owner, a destination or hold, and the required approval.

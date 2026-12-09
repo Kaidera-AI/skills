@@ -3,13 +3,13 @@ name: folder-structure
 description: "Define one project file layout, route new work to its home, and migrate existing files through an approved, verified table."
 license: CC-BY-4.0
 metadata:
-  version: "0.11.0"
-  authority: "A project's accepted structure definition and explicit migration approvals; this candidate grants no authority by itself."
-  sources: "Project structure, custody, migration, and housekeeping practices authored for this candidate."
+  version: "0.12.0"
+  authority: "A project's accepted structure definition (for helix: /srv/documents/helix/_project/docs/developer/folder-structure/structure.yaml) and explicit migration approvals; this skill grants no authority by itself."
+  sources: "Project structure, custody, migration, and housekeeping practices authored for this skill."
   risk_level: "medium"
   capabilities_required: ["tool:file_read", "tool:file_write", "tool:code_interpreter"]
   allowed_domains: []
-  updated: "2026-11-26"
+  updated: "2026-12-09"
   tags: ["files", "structure", "custody", "migration"]
   safety_constraints:
     - "A layout or dry-run classification does not authorise file creation, movement, publication, or deletion."
@@ -25,7 +25,7 @@ metadata:
 
 # Folder structure
 
-This skill gives a project a single, readable definition of where its work belongs. It helps a worker classify a new file and gives a project lead a safe process for adopting the layout. It is a portable candidate: it does not replace the project's own approved rules, grant file access, or perform a migration.
+This skill gives a project a single, readable definition of where its work belongs. It helps a worker classify a new file and gives a project lead a safe process for adopting the layout. It is a portable, active skill: it does not replace the project's own approved rules, grant file access, or perform a migration.
 
 For a plain-language explanation for people, read the [human guide](references/human-guide.md); the rules in this skill still govern.
 
@@ -47,7 +47,7 @@ If the project has no accepted target definition, a target path cannot be resolv
 
 The starter routes in `references/structure.yaml` distinguish management, release records, user guidance, administration guidance, and developer material. Its project-shape rule selects either `<project>/<product>` roots or the project root itself for a single product. The path table there is the only source for folder names and each location's "goes in" and "stays out" rules. Change that definition through an accepted plan before changing consumers or creating a new structural name.
 
-This candidate does not bundle an inventory tool, structure validator, mount doctor, generator, housekeeping service, or copy/delete command. The YAML describes the intended contract; it is not executable enforcement. Git branch, review, and push rules remain in the project's accepted Git policy. This skill only locates clean repository checkouts and temporary work inside the configured development store.
+This skill does not bundle an inventory tool, structure validator, mount doctor, generator, housekeeping service, or copy/delete command. The YAML describes the intended contract; it is not executable enforcement. Git branch, review, and push rules remain in the project's accepted Git policy. This skill only locates clean repository checkouts and temporary work inside the configured development store.
 
 ## Keep storage, access, and walks bounded
 
@@ -56,6 +56,7 @@ This candidate does not bundle an inventory tool, structure validator, mount doc
 - **Project secrets:** the project-code account cannot read the secrets tree. Grant each credential only to the identity that uses it; a compromised project process must not gain access to every worker's token.
 - **Service state:** keep each service's state in its configured service-state location with a service-specific owner and owner-only access. Treat it as secret-bearing data. Never include it in a support bundle or copy it to the cold store except through that service's own approved backup design.
 - **Filesystem walks:** inventory, check, move, and housekeeping walks stay within one authorized filesystem, stop at mount boundaries, and never follow symbolic links outside the approved root. A copy between stores names its source and destination explicitly.
+- **A shared documents store holds several projects.** A clean-up works only inside its own project folder and never moves another project's folder. A path outside the project is not inventoried, moved, archived, or deleted by this skill, even when it sits on the same share.
 - **Three stores, and what each must give:** code on fast local disk, documents on a shared store mounted at the same path on every machine, archive on a second store at its own mount. `references/storage.md` carries the requirement provider-neutrally, the mount rules (same path everywhere; a credentials file root reads and never in the tree; a required store that is not mounted stops what depends on it), the archive naming rule for a superseded document, and the one correction that is easy to get wrong: **share-level soft delete protects the share, not the files in it** - recovering an individually deleted file needs a retained snapshot or another backup.
 
 ## Keep one fact in one place
@@ -97,7 +98,7 @@ Use `references/housekeeping.md` for a report-only routine. List stale temporary
 
 **Accepted or shipped evidence:** a proposed 400-day exception for reviewer-accepted or release-shipped evidence remains unconfirmed and is not an active retention rule. Until that decision is confirmed, follow the project's existing approved evidence policy and never sweep evidence into a working-version expiry rule.
 
-No automatic age-based deletion is active in this candidate. A project must review its storage implementation and prove preservation or restore behavior before enabling automation. Any removal must follow the approved per-product table, exact-path recheck, and a recorded receipt.
+No automatic age-based deletion is active in this skill. A project must review its storage implementation and prove preservation or restore behavior before enabling automation. Any removal must follow the approved per-product table, exact-path recheck, and a recorded receipt.
 
 ## Templates and generated views
 
@@ -105,8 +106,8 @@ The bundled templates are starting shapes, not mandatory project facts. Their de
 
 The standard structure names each documents area's audience as `customer-eligible` or `internal`; generated views inherit that value. A release's `released` date is measured from its observed version tag or public release, never typed into the plan. Do not publish or synchronise a folder until the project owner confirms its audience contract and the receiving system's exact read-back behavior.
 
-## Candidate status
+## Status
 
-Version `0.9.1` is awaiting a real-project test. The starter layout, names, storage assumptions, and templates have not been proven on a customer's machine or on every supported operating system. The macOS path is untested. In particular, mount behavior, filesystem labels, backup coverage, and automatic retention are platform- and project-specific. Keep such items marked **not tested** until the named project test produces evidence and its owner accepts the result. Version `1.0.0` requires the approved test to pass and the project's readers to accept the exact content hash.
+Version `0.12.0` is **active**: a project that has an accepted structure definition applies it. The starter layout, names, storage assumptions, and templates have not been proven on a customer's machine or on every supported operating system. The macOS path is untested. In particular, mount behavior, filesystem labels, backup coverage, and automatic retention are platform- and project-specific. Keep such items marked **not tested** until the named project test produces evidence and its owner accepts the result. Version `1.0.0` requires the approved test to pass and the project's readers to accept the exact content hash.
 
 Publishing this source does not install or bind it, grant access to any repository or storage, approve a move, activate a lifecycle rule, or promote its trust tier.
