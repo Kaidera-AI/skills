@@ -1,6 +1,6 @@
 ---
 name: folder-structure
-version: 0.13.0
+version: 0.14.0
 description: Place source, worktrees, builds, caches, scratch, evidence and backups in their
   designated stores, with a cleanup owner for each.
 kaidera:
@@ -12,14 +12,14 @@ kaidera:
     - tool:file_write
     - tool:code_interpreter
   allowed_domains: []
-  content_hash: 0c09ca0bac3f84eb08a17b20eca119d578845896edb6eeabdf6a86b76194bb96
+  content_hash: 40ed3bd6d95a2fd3f8943a11ae05a686195248c194f7cbb23e710c6ed0522af8
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/development/folder-structure
-    content_sha256: 0a2d2ec2d8e94715667f3310dd2b8a56c75e81c02e8595562dae68a177ce63cb
+    content_sha256: bdec404150ecb8c7145a05ef435ba75994c410601e25bb8872d7effe133f9887
 author: Kaidera-AI
 license: CC-BY-4.0
 updated: 2026-12-11
@@ -41,16 +41,16 @@ safety_constraints:
 
 Open your project's approved folder map and its host-specific placement table before creating files. The table names the real paths on this machine, size limits or review thresholds, cleanup owners, and when each owner clears a folder. The names below are examples. Resolve them through your local map before using them. When your project has no map, ask the project owner to approve one using the [starter definition](#file-references-structure-yaml).
 
-**Day one.** Make a registered worktree under the mapped worktree root, direct build output to your assigned build directory, and set the tool's temporary-directory setting (such as `TMPDIR`) to a private task directory before launch.
+**Day one.** Make a registered worktree under the mapped DevVault worktree root, direct build output to your assigned build directory, and set the tool's temporary-directory setting (such as `TMPDIR`) to a private task directory before launch.
 
 | What | Example location | Size rule | Who clears it and when |
 | --- | --- | --- | --- |
-| Tracked source and tests | `<development>/<project>/<repository>` | Keep generated output outside the reference checkout. | Repository owner applies Git retention. |
+| Tracked source and tests | `<DevVault>/<project>/<repository>` | Keep generated output outside the reference checkout. | Repository owner applies Git retention. |
 | Development worktrees | `<worktrees>/<project>/<task>` | Use the project's per-worktree review threshold. | Creating worker retires the exact worktree after preserving local changes and checking for consumers. |
 | Builds and packaging | `<build-scratch>/<worker>/<run>` | Budget space for each run. | Build owner clears after retaining required packages and receipts. |
 | Rebuildable caches | `<cache>/<tool>` | Set a per-tool size limit. | Tool owner evicts under its policy and verifies a cold start. |
 | Tests and temporary files | `<private-temp>/<worker>/<task>` | Review per task, with a separate budget for large runs. | Running worker clears after the run closes and the evidence is retained. |
-| Reader documents and evidence | `<documents>/<project>/<product>` | Apply the project's records policy. | Producers file retained evidence; records owners manage expiry. |
+| Reader documents and document evidence | `<DocVault>/<project>/<product>` | Apply the project's records policy. | Producers file retained evidence; records owners manage expiry. |
 | Service data, dumps and backups | `<service-data>/<service>` and `<backup-store>/<service>` | Apply the service's backup and retention policy. | Service or backup owner verifies durable copies and restoration before clearing staging files. |
 
 ## Protect the storage boundary
@@ -66,6 +66,10 @@ For a move, inventory one authorized filesystem at a time. Record the exact sour
 ## Bundled file: CHANGELOG.md
 
 # Changelog
+
+## 0.14.0
+
+- Name DevVault as the fast working store and DocVault as lower-cost, documents-only storage.
 
 ## 0.13.0
 
@@ -230,7 +234,7 @@ Seven terms are used on this page. Each one is defined here once.
 
 | Term | Meaning |
 |---|---|
-| Vault | One of the two trees of a project: the code vault and the documents vault. Each is a separate mount. |
+| Vault | One of the two trees of a project: DevVault and DocVault. Each is a separate mount. |
 | Product | One thing the project builds or runs. Each product has its own folders in both vaults. |
 | Rebuildable output | Files a tool can produce again from source, such as build output or caches. Its owner may remove it. |
 | Record | Evidence of what was run or decided, such as logs, receipts and sealed evidence. A record is moved whole and never edited. |
@@ -250,10 +254,10 @@ Seven terms are used on this page. Each one is defined here once.
 
 ## 2. The design in one picture
 
-The code vault holds code and program data. The documents vault holds what people read. Both are shown below, with the level of each entry and what goes in it.
+DevVault is fast working storage for source, worktrees and builds. DocVault is lower-cost storage for documents only. Both are shown below, with the level of each entry and what goes in it.
 
 ```
-Code vault (development store)
+DevVault (fast working store)
 <project>/
 ├── <product>/
 │   ├── <repository>/          tracked source and project configuration only
@@ -264,7 +268,7 @@ Code vault (development store)
     ├── home/                  home folder of an operating-system account made for this project
     └── workers/<worker>/      one worker's session files, notes and state
 
-Documents vault (documents store)
+DocVault (documents only)
 <project>/
 ├── README.md                  entry point that links to each product
 ├── _project/                  current documents and records shared across products
@@ -289,7 +293,7 @@ Two details matter for daily use. First, the two vaults are separate stores. If 
 
 **Product first.** Every product has a matching folder in both vaults, and the product is the unit of ownership and access. What several products share lives in one project-level folder, `_project`, so that a fact has one home.
 
-**Two vaults.** The code vault holds code and program data. The documents vault holds what people read. They are separate mounts, so each one can be shared, mirrored and backed up by its own rule.
+**Two vaults.** DevVault is fast working storage for source, worktrees and builds. DocVault is lower-cost storage for documents only. They are separate mounts, so each one can be shared, mirrored and backed up by its own rule.
 
 **Clean source, separate work.** The repository holds only tracked source. Worktrees, test lanes and build output live under `_work`. The repository stays clean, and `_work` can be rebuilt or cleared without touching real work.
 
@@ -304,7 +308,7 @@ Two details matter for daily use. First, the two vaults are separate stores. If 
 When you have a new file, place it by asking these questions in order. The first question that matches gives the home.
 
 1. Is it a secret or a credential? It goes to the project's approved secret store.
-2. Is it a generated reader view that the definition names? It stays in its declared place in the documents vault. Only the named generator writes it, even though a program produces it.
+2. Is it a generated reader view that the definition names? It stays in its declared place in DocVault. Only the named generator writes it, even though a program produces it.
 3. Does a program read or produce it? Tracked source goes in the repository. Other program data and output go in the named temporary or output area.
 4. Is it human-written material for a reader? It goes in the product's documents area, or in the project-level area if several products share it.
 5. Which reader needs it? Management, release, user, administrator or developer material each has its own area.
@@ -383,14 +387,14 @@ Owner: the project lead. Applies to every project and every machine this skill i
 
 ## The rule in one line
 
-Keep **three stores** -- code, documents, archive -- and never let the loss of one device lose all three.
+Keep DevVault, DocVault and archive as separate stores. Keep source, builds, caches, raw data, dumps and backups outside DocVault.
 
 ## What each store holds, and what it needs
 
 | Store | Holds | What it needs | Backup |
 |---|---|---|---|
-| **Code** | Tracked source, tests, migrations and the files that ship | A fast local working copy. No sharing requirement: each machine that works keeps its own checkout | The repository and its remote are the backup. A working copy is not a backup |
-| **Documents** | Human-reader documents, plans, programs, evidence and generated pages | Shared storage several machines can mount, online, at ordinary speed | Snapshot and restore, with the restore rehearsed. A share without a restored test is not a store |
+| **DevVault** | Tracked source, tests, migrations, worktrees and build staging | A fast local working copy. No sharing requirement: each machine that works keeps its own checkout | The repository and its remote are the backup. A working copy is not a backup |
+| **DocVault** | Documents only, including plans, document evidence and reader-facing generated pages | Lower-cost shared storage accessible to readers | Snapshot and restore, with the restore rehearsed. A share without a restored test is not a store |
 | **Archive** | Superseded versions, cold records and sealed evidence that must be kept but is rarely read | A **separate cold store**, low cost, **no daily backup**, on the cool tier rather than hot | None daily. The weekly snapshot is **create and list only**; restoring from it is a separate, rehearsed operation that needs an owner's explicit approval |
 
 ## What the archive is not
@@ -486,8 +490,8 @@ project_shape:
     single_product: "<project>"
   identity_parity:
     expected_products: "The owner-registered product catalogue."
-    multi_product: "Compare the product-directory names in both vaults with product_id in each DocsVault product.yaml and the registered catalogue."
-    single_product: "Map the project root in both vaults to the one registered product; compare its identity with product_id in DocsVault/<project>/product.yaml."
+    multi_product: "Compare the product-directory names in both vaults with product_id in each DocVault product.yaml and the registered catalogue."
+    single_product: "Map the project root in both vaults to the one registered product; compare its identity with product_id in DocVault/<project>/product.yaml."
     rule: "The product identities must match exactly across the catalogue and both vault layouts. Missing, extra, duplicate, or differently named products fail the check. In single_product mode the project README is also the product README; do not create a duplicate."
     during_adoption: "Do not require the legacy tree to pass parity before inventory. Record missing, extra, or differently named product paths in the read-only inventory and approved disposition table; require exact parity only in the final check after approved moves and removals, before enabling the product gate."
 
@@ -681,7 +685,7 @@ sort_questions:
   - question: Is it a secret or credential?
     route: the project's approved secret store
   - question: Is it an explicitly named generated reader view in generated_pages?
-    route: its declared DocsVault destination; the named generator writes it, even though a program produces it
+    route: its declared DocVault destination; the named generator writes it, even though a program produces it
   - question: Does a program read or produce it?
     route: development store; repository for tracked source, named temporary area for other program data and output
   - question: Is it human-authored material for a reader?
@@ -701,10 +705,10 @@ duplication_checks:
   mode: report-only until an owner approves a per-product gate
 
 generated_pages:
-  rule: only the named generator writes a generated page; these human-reader views stay in DocsVault even though a program produces them
+  rule: only the named generator writes a generated page; these human-reader views stay in DocVault even though a program produces them
   candidates:
     - name: area README pages
-      destination: README.md in the corresponding DocsVault area
+      destination: README.md in the corresponding DocVault area
     - name: product progress page
       source: progress_data
       destination: "<product_root>/program/progress.md"
@@ -712,7 +716,7 @@ generated_pages:
       source: release_plan_front_matter
       destination: "<product_root>/program/management/roadmap.md"
     - name: module catalogue and high-level module table
-      destination: their existing owner-approved DocsVault locations; this rule creates no new folder
+      destination: their existing owner-approved DocVault locations; this rule creates no new folder
     - name: release evidence index
       destination: "<product_root>/program/releases/<version>/evidence.md"
 

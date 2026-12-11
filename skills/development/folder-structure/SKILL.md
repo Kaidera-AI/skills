@@ -3,7 +3,7 @@ name: folder-structure
 description: Place source, worktrees, builds, caches, scratch, evidence and backups in their designated stores, with a cleanup owner for each.
 license: CC-BY-4.0
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
   authority: The project's accepted structure definition, storage policies and approved move list.
   risk_level: medium
   capabilities_required: ["tool:file_read", "tool:file_write", "tool:code_interpreter"]
@@ -19,16 +19,16 @@ metadata:
 
 Open your project's approved folder map and its host-specific placement table before creating files. The table names the real paths on this machine, size limits or review thresholds, cleanup owners, and when each owner clears a folder. The names below are examples. Resolve them through your local map before using them. When your project has no map, ask the project owner to approve one using the [starter definition](references/structure.yaml).
 
-**Day one.** Make a registered worktree under the mapped worktree root, direct build output to your assigned build directory, and set the tool's temporary-directory setting (such as `TMPDIR`) to a private task directory before launch.
+**Day one.** Make a registered worktree under the mapped DevVault worktree root, direct build output to your assigned build directory, and set the tool's temporary-directory setting (such as `TMPDIR`) to a private task directory before launch.
 
 | What | Example location | Size rule | Who clears it and when |
 | --- | --- | --- | --- |
-| Tracked source and tests | `<development>/<project>/<repository>` | Keep generated output outside the reference checkout. | Repository owner applies Git retention. |
+| Tracked source and tests | `<DevVault>/<project>/<repository>` | Keep generated output outside the reference checkout. | Repository owner applies Git retention. |
 | Development worktrees | `<worktrees>/<project>/<task>` | Use the project's per-worktree review threshold. | Creating worker retires the exact worktree after preserving local changes and checking for consumers. |
 | Builds and packaging | `<build-scratch>/<worker>/<run>` | Budget space for each run. | Build owner clears after retaining required packages and receipts. |
 | Rebuildable caches | `<cache>/<tool>` | Set a per-tool size limit. | Tool owner evicts under its policy and verifies a cold start. |
 | Tests and temporary files | `<private-temp>/<worker>/<task>` | Review per task, with a separate budget for large runs. | Running worker clears after the run closes and the evidence is retained. |
-| Reader documents and evidence | `<documents>/<project>/<product>` | Apply the project's records policy. | Producers file retained evidence; records owners manage expiry. |
+| Reader documents and document evidence | `<DocVault>/<project>/<product>` | Apply the project's records policy. | Producers file retained evidence; records owners manage expiry. |
 | Service data, dumps and backups | `<service-data>/<service>` and `<backup-store>/<service>` | Apply the service's backup and retention policy. | Service or backup owner verifies durable copies and restoration before clearing staging files. |
 
 ## Protect the storage boundary

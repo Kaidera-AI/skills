@@ -349,7 +349,7 @@
     },
     {
       "name": "folder-structure",
-      "version": "0.13.0",
+      "version": "0.14.0",
       "description": "Place source, worktrees, builds, caches, scratch, evidence and backups in their designated stores, with a cleanup owner for each.",
       "category": "development",
       "trust_tier": "unvetted",
@@ -375,7 +375,7 @@
         "custody",
         "migration"
       ],
-      "content_hash": "0c09ca0bac3f84eb08a17b20eca119d578845896edb6eeabdf6a86b76194bb96",
+      "content_hash": "40ed3bd6d95a2fd3f8943a11ae05a686195248c194f7cbb23e710c6ed0522af8",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0
+
+- Name DevVault as the fast working store and DocVault as lower-cost, documents-only storage.
+
 ## 0.13.0
 
 - Add day-one placement instructions and neutral examples. Keep host-specific placement in the adopting project.
