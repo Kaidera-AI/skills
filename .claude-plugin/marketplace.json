@@ -3,7 +3,7 @@
   "description": "Locally validated, provenance-aware skills for Kaidera agents",
   "version": "1.0.0",
   "source": "https://github.com/Kaidera-AI/skills",
-  "generated_at": "2026-12-09T00:00:00.000Z",
+  "generated_at": "2026-12-11T00:00:00.000Z",
   "generation_basis": "maximum skill updated date",
   "skills": [
     {
@@ -349,8 +349,8 @@
     },
     {
       "name": "folder-structure",
-      "version": "0.12.0",
-      "description": "Define one project file layout, route new work to its home, and migrate existing files through an approved, verified table.",
+      "version": "0.13.0",
+      "description": "Place source, worktrees, builds, caches, scratch, evidence and backups in their designated stores, with a cleanup owner for each.",
       "category": "development",
       "trust_tier": "unvetted",
       "risk_level": "medium",
@@ -361,24 +361,21 @@
       ],
       "allowed_domains": [],
       "safety_constraints": [
-        "A layout or dry-run classification does not authorise file creation, movement, publication, or deletion.",
-        "Use the project's accepted definition and exact approved path table; do not infer paths or approvals.",
-        "Never delete by pattern or age without a separately approved and tested lifecycle policy.",
-        "Preserve foreign edits and ask the owning person when custody is uncertain.",
-        "Generated files are written only by their named generator.",
-        "Source publication does not authorize installation, binding, trust promotion, or destructive work."
+        "Resolve paths and owners from the accepted project definition.",
+        "Keep unique work and required recovery copies on durable storage.",
+        "Move or remove only exact paths named in an approved disposition."
       ],
       "parameters": {},
       "author": "Kaidera-AI",
       "license": "CC-BY-4.0",
-      "updated": "2026-12-09",
+      "updated": "2026-12-11",
       "tags": [
         "files",
         "structure",
         "custody",
         "migration"
       ],
-      "content_hash": "4abd07d2bd6f777f97b4f470cf0539b116309683b4c092a7b986cdf56273cc4f",
+      "content_hash": "0c09ca0bac3f84eb08a17b20eca119d578845896edb6eeabdf6a86b76194bb96",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
