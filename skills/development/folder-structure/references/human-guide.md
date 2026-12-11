@@ -6,7 +6,7 @@ Seven terms are used on this page. Each one is defined here once.
 
 | Term | Meaning |
 |---|---|
-| Vault | One of the two trees of a project: the code vault and the documents vault. Each is a separate mount. |
+| Vault | One of the two trees of a project: DevVault and DocVault. Each is a separate mount. |
 | Product | One thing the project builds or runs. Each product has its own folders in both vaults. |
 | Rebuildable output | Files a tool can produce again from source, such as build output or caches. Its owner may remove it. |
 | Record | Evidence of what was run or decided, such as logs, receipts and sealed evidence. A record is moved whole and never edited. |
@@ -26,10 +26,10 @@ Seven terms are used on this page. Each one is defined here once.
 
 ## 2. The design in one picture
 
-The code vault holds code and program data. The documents vault holds what people read. Both are shown below, with the level of each entry and what goes in it.
+DevVault is fast working storage for source, worktrees and builds. DocVault is lower-cost storage for documents only. Both are shown below, with the level of each entry and what goes in it.
 
 ```
-Code vault (development store)
+DevVault (fast working store)
 <project>/
 ├── <product>/
 │   ├── <repository>/          tracked source and project configuration only
@@ -40,7 +40,7 @@ Code vault (development store)
     ├── home/                  home folder of an operating-system account made for this project
     └── workers/<worker>/      one worker's session files, notes and state
 
-Documents vault (documents store)
+DocVault (documents only)
 <project>/
 ├── README.md                  entry point that links to each product
 ├── _project/                  current documents and records shared across products
@@ -65,7 +65,7 @@ Two details matter for daily use. First, the two vaults are separate stores. If 
 
 **Product first.** Every product has a matching folder in both vaults, and the product is the unit of ownership and access. What several products share lives in one project-level folder, `_project`, so that a fact has one home.
 
-**Two vaults.** The code vault holds code and program data. The documents vault holds what people read. They are separate mounts, so each one can be shared, mirrored and backed up by its own rule.
+**Two vaults.** DevVault is fast working storage for source, worktrees and builds. DocVault is lower-cost storage for documents only. They are separate mounts, so each one can be shared, mirrored and backed up by its own rule.
 
 **Clean source, separate work.** The repository holds only tracked source. Worktrees, test lanes and build output live under `_work`. The repository stays clean, and `_work` can be rebuilt or cleared without touching real work.
 
@@ -80,7 +80,7 @@ Two details matter for daily use. First, the two vaults are separate stores. If 
 When you have a new file, place it by asking these questions in order. The first question that matches gives the home.
 
 1. Is it a secret or a credential? It goes to the project's approved secret store.
-2. Is it a generated reader view that the definition names? It stays in its declared place in the documents vault. Only the named generator writes it, even though a program produces it.
+2. Is it a generated reader view that the definition names? It stays in its declared place in DocVault. Only the named generator writes it, even though a program produces it.
 3. Does a program read or produce it? Tracked source goes in the repository. Other program data and output go in the named temporary or output area.
 4. Is it human-written material for a reader? It goes in the product's documents area, or in the project-level area if several products share it.
 5. Which reader needs it? Management, release, user, administrator or developer material each has its own area.

@@ -4,14 +4,14 @@ Owner: the project lead. Applies to every project and every machine this skill i
 
 ## The rule in one line
 
-Keep **three stores** -- code, documents, archive -- and never let the loss of one device lose all three.
+Keep DevVault, DocVault and archive as separate stores. Keep source, builds, caches, raw data, dumps and backups outside DocVault.
 
 ## What each store holds, and what it needs
 
 | Store | Holds | What it needs | Backup |
 |---|---|---|---|
-| **Code** | Tracked source, tests, migrations and the files that ship | A fast local working copy. No sharing requirement: each machine that works keeps its own checkout | The repository and its remote are the backup. A working copy is not a backup |
-| **Documents** | Human-reader documents, plans, programs, evidence and generated pages | Shared storage several machines can mount, online, at ordinary speed | Snapshot and restore, with the restore rehearsed. A share without a restored test is not a store |
+| **DevVault** | Tracked source, tests, migrations, worktrees and build staging | A fast local working copy. No sharing requirement: each machine that works keeps its own checkout | The repository and its remote are the backup. A working copy is not a backup |
+| **DocVault** | Documents only, including plans, document evidence and reader-facing generated pages | Lower-cost shared storage accessible to readers | Snapshot and restore, with the restore rehearsed. A share without a restored test is not a store |
 | **Archive** | Superseded versions, cold records and sealed evidence that must be kept but is rarely read | A **separate cold store**, low cost, **no daily backup**, on the cool tier rather than hot | None daily. The weekly snapshot is **create and list only**; restoring from it is a separate, rehearsed operation that needs an owner's explicit approval |
 
 ## What the archive is not

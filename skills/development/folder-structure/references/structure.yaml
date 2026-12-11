@@ -27,8 +27,8 @@ project_shape:
     single_product: "<project>"
   identity_parity:
     expected_products: "The owner-registered product catalogue."
-    multi_product: "Compare the product-directory names in both vaults with product_id in each DocsVault product.yaml and the registered catalogue."
-    single_product: "Map the project root in both vaults to the one registered product; compare its identity with product_id in DocsVault/<project>/product.yaml."
+    multi_product: "Compare the product-directory names in both vaults with product_id in each DocVault product.yaml and the registered catalogue."
+    single_product: "Map the project root in both vaults to the one registered product; compare its identity with product_id in DocVault/<project>/product.yaml."
     rule: "The product identities must match exactly across the catalogue and both vault layouts. Missing, extra, duplicate, or differently named products fail the check. In single_product mode the project README is also the product README; do not create a duplicate."
     during_adoption: "Do not require the legacy tree to pass parity before inventory. Record missing, extra, or differently named product paths in the read-only inventory and approved disposition table; require exact parity only in the final check after approved moves and removals, before enabling the product gate."
 
@@ -222,7 +222,7 @@ sort_questions:
   - question: Is it a secret or credential?
     route: the project's approved secret store
   - question: Is it an explicitly named generated reader view in generated_pages?
-    route: its declared DocsVault destination; the named generator writes it, even though a program produces it
+    route: its declared DocVault destination; the named generator writes it, even though a program produces it
   - question: Does a program read or produce it?
     route: development store; repository for tracked source, named temporary area for other program data and output
   - question: Is it human-authored material for a reader?
@@ -242,10 +242,10 @@ duplication_checks:
   mode: report-only until an owner approves a per-product gate
 
 generated_pages:
-  rule: only the named generator writes a generated page; these human-reader views stay in DocsVault even though a program produces them
+  rule: only the named generator writes a generated page; these human-reader views stay in DocVault even though a program produces them
   candidates:
     - name: area README pages
-      destination: README.md in the corresponding DocsVault area
+      destination: README.md in the corresponding DocVault area
     - name: product progress page
       source: progress_data
       destination: "<product_root>/program/progress.md"
@@ -253,7 +253,7 @@ generated_pages:
       source: release_plan_front_matter
       destination: "<product_root>/program/management/roadmap.md"
     - name: module catalogue and high-level module table
-      destination: their existing owner-approved DocsVault locations; this rule creates no new folder
+      destination: their existing owner-approved DocVault locations; this rule creates no new folder
     - name: release evidence index
       destination: "<product_root>/program/releases/<version>/evidence.md"
 
