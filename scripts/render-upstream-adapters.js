@@ -9,6 +9,8 @@ const YAML = require('yaml')
 const root = path.resolve(__dirname, '..')
 const sha = value => crypto.createHash('sha256').update(value).digest('hex')
 const names = ['design-selection', 'ui-design-engineering', 'gsd-core', 'hyperframes', 'ui-ux-review', 'web-interface-guidelines', 'folder-structure', 'flow-of-work', 'visual-design-production', 'motion-3d-production', 'presentation-design', 'agent-skill-onboarding']
+// The flat marketplace schema requires a release date. Keep it out of the portable skill.
+const adapterReleaseDates = { "folder-structure": "2026-12-11" }
 const anchor = name => 'file-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 for (const name of names) {
@@ -60,7 +62,7 @@ for (const name of names) {
         content_sha256: sha(JSON.stringify(files.map(([file, text]) => [file, sha(text)]))),
       },
     },
-    author: 'Kaidera-AI', license: config.license, updated: metadata.updated,
+    author: 'Kaidera-AI', license: config.license, updated: metadata.updated ?? adapterReleaseDates[name],
     tags: metadata.tags,
     attribution_author: metadata.attribution_author,
     attribution_url: metadata.attribution_url,
