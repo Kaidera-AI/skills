@@ -1302,7 +1302,7 @@ systems, regions and approvals stay outside this public repository.
 
 ### `investor-lead-gen`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external"],"category":"sales-and-marketing","legacy":false,"name":"investor-lead-gen","path":"skills/sales-and-marketing/investor-lead-gen.SKILL.md","posture":"manual-only","review_fingerprint":"144d7e16001028351d18a408e9b9e857ce2dd35ebe73a69cf059eb7e26a7a1b6","risk_level":"high","trust_tier":"unvetted","version":"1.6.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external"],"category":"sales-and-marketing","legacy":false,"name":"investor-lead-gen","path":"skills/sales-and-marketing/investor-lead-gen.SKILL.md","posture":"manual-only","review_fingerprint":"318ffe222682bd3424a709b9379d1f26a7f17b07fcddd7825c658b9bb69249e6","risk_level":"high","trust_tier":"unvetted","version":"1.6.2"} -->
 
 - **Manifest:** [investor-lead-gen.SKILL.md](../skills/sales-and-marketing/investor-lead-gen.SKILL.md)
 - **Function:** Run investor lead generation for an early-stage round: research funds and their decision makers from the funds' own pages, record minimums, competitor conflicts and pitch routes, write one plain first email per person with a deck built for that investor, follow up once, hand replies to the people who take meetings, keep a portable investor database and a dated learning log, and refresh both weekly.

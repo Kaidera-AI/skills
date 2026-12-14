@@ -1,7 +1,7 @@
 ---
 name: investor-lead-gen
 version: 1.6.2
-description: Find investors for an early-stage round, write to each person one to one, follow up
+description: Find investors for an early-stage round, write to each person one-to-one, follow up
   once, hand replies to the people who take the meetings, and keep a reusable investor database and
   learning log. Use for investor lead generation and cold investor outreach by any company or brand;
   customer prospecting belongs to a customer lead-generation skill.
@@ -22,7 +22,7 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/sales-and-marketing/investor-lead-gen
-    content_sha256: 264b9601c0a9d00db268da4809bcf9fa63ceca614660b561c54baf792d446dca
+    content_sha256: 56b02a1b48463a33310b4b5b607d53713a66bffea54c3910a5b405195d269f7a
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-14
