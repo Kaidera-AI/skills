@@ -17,7 +17,7 @@ metadata:
 
 # GSD Core
 
-The GSD method under `kaidera-sdlc` 3.0.0. That page wins; read it first.
+The GSD method under `kaidera-sdlc`. That page wins; read it first.
 
 | GSD | Is |
 |---|---|
