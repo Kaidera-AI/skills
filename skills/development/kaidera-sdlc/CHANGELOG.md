@@ -1,5 +1,11 @@
 # Changelog
 
+- 3.5.4 (2026-12-29) - rewritten as one page: three lanes by risk (FAST, BUILD, GUARDED), one ordered list, cards and
+  records, done means it was seen running, one yes is enough, no idea is dropped, a rule is said once, few tokens.
+  The stage model of 1.4.0 (intent, grill, spec, plan, build, verify, review, ship, maintain) lives on in the
+  references for guarded work and releases. `references/distribution.md` and `templates/intent.md` are gone;
+  `references/cortex-commands.md`, `references/state-and-briefs.md` and `templates/dispatch-block.md` are new.
+
 - 1.4.0 (draft) - adds project-governed release planning: slices, target matrices, gate
   diagnostics, signed-byte fix classes, signing evidence, progress receipts and policy
   integration guidance. Project policy remains authoritative; review pending.

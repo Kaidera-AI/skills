@@ -1,4 +1,5 @@
 # Control bands: deterministic detection, tiered response.
+# Applies to BUILD and GUARDED products that watch a metric. See references/stages.md, "Keep a product healthy".
 # The detection script is version-controlled and unit-tested; no model is involved in
 # detection. The agent is invoked only when a band is breached, at the tier allowed here.
 metric: ci_test_failure_rate          # one metric, one owner, one stable baseline
@@ -7,12 +8,12 @@ baseline: rolling_30d
 rules: western_electric               # catches slow drift and spikes
 tiers:
   1sigma: { action: log }
-  2sigma: { action: diagnose, tools: "Read,Grep,Bash(gh run view *)" }   # read-only
-  3sigma: { action: propose, routes: [pull_request, runbook:rollback-deploy] }
+  2sigma: { action: diagnose, tools: <tools that only read> }
+  3sigma: { action: propose, routes: [<where a proposal goes>, <the page that says how to go back>] }
 outputs:
-  intent: Program/<release>/<epic>/intent/<metric>-<date>.md   # the diagnosis re-enters at stage 1
-  lesson: cortex-log <agent> lesson "..."
-  eval: evals/<metric>-<date>.json                              # the fix ships with its eval
+  intent: <path of the diagnosis note>      # the diagnosis becomes an item in the list
+  lesson: cortex log note --summary "..."   # what was learned, in one line
+  eval: <path of the test the fix ships with>
 triage:
   decisions: [fix_now, schedule, dismiss]
   dismissals_tune_bands: true

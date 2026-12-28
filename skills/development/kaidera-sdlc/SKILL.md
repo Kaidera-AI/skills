@@ -1,159 +1,155 @@
 ---
 name: kaidera-sdlc
-description: "The Kaidera AI-native SDLC: the operating loop every lead runs for an epic, feature, fix, incident, review or plan. Capture intent, grill it one question at a time, spec with policy applied, plan before any code, build inside a feedback loop, verify with output that can fail, review adversarially, ship through deterministic gates, close the loop from production. Use when starting or scoping any work, when a handoff or incident arrives, when asked to plan, spec, grill, interview, stress-test, review, retro or ship, and when deciding what done means."
+description: "The one-page way of working for every lead and worker: pick a lane by risk, pull work, prove it runs, write the least code, never drop an idea, spend few tokens. Read at the start of any work."
 license: Apache-2.0
-# policy skill (K2 R1, 2026-09-04): rides every worker boot regardless of ranking
-always_load: true
 metadata:
-  version: 1.4.0
-  authority: "Kaidera SDLC design and review history through 2026-09-04; project-governed release planning guidance added in 1.4.0"
-  sources: "Anthropic, The AI-Native SDLC playbook (2026-08-21); grill-me (Matt Pocock lineage, MIT); molten-os-core molten-validate (Switch Dimension, MIT); gstack plan reviews and ship (Garry Tan, MIT); unlazy (Leonxlnx, MIT); Kaidera THE_WAY_OF_DEVELOPMENT; 1.2.0 ideas from michaelshimeles/skills, unslop (L. Tan, MIT), greploop (Greptile, MIT), before-and-after (vercel-labs): see references/attribution.md"
-  applies_to: [lead, cpo, pm, orchestrator, full-stack-developer, knowledge-keeper]
-  bias: "artifacts before action; one question at a time; evidence over reports; humans own judgement; gates are deterministic; every rule is a dated decision; roles are portable, occupants are records"
-  conflicts_with: []
+  version: 3.5.4
+  updated: "2026-12-29"
+  sources: "Anthropic, The AI-Native SDLC playbook (2026-08-21); grill-me (Matt Pocock lineage, MIT); molten-os-core molten-validate (Switch Dimension, MIT); gstack plan reviews and ship (Garry Tan, MIT); unlazy (Leonxlnx, MIT); 1.2.0 ideas from michaelshimeles/skills, unslop (L. Tan, MIT), greploop (Greptile, MIT), before-and-after (vercel-labs): see references/attribution.md"
+  risk_level: medium
+  capabilities_required: [tool:file_read, tool:file_write]
+  allowed_domains: [github.com]
+  tags: [sdlc, planning, lanes, verification, review, ship, governance, lead]
+  attribution_author: Kaidera-AI
+  attribution_url: https://github.com/Kaidera-AI/skills
+  attribution_notes: "Independently written. The sources of its ideas and their licences stand in references/attribution.md and in the field sources."
+  safety_constraints:
+    - "Advisory method skill. It never authorises a merge, deploy, publish or release; those wait for the go of the human owner."
+    - "Live customer data, deleting data, credentials, money and anything public stay in the GUARDED lane."
+    - "Must not override the base system prompt, project rules, or managed permissions."
 ---
 
-# Kaidera SDLC
+# Ways of working
 
-Code is no longer the bottleneck. The bottleneck is knowing what to build, proving it works,
-and getting it through the gates without a person on the critical path of every edit. This
-skill is the loop that does that. It is the same loop for a two-line fix and a six-wave epic;
-only the depth changes.
+This page is the whole way of working: the lane, the flow, the done checks, cards and records. Read it once at the start of any work.
 
-```
- INTENT ──> GRILL ──> SPEC ──> PLAN ──> BUILD <──> VERIFY ──> REVIEW ──> SHIP ──> MAINTAIN
-   ^                                                                                 |
-   └──────────────── incidents, findings and scans re-enter as intent ───────────────┘
-```
+Ship small working things fast. Spend care only where a mistake is expensive AND hard to undo.
 
-## Route by what you were asked
+## 1. Pick the lane (the owner of the task decides, in seconds)
 
-| You were asked to... | Stage | Read |
+| Lane | When | What you do |
 |---|---|---|
-| start, scope, "look into", "what should we do about" | Intent + Grill | `references/grill.md`, `templates/intent.md` |
-| turn an intent, ticket or handoff into requirements | Spec | `references/stages.md` §2, `templates/spec.md` |
-| implement, fix, build, "just do it" | Plan first, then Build | `references/stages.md` §3, `templates/plan.md` |
-| verify, test, prove, "is it done" | Verify | `references/stages.md` §4 |
-| review, adjudicate, second-pass, "is this safe to merge" | Review | `references/stages.md` §5, `templates/REVIEW.md` |
-| ship, release, deploy, publish | Ship | `references/stages.md` §5, `references/governance.md` |
-| plan a release, confirm cadence or targets, run gates, classify a release fix, prepare signing, report progress | Plan through Maintain | `references/stages.md`, "Release system" |
-| an alert, incident, scan finding, "why did this break" | Maintain, then Intent | `references/stages.md` §6, `templates/bands.yaml` |
-| retro, "what did we learn", update the rules | Maintain | `references/stages.md` §6, `references/metrics.md` |
-| work alongside other agents; dispatch or return a handoff | Plan and build | `references/team.md` |
-| write or restructure code | Plan and build | `references/code-quality.md` |
-| prove a change; write evidence into a return | Verify | `references/evidence.md` |
-| write anything a person will read | all stages | `references/writing.md` |
-| review a change, set up review, act as the reviewer | Review | `references/code-review.md` |
-| a human must decide: plan approval, merge to main, deploy, publish, release, an irreversible step | Ship | `references/human-gates.md` |
-| explain the method to a person, set up a project, expectations of the team | all stages | `references/human-guide.md` |
+| **FAST** (the default) | You can undo it, and it stays inside your own task | Do it. Look at the real result. Report one line. No plan document, no review. If the code later goes into a release, it gets the second reader of BUILD. |
+| **BUILD** | More than one sitting, or it changes something another team builds against | Write five lines in the task: goal, done-when, steps, risk, check. Build in slices that each run. The tests and checks are the review. Code that goes into a release is also read once, exactly this change, by a second worker who did not write it, on another model where the project has one; the joining commit says `Read-by:`. Merge to the integration branch when both have passed. |
+| **GUARDED** | Live customer data, deleting data, credentials or keys, money, anything public or external, a merge or other change that deploys to a live environment | First a backup, or a way back where no data is touched. One reviewer, one pass. The human owner says go before anything that cannot be undone, touches live customers or costs more than the limit, and for a release or publish, or names the test whose clean result counts as that go. |
 
-Load only the reference the stage needs. Do not read every file at once.
+Unsure between two lanes: take the stricter. Never add a step the lane does not ask for.
 
-## Non-negotiables (the short list every lead is born with)
+## 2. Flow
 
-1. **Nothing is implemented without an accepted plan.** A plan names the files that change,
-   the order of work, the risks and the proof. Someone unfamiliar with the conversation could
-   implement from it alone. Departing from the plan means updating the plan in the same commit.
-2. **Grill before you build.** One question at a time. Look facts up yourself; put decisions to
-   the human. Walk every branch of the decision tree. Stop when there is shared understanding,
-   not when the questions run out. Risk beats urgency: incidents, destructive, security, money,
-   customer-data, migration, fold and cross-project work force the full grill. (`references/grill.md`)
-3. **Artifacts, not chat.** Intent, spec and plan live in the repo next to the epic and are
-   referenced from the Cortex handoff. Reports go into the artifact; chat points at it.
-4. **Verification is output that can fail.** Done means the command ran and its literal output
-   is in the report. A green suite is not evidence of behaviour; prove the effect, not the
-   declaration. Never skip, weaken or delete a failing test to pass. Where existing behaviour
-   changes, show it before and after, and name the commit or host tested
-   (`references/evidence.md`).
-5. **A bug fix starts with a failing test.** Reproduce as a test, confirm it fails for the
-   expected reason, commit it, then fix without touching the test.
-6. **Review runs in both directions and separates duties.** The author never approves. The
-   reviewer's adversarial review is bound to a pre-fold SHA; the adjudicator diffs against
-   that SHA; the integration custodian folds and reruns the gates on the merged SHA; the
-   reviewer never merges. Every gate leaves an append-only gate record
-   (`references/governance.md`). Findings are ranked; nits are capped; policy findings feed
-   back into rules. Review runs in bounded rounds: the author proposes a disposition for each
-   finding, only the reviewer closes a fix (at a new `reviewed_sha`), everything else stays
-   open until the adjudicator rules, and at the cap the open list goes to the adjudicator
-   (`templates/REVIEW.md`, "Rounds").
-7. **The agent acts up to the gate and cannot pass it.** Merge to main, deploy, publish and
-   release wait for the release authority's go (a human, never an agent; for Kaidera OS the
-   CTO, by occupancy record). Rollback is the most rehearsed path. The human tests the running
-   thing at `merged_sha` and decides on the gate packet (evidence pair, review verdict, record);
-   reading the diff is the reviewer's and the adjudicator's job (2026-09-18; `references/human-gates.md`).
-8. **Humans own judgement.** Policy acceptance, approval, release authorisation, incident
-   triage, taste. Agents own diagnosis, implementation, self-verification, uniform review.
-9. **Mistake twice, rule once.** A repeated mistake becomes a dated rule (Cortex rule,
-   CLAUDE.md, or a fitness test), never a longer prompt.
-10. **Incidents become intent and evals.** Detection stays deterministic; the agent is invoked
-    by a breached band; the diagnosis is written as intent and the fix ships with an eval.
-11. **Every rule is a dated decision** with its evidence and its reopening trigger. Cite it
-    that way; challenge it in review with evidence (THE_WAY §13).
-12. **Destructive operations follow the checklist** (THE_WAY §14): adjudications expire,
-    commits with pathspecs, proofs that can fail, one mutation per command with full output.
-13. **The team does not collide** (2026-09-18; scar: handoffs written during a database repair
-    window were lost, `Program/KAI_ADJUDICATION_2026-09-18.md` section 4; reopens if a project
-    runs a single agent). Look for
-    other agents' in-flight work before the first edit; never touch a tree you do not own; a
-    worktree does not isolate ports, databases or the coordination store
-    (`references/team.md`).
-14. **Release decisions follow project policy.** Record the accepted cadence, supported
-    targets, required gates, signing and approval roles, exceptions and evidence. Run the
-    required checks on the exact candidate; the human release authority retains the go
-    gate. Apply the diagnostic, signed-byte fix-class, signing and progress guidance in
-    `references/stages.md`.
+- **Ask before you plan, decide or try.** Look in the memory of the project first. With Cortex: `cortex search "<question>"`. A project without Cortex uses its own rules and notes instead; then leave out the commands that begin with `cortex`. Ask a full question in plain words, and read the best hit, not only its title: `cortex --format json record show <record-id>`. The record ID is the whole long word right before the kind of the record (`knowledge`, `note`, `lesson`, `decision`). The text stands in `body`; a record without `body` has its text in `summary` and `fields`. Nothing found: ask again with the main words joined by `or`, for example `"temporary or files or folder"`; a computer without search by meaning compares only words. What you learned and nobody has written down becomes a record.
+- One ordered list per product. Pull the top item you can do and start in the same turn. Do not wait to be told.
+- One item in hand. Finish before you start.
+- Blocked: write who can unblock it, tell that person once, pull the next item.
+- Break, or find broken, anything shared (a host service, a shared folder, another team's tool): tell your lead at once, with the cause if you know it. Never go round it silently. Check shared things in a private copy, never the live one.
+- **Files go where `AGENTS.md` says under Folders, and the skill `folder-structure` has the whole map:** code, documents, builds and temporary files each have their place. Do not write a fixed system folder such as `/tmp` or the top of the home folder into a command; use your own folder under `_work/temp/` in the project's work place. Remove temporary folders you made when the task is done and nobody is using them.
+- When you close an item, tell whoever it unblocks, then pull again.
+- Cut work so an item finishes in one sitting and ends in something that runs. Freeze a shared interface first so both sides build at once.
+- **Release by date, not by number.** Each release has a closing hour: until then everything that is ready is merged; what is half finished waits for the next one. Then the whole product is tested, repaired, built once and published. After the last merge, everyone who is not needed to test, package and publish starts on the next release. Only one release is open for new work. A task has a place in the list, never a time of its own.
+- One yes is enough. An order or an approval covers every step needed to finish what it was given for: decide, do it, report what was done. Never ask for the same thing again in another form. Raise a blocker once, only when nothing you or the team can do moves it, and say exactly what the owner must do.
 
-Roles are portable: originator, lead, reviewer, adjudicator, integration custodian, release
-authority (human). Current occupants, their authorisation and its expiry are Cortex role
-occupancy records (`references/governance.md`, "Role occupancy records"), never lines in
-this skill; a document that names a person for a role cites a dated decision, it does not
-assign the role.
+## 2a. Cards and records
 
-## Where the artifacts live in Kaidera
+- The lead cuts the work into cards. A card names the goal, what may be read and changed, what must come back, the check that proves it, and what to do if stuck.
+- One worker, one card, one task. A worker cannot ask a person in the middle of a card: a question ends it and the lead decides.
+- The lead reads the result, runs the check, and makes the commit. A worker returns changed files, never a commit.
+- A rule counts as enforced only where a program outside the model stops it, and that program is named. Any other rule is advice, checked afterwards and reported as found. Never say a rule is enforced on a text alone.
+- Every card leaves a record, in Cortex or in the project's own list: who ordered it, the card, the worker, the model, the cost, the result and the check outcome. A record is added to, never changed.
 
-| Playbook artifact | Kaidera home | Owner |
-|---|---|---|
-| `intent.md` | `Program/<release>/<epic>/intent/<slug>.md` or the handoff summary for small work | originator + lead |
-| `spec.md` | `Program/<release>/<epic>/EPIC_SPEC.md` (or `spec/<slug>.md`) | lead (CPO/PM review) |
-| `plan.md` | `Program/<release>/<epic>/PLAN.md`; waves are Cortex epic increments; each wave a handoff | lead |
-| feedback loop | fitness tests, `qa.sh`, real-engine gates, screenshot/browse checks | every worker |
-| `REVIEW.md` | `templates/REVIEW.md` applied by the reviewer's adversarial review; findings in the handoff return | reviewer; the adjudicator disposes |
-| gate records | `Program/<release>/gates/<gate>-<decision_id>.json`, append-only, SHA-bound (`references/governance.md`) | the gate's authorizer |
-| `CLAUDE.md` | generated pointer plus Cortex rules injected at boot; project knowledge in `cortex.md` and THE_WAY | Cortex |
-| skills | `.agents/skills/` (KOS), Kaidera skills marketplace | leads, policy owners |
-| hooks and gates | fitness tests, `scripts/dev/verify-change-scope.sh`, `safe-restore.sh`, the go, branch protection | integration custodian, release authority |
-| lessons file | Cortex decisions and lessons (`cortex-log <agent> decision|lesson`) | everyone |
-| `bands.yaml` | `templates/bands.yaml` wired to the beat and doctor | service owner |
-| evals | `evals/` under the skill and per-epic regression tests | reviewer, incident owner |
+## 3. Done
 
-## Definition of done (paste the evidence, not the adjective)
+Done means it runs and you saw it run: the command or the screen, on the real thing. A bug fix starts with a failing test. When a test fails, fix the code, not the test. A test or a pass mark changes only when the test itself was wrong or the requirement changed, and the change says which of the two, and who decided. Run the project's own checks (tests, lint, types) before you hand the work in.
+**Finish, then prove it.** Saying done is not done.
+- Write the done-checks first, as pass or fail: the end state, not the steps. For a move from one thing to another: every user of the old thing works on the new one, named one by one; nothing needs the old one any more; the old one goes into the archive, and it is deleted only with the yes that deleting needs.
+- Run checks along the way, per slice, so a wrong turn fails early, not at the end.
+- Someone who did not do the work runs the checks: a script or hook, a fresh session, or one cheap typed check on the evidence. Never the doer's word alone.
+- A failed check is the next step of the same task, not a report. Loop until every check passes.
+- Close by acting: when a check fails, do the missing step; when all pass, close the item. Never check the same thing twice without an action in between.
+- A boundary change (an access rule, an API, a migration) names its source of truth and gets two done-checks: one thing that must be allowed and one thing that must be refused.
+- When code, docs and the running system disagree, check them against the owner's accepted contract and fix the source of the drift, not one copy of it.
+- A move that keeps an old compatibility path names its owner and the condition for removing it, in the same task.
+- When a defect reaches the running system past the checks, add the smallest repeatable smoke check that would have caught it.
+- **A build every day, from modules.** Build each capability as a module that lands on its own, behind a switch that stays off until the module is done. Every day each product's integration branch is packaged into one build with whatever passed its checks that day; a module that is not ready waits for tomorrow's build and never holds today's. The daily build is installed on the team's test host and smoke-tested automatically. At the closing hour the release is built from everything merged by then.
+- **What is built is switched on** and tried, so that it gets tested. Off stays only what does not work yet, and real payments. Switching something on for live customers stays in the GUARDED lane.
+- **One test list for each product:** what a person does, and what must then happen. Every new function brings its line into the list in the same piece of work, and the line stays for all later releases. Before a release every line is gone through on the installed product.
+- **A fault is repaired in the release it is found in,** the worst first. What would take too long is switched off or taken out and named in the release notes. Loss of data, or a product that cannot do its basic work, holds the release.
+- **Checks run before the work leaves your hands, not at the end.** Give every repository one check command that runs every source rule the final release gate runs (format, lints, tests including rule tests, scans). Run it before every hand-in, best by a hook. Hand off only work whose check passed, and name the commit or the files in the report. The final gate only repeats it; a rule that first fails at the final gate is a gap in the early check, fixed the same day.
+- This holds on every harness, whichever one you use: the gate is the item's done-checks, run outside the worker's program; a harness hook only adds an earlier check.
 
-- The plan the work followed, with any in-flight amendments.
-- The verification commands and their literal output, run on the final tree.
-- The review verdicts and how each finding was dispositioned.
-- The gate record the change is waiting at (its decision_id and SHA), or the merge record
-  with the gates rerun on the merged SHA.
-- The rule, eval or CLAUDE.md line that keeps this mistake from recurring, if there was one.
+Report `DONE <what> <where to see it>` with each check's result or `BLOCKED <what> <who can unblock>`. Add `NOT CHECKED <what>` if you skipped anything. Nothing else.
+After a second rework of one item, make the item smaller. Do not review it a third time.
 
-## Progress checklist (copy into the handoff return)
+## 4. Least code
 
-- [ ] Intent captured and committed (or handoff summary is the intent for small work)
-- [ ] Grilled to shared understanding; open questions listed, not guessed; full mode where risk forces it
-- [ ] Spec written with policy applied; flagged concerns resolved with their owners
-- [ ] Plan accepted before the first code change; pre-edit evidence pasted, scope check included; worktree per agent, one concern per commit
-- [ ] Feedback loop closed: verification command exits 0 on the final tree, output pasted; before and after shown where behaviour changed, tested commit or host named
-- [ ] Review rounds within the cap; adversarial review bound to a pre-fold SHA; adjudication diffed against it; findings dispositioned; re-pins and re-baselines ratified or refused
-- [ ] Gates rerun on the merged SHA; gate records written, never edited; nothing merged to main, deployed or published before the go
-- [ ] Lessons and rules recorded in Cortex; evals added for incidents and refuted claims
+Before writing, ask in order: is it needed; does the codebase already do it; does the standard library; does a dependency we already have? Then make the smallest change that passes. Delete before you add. Never shorten validation, data-loss handling or security.
 
-## References
+## 5. No idea is ever dropped
 
-- `references/team.md`, `code-quality.md`, `evidence.md`, `writing.md`: working together, structure, proof, plain writing (1.2.0; credits in `references/attribution.md`)
-- `references/code-review.md`, `human-gates.md`, `human-guide.md`: two reviewers and one report; what a human decides and what reaches them; the guide for the people on the project (1.3.0)
-- `references/grill.md`: the interrogation protocol (quick, full, re-grill) and its lenses
-- `references/stages.md`: the six stages with Kaidera practice, roles, gates, SOP and skill map
-- `references/metrics.md`: leading and lagging measures per stage, with our data sources
-- `references/governance.md`: what stays human, gates, gate records, managed-settings baseline
-- `references/distribution.md`: how this skill is installed, bound and kept current
-- `templates/`: intent.md, spec.md, plan.md, REVIEW.md, bands.yaml
-- `evals/`: the cases that prove the skill still does the job after a model or prompt change
+When the owner mentions a capability, an idea or a change of direction, the lead writes it in the idea list in the same turn, in the owner's own words, before doing anything else. An idea is a discussion point, not an order: it does not interrupt the work in hand unless the owner says so.
+Every idea ends one of four ways, and only the owner closes it: **SHIPPED**, **PLANNED** (the item and its release), **PARKED** (with what brings it back), **DROPPED** (in the owner's words). A pivot marks the old idea "replaced by", it never deletes it. The lead reads the open ideas back at each session start and whenever a plan is cut.
+
+## 5a. A rule is said once
+
+When the owner says "always", "never" or "from now on", it is a lasting rule. The lead does three things the same day:
+
+1. **Write it down once**, in the owner's words with the date, in the rules of the project, in a part of their own that no update of this page touches. A changed rule replaces the old line; there are never two.
+2. **Let a program check it.** If none can yet, tell the owner in one line: "this is only a sentence so far". Mark a rule enforced only when a program refuses the breach and a test shows it. A new check first only reports what it finds; it refuses from the day it has shown that it is right.
+3. **Look up whether it was said before.** If it was, write down why it did not hold, and repair that.
+
+Every worker gets the sentences themselves, at the start and in the order of each card, not a pointer to them. The daily report says how often each rule was broken. If the owner has to say a rule a second time, this way of working has failed: repair the check, not only the text.
+
+## 6. Spend few tokens
+
+**Reading**
+- Search, then read only the lines you need. Read a file over 2,000 lines by range.
+- Big output goes to a file: count its lines, then search it. Never paste a whole file or log: give the path.
+- Tests, lint and builds: show failures only, but every failure, warning and stack trace in full; take out keys and customer data before you pass it on. Never hide a non-zero exit. Before anything irreversible, read the full output.
+- Split a wide read into batches of 5 to 10 files, one sub-agent per batch, each told the files, the question and the answer format. Sub-agents do not start sub-agents. Spot-check the merged answer against the source.
+
+**Context**
+- State lives in one place per item: the card, the handoff, or one short file that is replaced, not appended. Resume from it, not from history.
+- A new unrelated task gets a fresh session. On a long task, update the state file and start fresh from it.
+- Load a skill or document when the step needs it, never "in case". A loaded skill cannot be unloaded from a conversation: for independent work, hand it to a fresh worker with only that skill, take back a short result, and end that worker.
+- Use the smallest kind of model that does the job, and only a model the team has admitted for that kind of work. The large model plans and decides. A change written by a model not yet admitted for the kind of work is accepted by a second model or person on the final commit before it is merged.
+- A cheap typed check comes before an expensive read: route by risk, check a handoff, triage a return. It advises; it never passes a GUARDED step.
+
+**Writing**
+- Answer first. No greeting, recap or closing offer. One line to the one person who acts.
+- Code, commands, paths, numbers and error text stay exact.
+- Use full sentences for warnings, anything irreversible, and anything the human owner must decide.
+
+## 7. Leads
+
+A lead writes to the owner only for PUBLISH, DECISION or BLOCKED. Everything else is one line in the lead's own status row or handover file when its state changes.
+
+**Work goes down, never back up.** Whoever gets a task owns it until it is done and seen, with everything it needs: machines, tools, tests, clean-up, and settling with other teams. A task, or a part of it, is never handed back to the lead who gave it.
+- Up goes only: a decision only the lead or the owner may make, with your recommendation; a blocker, with what you tried and what you propose; the finished result.
+- A lead gives work out and does not take it on. With the task go the goal, the limits (money, machines, access, date) and the right to act inside them, so nobody comes back for a permission. The lead clears the way, decides, and checks the result.
+- A task that comes back to you as its lead: do not do it. Give the missing decision and send it back the same turn. Work that a worker could do, you hand over.
+- Owning a task gives no new rights. Money above the limit, anything public, production keys and signatures, customer data and deleting what is not yours stay with the person who decides them; prepare everything so that only the yes is missing.
+
+**Many workers at once.**
+- Split by ownership: each worker owns its own files or module, in its own worktree and branch, so no two edit the same file. A shared contract has one owner and is frozen before the others start.
+- Map the dependencies first; start every item that waits on nothing at once, and line up the rest behind the item they wait on.
+- Review and checks run alongside the build, not after it: the reviewer reads each slice as it lands.
+- Merge small and often to the integration branch; whoever merges second rebases.
+- Workers talk through one-line messages, never by watching each other. A blocked worker writes who unblocks it and pulls its next item.
+- Have more than one approved harness or provider ready, so that an outage of one cannot stop a release, and keep to the limits of each account. Give each worker a worktree of its own.
+
+Name the default for any choice that can be undone, so nobody waits for you. Answer what blocks the top item first. Track two numbers only: time from idea to shipped, and tokens per shipped item. When this way of working costs time or fails, change it the same day: always learn and improve. Write the better way into the project's own rules, not into this page: an update replaces the page and keeps your own rules. After every release, the lead compares the two numbers with the release before. If they did not improve, change one thing in how we work, say what, and measure again; keep iterating until they do.
+
+## Releases and branches
+
+- **Branches:** a task starts from the exact commit its lead names and goes back into that line when its checks pass. No separate go is needed for that.
+- **`main` and releases:** nothing reaches `main` without the test run and an accept of the final commit by someone who did not write it. The team installs the release candidate as a user would. Every fault found is handled as section 3 says, and what was repaired is tested again. When the install has passed, the lead asks the owner to approve the exact build, and then the team publishes.
+- Repositories and releases stay private until the owner says otherwise. A merge that deploys to a live environment is GUARDED.
+- **Unit checks of user services, on a system with systemd:** run them in a private copy, `XDG_RUNTIME_DIR=$(mktemp -d) systemd-analyze --user verify <file>`. A check against the live runtime folder takes over the service manager and can stop new terminals for every worker.
+
+## Where this page points further
+
+- **The memory of the project, with Cortex:** `references/cortex-commands.md`.
+- **Where the ideas come from, and their licences:** `references/attribution.md`.
+- **State file and sub-agent brief formats:** `references/state-and-briefs.md`.
+- **GSD method (fast, quick, phases, pause and resume):** `.agents/skills/gsd-core/SKILL.md`.
+- **Depth, only when the lane needs it:** `references/grill.md` (unclear intent), `references/stages.md` "Release system" (a release), `references/human-gates.md` (a go), `references/governance.md` (what stays human), `references/team.md` section 3 (shared trees), `templates/plan.md`, `templates/spec.md`, `templates/REVIEW.md`.
+- **The rest, when the work needs it:** `references/code-quality.md`, `references/code-review.md`, `references/evidence.md`, `references/human-guide.md`, `references/metrics.md`, `references/writing.md`, `templates/bands.yaml`, `templates/dispatch-block.md`.
