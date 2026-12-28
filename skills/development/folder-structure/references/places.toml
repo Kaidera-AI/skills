@@ -1,0 +1,71 @@
+# Example list for a Kaidera Linux server. Each [[place]] lists the names allowed directly inside that folder.
+# Use your server's paths and mount points. The guard skips a place if its required mount is absent.
+# Add an exact name to the matching names list. In path, * matches one whole folder name. In names, * matches any characters.
+
+workers = []                     # The installer fills in worker names. Fill these in if you copy the example by hand.
+
+[guard]
+# The guard reports misplaced items. It never moves or deletes files or stops work.
+tell = []                        # Leave empty to report locally. A notification command can use {to}, {subject} and {body}.
+
+[[place]]
+path = "/"
+why = "The system disk is for the operating system, installed programs and a limited system log."
+lead = "the owner of this server"
+right = "Work goes to /srv/devvault/<project>, documents to /srv/docvault/<project>."
+names = ["afs", "bin", "boot", "config.partids", "dev", "etc", "grub2", "home", "lib", "lib64", "lost+found", "media", "mnt", "opt", "proc", "root", "run", "sbin", "srv", "sys", "tmp", "usr", "var"]
+
+[[place]]
+path = "/srv"
+why = "Two folders: one for work, one for documents."
+lead = "the owner of this server"
+right = "Work goes to /srv/devvault/<project>, documents to /srv/docvault/<project>."
+names = ["devvault", "docvault"]
+
+[[place]]
+path = "<home>"
+why = "The home folder is for application data. Keep project files in their project folders."
+lead = "the owner of this server"
+right = "Work goes to /srv/devvault/<project>, temporary files to _work/temp/<your name> in it."
+names = [".*", "cortex-v2", "kos"]
+
+[[place]]
+path = "/srv/devvault/*/_work"
+mount = "/srv/devvault"
+why = "Keep worktrees, build results, caches and temporary files in their own folders."
+lead = "the owner of this server"
+right = "Worktrees go to _work/worktrees, build results to _work/builds, caches to _work/cache, temporary files to _work/temp/<your name>."
+names = ["worktrees", "builds", "cache", "temp"]
+
+[[place]]
+path = "/srv/devvault/*/_work/temp"
+mount = "/srv/devvault"
+why = "One folder for each worker, so that everybody can clear their own."
+lead = "the owner of this server"
+right = "Put your own temporary files in the project's _work/temp/<your name> folder."
+names = []
+workers = true
+
+[[place]]
+path = "/srv/docvault/*"
+mount = "/srv/docvault"
+why = "Documents lie in three folders, so that everybody finds them."
+lead = "the owner of this server"
+right = "Goals, decisions and plans go to program, everything about the product to docs, old versions to archive."
+names = ["program", "docs", "archive", ".*"]
+
+[[place]]
+path = "/srv/docvault/*/program"
+mount = "/srv/docvault"
+why = "Goals and decisions in one folder, releases in the other."
+lead = "the owner of this server"
+right = "Goals, decisions and the ideas list go to program/management, plans and proofs of a release to program/releases."
+names = ["management", "releases", ".*"]
+
+[[place]]
+path = "/srv/docvault/*/docs"
+mount = "/srv/docvault"
+why = "One folder for each kind of reader."
+lead = "the owner of this server"
+right = "Design and research go to docs/developer, setup and running to docs/admin, guides to docs/user."
+names = ["developer", "admin", "user", ".*"]
