@@ -1,6 +1,6 @@
 ---
 name: design-selection
-version: 1.1.0
+version: 1.2.0
 description: Select a design skill for static graphics, decks, motion/3D production, interface
   polish, native interaction or rendered video. Use when choosing design capabilities or deciding
   which design workflow owns a requested deliverable.
@@ -14,17 +14,17 @@ kaidera:
   allowed_domains:
     - github.com
     - registry.npmjs.org
-  content_hash: edd820ffaa504464c32a480cec09b2dc80f3a6ebdc5c0aab9ca09e84f2650079
+  content_hash: 29438a04fdc78ba472ebfd4d1ec0b390705b38ca59c42a93e022c6d7371dc72d
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/development/design-selection
-    content_sha256: fd3aeaae678836b6a2bda5457ea26a808250570e523ca201a793936a779de03b
+    content_sha256: d911dadb78d2fa5022392b0135e09a96abded4247ef500ab4b0447964a5b4aaa
 author: Kaidera-AI
 license: CC-BY-4.0
-updated: 2026-10-18
+updated: 2026-11-21
 tags:
   - design
   - routing
@@ -54,6 +54,7 @@ Route by the requested deliverable and action, then load one owning skill plus n
 | 3D scene, motion asset or existing Remotion production | `motion-3d-production` | Keep the chosen renderer; inspect the encoded export. |
 | UI/UX critique, technical audit or resilience hardening | `ui-ux-review` | Critique/audit report; harden edits only the accepted scope. |
 | Web implementation guideline review | `web-interface-guidelines` | Read the pinned local snapshot; preserve stack-specific context. |
+| UI copy on a screen or wireframe | `ui-design-engineering` | Judge suggestions in screen context; preserve approved and required wording. |
 | UI component craft, visual polish, responsive interaction | `ui-design-engineering` | Preserve the existing design system and framework. |
 | Web motion implementation / review / codebase audit | Emil `animate` / `review-animations` / `improve-animations` | Keep implementation and read-only review distinct. |
 | Mobile web / PWA interaction | Emil `mobile-native` | Real-device evidence differs from desktop emulation. |
@@ -62,6 +63,10 @@ Route by the requested deliverable and action, then load one owning skill plus n
 | Multiple UI variants / worst-case UI data / library choice | Emil `prototype` / `break-ui` / `pick-ui-library` | Select when the user requests that activity. |
 | Exported promo, explainer, titles or HTML video composition | `hyperframes` | Deterministic video, local render, retained media provenance. |
 | Named existing framework or library | Its matching workflow | Keep the user's chosen stack. |
+
+### UI copy review scope
+
+Review the words on the screen they belong to, with the user's task in mind. Preserve approved and required wording. A tool that looks for weak wording is optional and only reports: treat each finding as a prompt to look, not as an automatic edit or a quality gate.
 
 The available Kaidera source candidates in this selection are `ui-ux-review`, `web-interface-guidelines`, `ui-design-engineering`, `hyperframes`, `visual-design-production`, `motion-3d-production` and `presentation-design`; specialist Emil entries are source-linked options, not installed dependencies. Their respective references identify the exact upstream pins and specialist paths. Check availability before invoking a name; missing selection calls for reading the pinned source or proposing its reviewed plain-file import.
 
