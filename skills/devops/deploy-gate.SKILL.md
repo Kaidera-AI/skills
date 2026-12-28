@@ -1,9 +1,10 @@
 ---
 name: deploy-gate
-version: 1.0.0
+version: 2.0.0
 description: |
-  Gates pushes, pull requests, merges, releases, and deployments on exact target,
-  current authorization, quality evidence, and rollback readiness.
+  GUARDED only: a release, a publish, or a push or deploy to main, a protected
+  branch or production. One safety net, one reviewer, the human go. A merge to
+  the integration branch is not gated here (kaidera-sdlc wins).
 
 kaidera:
   category: devops
@@ -19,7 +20,7 @@ kaidera:
 
 author: Kaidera
 license: Apache-2.0
-updated: 2026-07-29
+updated: 2026-12-05
 tags: [deployment, release, git, authorization, rollback]
 
 parameters:
@@ -36,34 +37,25 @@ safety_constraints:
 
 # Deploy Gate
 
-Run this gate immediately before any push, pull request, merge, release, or
-deployment.
+**GUARDED only.** Use this for a release, a publish, or a push, merge or deploy to
+`main`, a protected branch or production. A merge to your project's integration
+branch when CI is green is BUILD, as long as that merge deploys nothing to a live
+place: tests and CI are the review, and no gate runs. A
+push follows your project's git rule
+(the skill `kaidera-sdlc`, it wins).
 
-## Required checks
+Before the step:
 
-1. Resolve the exact repository, branch, environment, account, and region or
-   cluster where relevant.
-2. Confirm the action is inside the operator's role and approved scope.
-3. Read the current authorization and verify that it covers this action and target.
-4. Re-check present safety: source revision, target baseline, dependencies,
-   credentials, maintenance window, capacity, and conflicting changes.
-5. Verify the required quality gates from fresh output.
-6. Confirm rollback, recovery, and post-change verification.
+1. Name the exact repository, branch, environment and account (and region or cluster).
+2. Check that the human go you hold covers this action and this target. A go is
+   permission, not proof that the target is safe now: if it is old or the target
+   has changed, ask again.
+3. Have one rollback or backup ready.
+4. Read fresh test and CI output for the exact revision you ship.
 
-Authorization proves permission, not current safety. Stop when authorization is
-stale, target state changed, or rollback is no longer credible.
+After the step, look at the real result: configuration, workload health, outside
+reachability and the user journey.
 
-## Output
-
-Return:
-
-- `PASS` or `BLOCKED`
-- exact action and target
-- source revision or artifact digest
-- authorization reference
-- quality evidence
-- rollback and verification plan
-- residual risk or the smallest decision needed to proceed
-
-After an authorized deployment, verify configuration, workload health, external
-reachability, and the relevant user journey separately.
+Report `DONE <action and target, revision or digest> <where to see it>` or
+`BLOCKED <what> <who can unblock>`. Add `NOT CHECKED <what>` for anything skipped.
+Never put a credential in a command, a log or the report.
