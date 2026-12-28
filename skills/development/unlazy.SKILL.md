@@ -1,12 +1,11 @@
 ---
 name: unlazy
-version: 1.0.1
+version: 1.1.0
 description: |
-  Completion discipline for substantial autonomous work. Write acceptance gates
-  before executing, decompose with a Depth Tree, and re-measure every claim
-  against evidence before reporting. Use when the failure mode is quiet
-  incompleteness: long or multi-part tasks, work returned half-done, exhaustive
-  audits or migrations, or parallel work streams.
+  An optional technique inside the BUILD lane, not a gate. For long or multi-part
+  work where the risk is quiet incompleteness: write checkable gates, split with a
+  Depth Tree, and check each claim against evidence before you report. Skip it for
+  FAST work. kaidera-sdlc wins.
 
 kaidera:
   category: development
@@ -24,7 +23,7 @@ kaidera:
 
 author: kaidera-ai
 license: MIT
-updated: 2026-10-10
+updated: 2026-12-05
 tags: [completion, verification, gates, decomposition, evidence, orchestration]
 
 attribution_author: Leonxlnx
@@ -46,6 +45,8 @@ safety_constraints:
 ---
 
 # Unlazy
+
+**An optional technique for BUILD work, not a gate** (the skill `kaidera-sdlc` wins). Most work needs only the five lines of plan, tests and CI; FAST work needs no ledger. The ledger is for the owner of the work. Nobody reviews it.
 
 Make incomplete work visible, and make completion testable. Prove outcomes against a ledger
 instead of relying on a confident done report.
@@ -70,7 +71,7 @@ overhead, not discipline.
 
 ## Write the gates before doing the work
 
-Create `GATES.md` before implementing. One observable outcome per gate. Every gate that a
+For work that qualifies, create `GATES.md` (or put the gates in the task's state file) before implementing. One observable outcome per gate. Every gate that a
 command can decide gets a `CHECK:` and an `EXPECT:`; use a manual gate only when no command
 can settle the question.
 
@@ -84,7 +85,7 @@ can settle the question.
   EXPECT: ^201$
 
 - [ ] G3: the operator runbook reads correctly to someone who has not seen the change
-  MANUAL: reviewed by a second person; no command can decide this
+  MANUAL: the owner reads it cold; no command can decide this
 ```
 
 The G1 example requires a reviewed POSIX shell and ripgrep. Exit 1 from ripgrep means
@@ -131,7 +132,7 @@ abandonment reason, a duplicate id, or no gates at all is an error, not completi
 
 - **Solo** — one `GATES.md`, one working session. Before reporting, reread the original
   request and confirm every independently required outcome has a gate or an explicit handoff.
-- **Orchestrated** — a build or deep review. Write the contract and the tree before any
+- **Orchestrated** — a long build. Write the contract and the tree before any
   fan-out. Every leaf and every branch gets its own ledger.
 - **Parallel** — concurrent leaves. Declare disjoint file ownership per leaf and claim it
   before dispatch. Treat scopes and claims as coordination, never as isolation or a security
@@ -147,30 +148,30 @@ abandonment reason, a duplicate id, or no gates at all is an error, not completi
 4. Give each branch integration gates: child verification, interface compatibility,
    end-to-end behaviour, and regressions.
 5. Dispatch only leaves whose dependencies are verified and whose ownership claim succeeded.
-6. Re-run each returned leaf's gates yourself. Reading a status file is not re-execution.
+6. Run the parent integration check and repeat leaf checks whose dependencies or other receipt premises changed. Reuse current receipts for unchanged leaves. This supersedes the blanket leaf rerun.
 
 When a verified leaf unblocks another, start the next one without waiting for unrelated
 in-flight work.
 
-## Work each leaf in four passes
+## Work each leaf in one pass
 
 1. **Implement** the complete deliverable. No placeholders, no deferred remainder.
-2. **Reread as a domain expert** and replace the cheap version of each part.
-3. **Hunt defects** — correctness, integration, portability, performance, and evidence.
-   Fix what you find.
-4. **Polish**, then repeat until a full pass finds nothing.
+2. **Run the project's own checks** and the leaf's gates. Fix what fails.
+3. **Reread once** for the cheap version of any part and for missed outcomes. Fix, then stop.
 
-Finish a leaf only when the pass is clean and every gate is met with evidence.
+Finish a leaf when every gate is met with evidence. Do not loop on polish. If an item has
+been reworked twice, make it smaller.
 
 ## Audit the report before you write it
 
 Immediately before reporting:
 
 - reread the current request and reconcile it against the inventory from step 1
-- re-measure every number and every completion claim; do not quote an earlier run
+- verify each claim against a valid receipt and re-measure when a dependency or other premise changed
 - report measured met, unmet, and abandoned counts, and surface every abandonment
-- do not compose a done report while any required gate is unmet, abandoned, deferred, or
-  waiting on someone else's decision
+- do not report `DONE` while any required gate is unmet, abandoned, deferred, or waiting on
+  someone else's decision: report `BLOCKED <what> <who can unblock>`, and add
+  `NOT CHECKED <what>` for anything you skipped
 
 "I believe it works" is not a measurement. If you cannot point at the evidence, the gate is
 unmet.
@@ -204,4 +205,4 @@ forging evidence. This published skill neither bundles that checker nor configur
 Generated Cortex harness files must remain under Cortex ownership.
 
 The discipline is the transferable part: gates before work, gates that can fail, nothing
-dropped silently, and every claim re-measured before it is reported.
+dropped silently, and every claim supported by current evidence.
