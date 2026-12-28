@@ -1,9 +1,10 @@
 ---
 name: route-handoff-gate
-version: 1.0.0
+version: 2.0.0
 description: |
-  Verifies project, lane, layer, role, and dependency boundaries before creating
-  or rerouting work to another agent or team.
+  GUARDED only. For a handoff that crosses a project or data boundary or carries
+  customer data, check the destination and read the record back. Routine
+  handoffs follow kaidera-sdlc, which wins.
 
 kaidera:
   category: context
@@ -19,7 +20,7 @@ kaidera:
 
 author: Kaidera
 license: Apache-2.0
-updated: 2026-07-29
+updated: 2026-12-05
 tags: [handoff, routing, orchestration, ownership, multi-agent]
 
 parameters:
@@ -29,36 +30,25 @@ parameters:
     description: The work to route and its intended outcome.
 
 safety_constraints:
-  - Do not create or reroute work until project and role ownership are verified.
+  - For a GUARDED handoff, do not create or reroute work until project and role ownership are verified.
   - Do not cross project or data boundaries without explicit authority.
   - Never place secrets or sensitive payloads in a handoff summary.
 ---
-
 # Route Handoff Gate
 
-Before assigning or routing work, answer:
+**GUARDED only.** Use this for a handoff that crosses a project or data boundary,
+or that touches customer data, credentials, money or anything public. A routine
+handoff needs no gate: the task brief on the `kaidera-sdlc` page is enough
+(the skill `kaidera-sdlc`, it wins).
 
-1. Which project owns the outcome and its data?
-2. Which lane and system layer own the change?
-3. Which registered role has authority and capability to execute it?
-4. Is the proposed dependency necessary, or does it create avoidable cross-lane
-   waiting?
-5. What acceptance evidence and return owner make the handoff complete?
+For a GUARDED handoff:
 
-Verify the destination from the current project roster or registry. Do not infer
-ownership from a tool name, a broad label such as "platform," or a remembered
-team shape.
+1. Read the destination project and role from the current roster or registry.
+   Do not infer ownership from a tool name, a broad label or a remembered team shape.
+2. Put in the handoff: project and role, outcome, files or systems in scope, the
+   expected result, and who takes the return. Never put a secret or a sensitive
+   payload in it.
+3. After you create it, read the queue or API record back and confirm it landed on
+   the right project and role.
 
-Create a bounded handoff with:
-
-- project and intended role
-- concise outcome
-- files or systems in scope
-- acceptance checks
-- evidence and artifact requirements
-- retry and escalation boundary
-- return or review owner
-
-After creation, read the queue or API record back and confirm that the handoff
-landed on the intended project and role. If project, role, or authority remains
-ambiguous, stop and ask for the smallest clarification needed.
+If project, role or authority is unclear, ask for the smallest answer that settles it.
