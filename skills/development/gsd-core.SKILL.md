@@ -1,9 +1,9 @@
 ---
 name: gsd-core
-version: 1.0.0
-description: Plan, execute or resume a GSD Core project with persistent phase artifacts and bounded
-  context. Use for GSD, Get Shit Done migration, interrupted phases or an explicitly chosen GSD
-  workflow.
+version: 2.0.0
+description: "The GSD method under the one-page way of working: fast (do it inline), quick (five
+  lines of plan), phases that each end in something that runs, idea capture, the state file, pause
+  and resume. Use when planning, slicing or resuming work."
 kaidera:
   category: development
   trust_tier: unvetted
@@ -16,24 +16,24 @@ kaidera:
   allowed_domains:
     - github.com
     - registry.npmjs.org
-  content_hash: 095624e6ef6db1cd906566e1c99f1f57b76a9edcd59e6253fee711ed4162b682
+  content_hash: 201e96ab3ec7b47b09c6ee56733a9a2f77c5aa588ae95fe305b2d6f8eba86834
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/development/gsd-core
-    content_sha256: 7fe65d7f22b40243d8a313d70e08389d6f39b8ebae026e286ef32d05d892c24a
+    content_sha256: b66447b5193a3b0daf9dc0193fcb0b17619163e42dd9fc1c047046dc78a5e4b1
 author: Kaidera-AI
 license: CC-BY-4.0
-updated: 2026-10-10
+updated: 2026-12-05
 tags:
   - gsd
   - planning
   - sdlc
   - resume
 attribution_author: OpenGSD
-attribution_url: https://github.com/open-gsd/gsd-core/tree/87e87d34b2d8519e30d1af7d910fc98f2af4bc8d
+attribution_url: https://github.com/open-gsd/gsd-core/tree/9302bb79b05978f2f061cbaf0cfe4e9929dac960
 attribution_notes: Original Kaidera adaptation and routing text informed by inspected pinned
   upstream sources. No upstream executable, installer, plugin or skill body is bundled.
 safety_constraints:
@@ -49,31 +49,29 @@ safety_constraints:
 <a id="file-skill-md"></a>
 # GSD Core
 
-Use GSD Core as a phase and context method inside the project's governing development lifecycle. For a Kaidera project, the existing SDLC owns plan acceptance, review and release authority.
+The GSD method under `kaidera-sdlc`. That page wins; read it first.
 
-## Choose the mode from current artifacts
-
-| Request / state | Action |
+| GSD | Is |
 |---|---|
-| Resume or interrupted work | Read the active planning root, state, handoff and incomplete plans before editing. Follow the recovery rules below. |
-| Existing codebase, no GSD artifacts | Map the relevant implementation and constraints; propose a bounded first phase. |
-| New project | Capture the product, constraints and acceptance criteria; divide into independently demonstrable phases. |
-| Discuss a phase | Record decisions, rejected alternatives and unresolved questions before the plan. |
-| Plan a phase | Give each task its dependencies, owned files, observable acceptance criterion and verification method. Obtain the required plan acceptance. |
-| Execute a phase | Implement the accepted plan in bounded context; record actual changes, deviations, evidence and unfinished work. |
-| Verify or ship | Check requested acceptance criteria and the project's review/release gates; retain failures and limits. |
+| fast | The FAST lane: inline, no plan, no sub-agent. |
+| quick | The BUILD lane: five lines of plan in the task, one executor. |
+| phase | A slice of a BUILD or GUARDED item that ends in something that runs. |
+| idea capture | The idea list: same turn, the owner's words; the owner closes it. |
+| state, pause, resume | The state template in `.agents/skills/kaidera-sdlc/references/state-and-briefs.md`. |
+
+## Method
+
+- Read wide in fresh-context sub-agents at depth 1: one per batch, briefed as in the same file. They start none.
+- Keep a phase card for a release item only. Write four lines: goal, owner, done-when check, state and next action.
+- Run the independent verifier once, on the release candidate. It repeats the done-when check on that exact candidate and records the output, failures included.
+- Stop before release or publish. The owner says go.
 
 ## Recover without inventing progress
 
-Use the project's existing planning root; upstream's ordinary root is `.planning/`. Read `PROJECT.md`, `REQUIREMENTS.md`, `ROADMAP.md` and `STATE.md` where present. Check `HANDOFF.json`, `.continue-here*` and plans lacking summaries. Resolve the branch, working tree and actual artifacts before treating a recorded completion as fact.
-
-A partial initialisation is different from a missing state file in an established project. Keep valid initial artifacts and finish the missing bootstrap documents. For an established project, reconstruct state from plans, summaries and source evidence, marking uncertain facts. Never rerun a completed migration or external action merely because a summary is missing.
-
-Keep one authoritative set of project facts. Where an epic already has a canonical plan, link GSD phase documents to it rather than maintain a competing roadmap. Record the next exact action and blockers when pausing. A resume is complete when the active task, accepted scope, last evidenced result and next action are identified.
-
-## Keep execution bounded
-
-Load context for the active phase rather than every historical document. Respect the host's available tools and delegation authorization; use serial task execution when worker dispatch is unavailable. A task summary records what happened, not a claim that tests or deployment occurred.
+- Check the real thing (branch, working tree, file, service) before trusting a recorded state.
+- Read the project's planning root (upstream: `.planning/`) and any handoff file. Rebuild a missing state from plans and source; mark what is uncertain.
+- Never re-run a completed migration, send, signature or publish because a note is missing. Check the destination first.
+- On pause, write the last checked step and the next action.
 
 For a native GSD runtime or legacy migration, read [runtime and migration](#file-references-runtime-and-migration-md). This skill works as plain instructions without installing that runtime.
 
@@ -83,7 +81,7 @@ For a native GSD runtime or legacy migration, read [runtime and migration](#file
 
 # Runtime and migration
 
-Reviewed upstream: [GSD Core v1.16.0](https://github.com/open-gsd/gsd-core/tree/87e87d34b2d8519e30d1af7d910fc98f2af4bc8d), MIT. Its package is `@opengsd/gsd-core`; the reviewed engines require Node >=24 and npm >=10. Its `gsd-core` executable is an installer, while `gsd-tools` is the tools CLI. A similarly named executable is not proof of package identity.
+The adapted phase and verification method was reviewed against [GSD Core v1.24.0](https://github.com/open-gsd/gsd-core/tree/9302bb79b05978f2f061cbaf0cfe4e9929dac960). The earlier runtime and migration inspection below applies to [GSD Core v1.16.0](https://github.com/open-gsd/gsd-core/tree/87e87d34b2d8519e30d1af7d910fc98f2af4bc8d), MIT. Its package is `@opengsd/gsd-core`; the reviewed engines require Node >=24 and npm >=10. Its `gsd-core` executable is an installer, while `gsd-tools` is the tools CLI. A similarly named executable is not proof of package identity.
 
 Before using native commands, identify the installed version and runtime root from the project's actual package/lockfile and command help. Read the version-matching workflow. Upstream command names and harness paths differ; this adapter does not promise slash commands exist in the host.
 

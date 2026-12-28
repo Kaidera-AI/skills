@@ -1,46 +1,44 @@
 ---
 name: gsd-core
-description: "Plan, execute or resume a GSD Core project with persistent phase artifacts and bounded context. Use for GSD, Get Shit Done migration, interrupted phases or an explicitly chosen GSD workflow."
+description: "The GSD method under the one-page way of working: fast (do it inline), quick (five lines of plan), phases that each end in something that runs, idea capture, the state file, pause and resume. Use when planning, slicing or resuming work."
 license: CC-BY-4.0
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   risk_level: "medium"
   capabilities_required: ["tool:file_read", "tool:file_write", "tool:code_interpreter", "tool:web_search"]
   allowed_domains: ["github.com", "registry.npmjs.org"]
-  updated: "2026-10-10"
+  updated: "2026-12-05"
   tags: ["gsd", "planning", "sdlc", "resume"]
   attribution_author: "OpenGSD"
-  attribution_url: "https://github.com/open-gsd/gsd-core/tree/87e87d34b2d8519e30d1af7d910fc98f2af4bc8d"
+  attribution_url: "https://github.com/open-gsd/gsd-core/tree/9302bb79b05978f2f061cbaf0cfe4e9929dac960"
   attribution_notes: "Original Kaidera adaptation and routing text informed by inspected pinned upstream sources. No upstream executable, installer, plugin or skill body is bundled."
   safety_constraints: ["Preserve Cortex ownership of generated harness files and the project SDLC gates.", "Native runtime migration requires accepted scope, preserved state and rollback.", "Use only the task-authorized tools, data and external actions.", "Source publication does not grant runtime trust, installation, release authority or provider spend."]
 ---
 
 # GSD Core
 
-Use GSD Core as a phase and context method inside the project's governing development lifecycle. For a Kaidera project, the existing SDLC owns plan acceptance, review and release authority.
+The GSD method under `kaidera-sdlc`. That page wins; read it first.
 
-## Choose the mode from current artifacts
-
-| Request / state | Action |
+| GSD | Is |
 |---|---|
-| Resume or interrupted work | Read the active planning root, state, handoff and incomplete plans before editing. Follow the recovery rules below. |
-| Existing codebase, no GSD artifacts | Map the relevant implementation and constraints; propose a bounded first phase. |
-| New project | Capture the product, constraints and acceptance criteria; divide into independently demonstrable phases. |
-| Discuss a phase | Record decisions, rejected alternatives and unresolved questions before the plan. |
-| Plan a phase | Give each task its dependencies, owned files, observable acceptance criterion and verification method. Obtain the required plan acceptance. |
-| Execute a phase | Implement the accepted plan in bounded context; record actual changes, deviations, evidence and unfinished work. |
-| Verify or ship | Check requested acceptance criteria and the project's review/release gates; retain failures and limits. |
+| fast | The FAST lane: inline, no plan, no sub-agent. |
+| quick | The BUILD lane: five lines of plan in the task, one executor. |
+| phase | A slice of a BUILD or GUARDED item that ends in something that runs. |
+| idea capture | The idea list: same turn, the owner's words; the owner closes it. |
+| state, pause, resume | The state template in `.agents/skills/kaidera-sdlc/references/state-and-briefs.md`. |
+
+## Method
+
+- Read wide in fresh-context sub-agents at depth 1: one per batch, briefed as in the same file. They start none.
+- Keep a phase card for a release item only. Write four lines: goal, owner, done-when check, state and next action.
+- Run the independent verifier once, on the release candidate. It repeats the done-when check on that exact candidate and records the output, failures included.
+- Stop before release or publish. The owner says go.
 
 ## Recover without inventing progress
 
-Use the project's existing planning root; upstream's ordinary root is `.planning/`. Read `PROJECT.md`, `REQUIREMENTS.md`, `ROADMAP.md` and `STATE.md` where present. Check `HANDOFF.json`, `.continue-here*` and plans lacking summaries. Resolve the branch, working tree and actual artifacts before treating a recorded completion as fact.
-
-A partial initialisation is different from a missing state file in an established project. Keep valid initial artifacts and finish the missing bootstrap documents. For an established project, reconstruct state from plans, summaries and source evidence, marking uncertain facts. Never rerun a completed migration or external action merely because a summary is missing.
-
-Keep one authoritative set of project facts. Where an epic already has a canonical plan, link GSD phase documents to it rather than maintain a competing roadmap. Record the next exact action and blockers when pausing. A resume is complete when the active task, accepted scope, last evidenced result and next action are identified.
-
-## Keep execution bounded
-
-Load context for the active phase rather than every historical document. Respect the host's available tools and delegation authorization; use serial task execution when worker dispatch is unavailable. A task summary records what happened, not a claim that tests or deployment occurred.
+- Check the real thing (branch, working tree, file, service) before trusting a recorded state.
+- Read the project's planning root (upstream: `.planning/`) and any handoff file. Rebuild a missing state from plans and source; mark what is uncertain.
+- Never re-run a completed migration, send, signature or publish because a note is missing. Check the destination first.
+- On pause, write the last checked step and the next action.
 
 For a native GSD runtime or legacy migration, read [runtime and migration](references/runtime-and-migration.md). This skill works as plain instructions without installing that runtime.

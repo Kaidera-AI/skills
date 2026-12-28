@@ -1,6 +1,6 @@
 # Runtime and migration
 
-Reviewed upstream: [GSD Core v1.16.0](https://github.com/open-gsd/gsd-core/tree/87e87d34b2d8519e30d1af7d910fc98f2af4bc8d), MIT. Its package is `@opengsd/gsd-core`; the reviewed engines require Node >=24 and npm >=10. Its `gsd-core` executable is an installer, while `gsd-tools` is the tools CLI. A similarly named executable is not proof of package identity.
+The adapted phase and verification method was reviewed against [GSD Core v1.24.0](https://github.com/open-gsd/gsd-core/tree/9302bb79b05978f2f061cbaf0cfe4e9929dac960). The earlier runtime and migration inspection below applies to [GSD Core v1.16.0](https://github.com/open-gsd/gsd-core/tree/87e87d34b2d8519e30d1af7d910fc98f2af4bc8d), MIT. Its package is `@opengsd/gsd-core`; the reviewed engines require Node >=24 and npm >=10. Its `gsd-core` executable is an installer, while `gsd-tools` is the tools CLI. A similarly named executable is not proof of package identity.
 
 Before using native commands, identify the installed version and runtime root from the project's actual package/lockfile and command help. Read the version-matching workflow. Upstream command names and harness paths differ; this adapter does not promise slash commands exist in the host.
 
