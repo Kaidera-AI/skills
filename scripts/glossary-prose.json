@@ -22,8 +22,8 @@
       "why": "Test-shape ideas only; it runs nothing and never supports a coverage claim."
     },
     "assert-fact-gate": {
-      "what": "Blocks any factual claim until a fresh source check in this turn backs it.",
-      "why": "Cheapest honesty control in the portfolio: kills recalled SHAs, “tests pass” and “it’s deployed”."
+      "what": "An evidence technique under kaidera-sdlc. It explains what each source or check proves.",
+      "why": "Use before reporting a fact about a command, commit, build, deployment, or result."
     },
     "assumption-validation": {
       "what": "Separates “the code is correct” from “this costly, customer-visible assumption is supported”.",
@@ -54,24 +54,24 @@
       "why": "Installs and runs scanners while declaring no tools; split into separate workflows before reuse."
     },
     "deploy-gate": {
-      "what": "Gates push, pull request, merge, release and deploy on exact target, current authority, evidence and rollback.",
-      "why": "The last deterministic stop before anything irreversible leaves the machine."
+      "what": "Check authorisation, recovery, and evidence for a GUARDED release or deployment.",
+      "why": "Use for GUARDED releases, publication, and changes to protected or live destinations."
     },
     "deploy-to-dev": {
       "what": "Legacy GitOps runbook: sprint-branch push triggers CI, image build, gitops update and ArgoCD sync.",
       "why": "Names one retired product's environment; its hostnames and project identifiers are now placeholders. Do not generalise it."
     },
     "development-workflow": {
-      "what": "Portable AI-plus-human lifecycle: bounded tasks, independent review, risk-based QA, recorded decisions.",
-      "why": "The generic SDLC profile for development projects; select exactly one lifecycle owner per project."
+      "what": "Earlier portable delivery profile for software teams.",
+      "why": "Use where a project has adopted this profile. Kaidera SDLC is the newer three-lane method."
     },
     "frontend-context": {
       "what": "Legacy Next.js 14 App Router, React Flow, Tailwind, Zustand and strict-TypeScript conventions.",
       "why": "Orientation inside old frontend code only."
     },
     "gavel": {
-      "what": "Typed, probabilistic judgments on a lead’s three decision moments: a return, a handoff, a backlog order.",
-      "why": "A calibrated second opinion before you rule. Mutually exclusive with the Jev lead wrappers."
+      "what": "Optional advisory checks on returns, draft handoffs, and backlog order for a lead.",
+      "why": "Use for a GUARDED return or handoff, or when a lead wants an extra opinion."
     },
     "git-workflow": {
       "what": "Legacy conventional commits, branch strategy, sprint branching, pull-request process and merge rules.",
@@ -86,8 +86,8 @@
       "why": "Its containment-before-preservation ordering is unsafe; rebuild human-gated before any use."
     },
     "infra-naming-gate": {
-      "what": "Validates infrastructure names against an organisation, project, environment, role, locality and ordinal grammar.",
-      "why": "Prevents resources that cannot later be renamed and collisions across projects."
+      "what": "A reusable lowercase, hyphen-separated naming rule for infrastructure.",
+      "why": "Use when naming a resource. Use GUARDED controls when the change affects live data, credentials, spend, or public resources."
     },
     "infrastructure-context": {
       "what": "Legacy GKE, ArgoCD GitOps, Terraform, Helm, CI/CD pipeline and hardening overview.",
@@ -118,8 +118,8 @@
       "why": "Pattern reference; contradicts `container-build` on region and services."
     },
     "kaidera-sdlc": {
-      "what": "The Kaidera loop: intent, grill, spec, plan, build, verify, review, ship, maintain, re-enter from incidents.",
-      "why": "The operating method every lead runs. Nothing is implemented without an accepted plan."
+      "what": "One page for choosing a risk lane and moving work from an ordered list to a checked result.",
+      "why": "Choose FAST for reversible work inside one task, BUILD for work that needs a short plan, and GUARDED for work with sensitive or external effects."
     },
     "marketing-web-research": {
       "what": "Researches companies, current decision makers and professional profiles from public and authorised sessions.",
@@ -153,13 +153,17 @@
       "what": "Turns an ambiguous research request into a self-contained, decision-led brief with a source plan.",
       "why": "Drafts the mission. It performs no research, invokes no vendor, spends nothing, contacts nobody."
     },
+    "research-document": {
+      "what": "Documents completed research with a recommendation, sources, alternatives and open checks.",
+      "why": "Give a decision owner a record they can use and verify after the research is done."
+    },
     "route-handoff-gate": {
-      "what": "Verifies project, lane, layer, role and dependency boundaries before work is created or rerouted.",
-      "why": "Prevents cross-lane and wrong-project dispatch, the most common multi-agent failure."
+      "what": "Check the receiving project, owner, and risk lane for a GUARDED handoff.",
+      "why": "Use for GUARDED handoffs across project or data boundaries and handoffs that carry reserved authority."
     },
     "scope-work-gate": {
-      "what": "Confirms proposed work belongs to the current project, role, lane and approved objective.",
-      "why": "Stops “while we’re here” scope creep before it starts, not after review."
+      "what": "Check the authority and scope of GUARDED work.",
+      "why": "Use when GUARDED work might cross a project, role, or lane boundary."
     },
     "security-context": {
       "what": "Legacy threat model, OWASP Top 10 checklist, forbidden patterns and required security controls.",
@@ -182,8 +186,8 @@
       "why": "Repository-wide scope. Its opt-in fix mode exceeds its declared no-tool contract."
     },
     "unlazy": {
-      "what": "Completion discipline: write acceptance gates first, decompose with a depth tree, re-measure every claim.",
-      "why": "The counter to quiet incompleteness on long, multi-part, parallel or exhaustive work."
+      "what": "An optional completion technique for long or multi-part BUILD work.",
+      "why": "Use when a substantial task can return with unchecked or missing parts."
     },
     "workspace-context": {
       "what": "Legacy workspace identity, tech stack, team structure, terminology and development principles.",
@@ -206,8 +210,8 @@
       "why": "Building or polishing components, or reviewing a bounded interaction."
     },
     "gsd-core": {
-      "what": "Use persistent phase artifacts and bounded context to plan, execute or resume GSD Core work.",
-      "why": "An explicitly chosen GSD workflow, interrupted phase, or legacy Get Shit Done migration."
+      "what": "GSD planning, working slices, and resumption under kaidera-sdlc.",
+      "why": "Use the GSD method when work needs a plan or when you resume an interrupted slice."
     },
     "hyperframes": {
       "what": "Author and locally render deterministic HTML video compositions and motion graphics.",
@@ -226,12 +230,12 @@
       "why": "Apply repeatable web implementation guidance with stack and product context, without a live fetch."
     },
     "folder-structure": {
-      "what": "Route project files from one approved structure definition and plan verified migrations.",
-      "why": "Keep one home per fact, expose uncertain custody, and require an approved table before moves or removals."
+      "what": "Use the project’s work and document locations named in AGENTS.md.",
+      "why": "Read the Folders section before placing files, creating a worktree, cleaning up, or moving project material."
     },
     "flow-of-work": {
-      "what": "Choose the next task from a priority- and dependency-ordered work list, route blockers, and close work with durable evidence.",
-      "why": "Keep workers moving without turning task dates into priority or bypassing approval gates."
+      "what": "A short guide to pulling work from one ordered list, handing it over, and routing questions.",
+      "why": "Use when choosing the next ready item, handing over unfinished work, or waiting on a blocker."
     },
     "visual-design-production": {
       "what": "Static visual craft: hierarchy, grid, exact text/marks, brand composition and inspected export.",
@@ -332,12 +336,6 @@
       "kind": "declined"
     },
     {
-      "current": "adaptech-uiux-design",
-      "proposed": "keep the name, move to the design category",
-      "why": "The product prefix is correct because the rulebook is product-specific, but `development` is the wrong category once `design/` exists.",
-      "kind": "advisory, #8"
-    },
-    {
       "current": "gated-deck-web-page",
       "proposed": "deck-landing-page",
       "why": "“Gated” describes the form, not the artifact. A landing page is what it builds.",
@@ -357,14 +355,6 @@
     }
   ],
   "in_flight": [
-    {
-      "pr": "#8",
-      "name": "adaptech-uiux-design",
-      "category": "development",
-      "risk": "medium",
-      "what": "Governing UI/UX and design-system rulebook for the ASW Connect / AdapTech dark-aviation products.",
-      "why": "Enforces one house style, computed WCAG 2.2 AA contrast and an elevation ladder for that product only."
-    },
     {
       "pr": "#15",
       "name": "linkedin-navigator",

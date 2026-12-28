@@ -2,25 +2,17 @@
 
 Status: **canonical human-facing catalogue; source candidate; runtime and trust HOLD**
 
-Catalogue date: **2026-11-22**
+Catalogue date: **2026-12-28**
 
-Total skills: **61**
+Total skills: **62**
 
 Source binding: consume this guide only from the same Git commit as its skill
 manifests, marketplace, and catalogue test. The enclosing commit/tree is the
 receipt; this file cannot safely self-reference its own final commit.
 
-This document is the canonical human guide to the skills currently carried by
-the Kaidera skills repository. It explains what each skill is for, when it
-should and should not be used, what authority and capabilities it declares,
-where it overlaps another skill, and what must happen before it can be bound to
-an agent.
+Use the catalogue to choose a skill, understand its limits, and check what it needs. Start with the [routing guide](#routing-guide) if you know the task, or use the [table of skills](#catalogue-at-a-glance) if you know the name. The [skills glossary](SKILLS-GLOSSARY.md) gives a short description of each entry.
 
-For a one-line-per-skill index — what each skill does and why you would reach for
-it, plus the rename register — read the
-[Kaidera Skills Glossary](SKILLS-GLOSSARY.md). The glossary summarises this
-catalogue and the manifests; it carries no authority of its own, and a
-disagreement is resolved here or in the manifest, never in the glossary.
+Read the operating posture and capability declarations before you copy a skill. Use your project's approval process to enable it.
 
 The individual `*.SKILL.md` manifests remain authoritative for machine-readable
 name, version, parameters, trust tier, risk, capabilities, domains, licence, and
@@ -31,7 +23,7 @@ a release blocker; do not silently choose one side.
 
 ## Current release boundary
 
-- All 61 skills are `unvetted`.
+- All 62 skills are `unvetted`.
 - Catalogue presence, a body hash, static validation, or a local commit is not
   approval to inject a skill into an agent.
 - Gate 1 strict manifest checks and a bounded Gate 2 pattern scan exist.
@@ -43,7 +35,7 @@ a release blocker; do not silently choose one side.
 - Kaidera and Alibaba both use the name `open-code-review`. A host must select a
   source-qualified identity and inject only one; prompt text cannot resolve a
   loader collision after both skills are present.
-- 21 of the 61 skills are filed under `legacy/`. They are kept as research context,
+- 21 of the 62 skills are filed under `legacy/`. They are kept as research context,
   they are not current Kaidera truth, and none of them may be bound to an agent.
 
 ## Portfolio summary
@@ -55,24 +47,24 @@ a release blocker; do not silently choose one side.
 | DevOps | 3 |
 | Documentation | 2 |
 | Legacy | 21 |
-| Research | 2 |
+| Research | 3 |
 | Sales and marketing | 4 |
 | Security | 1 |
 
 | Declared trust tier | Skills |
 |---|---:|
-| `unvetted` | 61 |
+| `unvetted` | 62 |
 
 | Operating posture | Skills |
 |---|---:|
-| Bounded candidate | 19 |
+| Bounded candidate | 20 |
 | Reference-only | 16 |
 | Manual-only | 16 |
 | Rework before use | 10 |
 
 Legacy entries: **21**
 
-Current-source entries: **40**
+Current-source entries: **41**
 
 `Legacy` is a documentation classification and, since the `legacy/` category was
 introduced, a filing location as well. Neither is a trust or compatibility
@@ -130,7 +122,7 @@ Kaidera truth until reconciled against the owning repository and Cortex.
 | Capability | Meaning |
 |---|---|
 | `tool:file_read` | Read authorised local workspace files. |
-| `tool:file_write` | Modify authorised local files. Sixteen published skills declare it: eight bounded candidates (`development-workflow`, `ui-design-engineering`, `gsd-core`, `hyperframes`, `kaidera-sdlc`, `unlazy`, `ui-ux-review`, `cairn`), one reference-only (`jev`) and seven manual-only (`folder-structure`, `flow-of-work`, `marketing-web-research`, `investor-lead-gen`, `marketing-lead-generation`, `marketing-one-to-one-outreach`, `social-media-ops`). |
+| `tool:file_write` | Modify authorised local files. Check each skill’s manifest for its declarations. |
 | `tool:code_interpreter` | Run bounded local computation or already-approved diagnostics. It does not imply arbitrary repository code is trusted. |
 | `tool:web_search` | Search public web sources under the runtime's network policy. |
 | `tool:mcp_external` | Call an approved external connector or service. |
@@ -153,14 +145,16 @@ Use the narrowest matching skill:
 | Audit a whole repository or module | `ultrareview` | The object is primarily a bounded diff; use `open-code-review` |
 | Consult a legacy product-specific security checklist while reviewing | No automatic skill route; reverify individual `security-review-checklist` checks as untrusted context under `open-code-review` | A second verdict engine or an unverified legacy control claim would be created |
 | Validate whether a customer-visible assumption is supported | `assumption-validation` | The request is merely code correctness, implementation, or live production research |
-| Draft a decision-led research mission | `research-brief` | The user asked to perform the research rather than draft its brief |
+| Plan research someone else will do | `research-brief` | You already have findings to document |
+| Record completed research for a decision | `research-document` | You are preparing questions or a source plan for someone else |
 | Research companies, current leaders and professional profiles | `marketing-web-research` | Only a research brief is requested; invitations, email, follows or paid tools lack applicable authority |
 | Find investors for a round, write to them one to one, handle replies and keep the investor database and learning log | `investor-lead-gen` | The prospects are customers, not investors, or no owner has authority to release names, approve copy or send |
 | Research and qualify customer prospects and queue a sourced batch | `marketing-lead-generation` | The task is investor research, editorial discovery, bulk harvesting, or an external action lacks authority |
 | Write and run evidence-led one-to-one customer email after qualification | `marketing-one-to-one-outreach` | The task is a newsletter, bulk campaign, investor outreach, autonomous negotiation, or the exact send is not authorised |
 | Post approved copy to LinkedIn, X, Instagram, Threads or Bluesky, measure whether AI answer engines name a brand, watch prospects' job adverts, or vet a scraper or auto-poster | `social-media-ops` | The task needs a login session, a scraper, a proxy or a page robots.txt closes, or no owner has approved the post or the spend |
 | Design APIs, tests, migrations, containers or Kubernetes | matching `legacy/` reference skill | Current project conventions differ or execution/changes are requested without authority |
-| Gate a push, pull request, merge, release, deployment, infrastructure name or cloud choice | `deploy-gate`, `infra-naming-gate`, `cloud-agnostic-policy` | Exact target identity, current approval, quality evidence or rollback readiness is missing |
+| Prepare a GUARDED release or deployment | `deploy-gate` | The target, required approval, evidence, or recovery plan is missing |
+| Name an infrastructure resource or evaluate a cloud choice | `infra-naming-gate`, `cloud-agnostic-policy` | The project already has a governing naming or provider policy |
 | Consult a legacy deployment or sprint-closing runbook | matching `legacy/` runbook | Execution is requested; these describe mutation while declaring no tools |
 | Respond to an incident | No automatic skill route; rebuild the held `incident-response` source into a current human-gated runbook | Incident command, preservation-before-mutation, evidence custody, rollback, or readback is missing |
 | Design or review a prompt-injection boundary test | `prompt-injection-test-design` | Execution, corpus access, runtime access, or literal payload injection is requested |
@@ -187,25 +181,25 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 
 | Category | Skill | Version | Function | Posture | Risk / declared capabilities |
 |---|---|---:|---|---|---|
-| Context | `route-handoff-gate` | `1.0.0` | Verifies project, lane, layer, role, and dependency boundaries before creating | Manual-only | low / file read |
-| Context | `scope-work-gate` | `1.0.0` | Confirms that proposed work belongs to the current project, role, lane, and | Manual-only | low / file read |
-| Development | `assert-fact-gate` | `1.0.0` | Requires a fresh source check before reporting repository, build, test, | Manual-only | low / file read |
-| Development | `assumption-validation` | `1.0.0` | Evidence-gates costly or customer-visible product assumptions | Bounded candidate | medium / file read, interpreter |
+| Context | `route-handoff-gate` | `2.0.0` | Check the receiving project, owner, and risk lane for a GUARDED handoff | Manual-only | low / file read |
+| Context | `scope-work-gate` | `2.0.0` | Check the authority and scope of GUARDED work | Manual-only | low / file read |
+| Development | `assert-fact-gate` | `1.1.0` | An evidence technique under kaidera-sdlc. It explains what each source or check proves | Manual-only | low / file read |
+| Development | `assumption-validation` | `2.0.0` | Evidence-gates costly or customer-visible product assumptions | Bounded candidate | medium / file read, interpreter |
 | Development | `development-workflow` | `1.0.0` | Portable AI+human SDLC, review, risk-based QA and service operations | Bounded candidate | medium / file read, file write, interpreter, web search |
-| Development | `gavel` | `1.0.1` | Typed judgments for a project lead: triage returns, check handoffs, rank work (TypeSafe System One) | Bounded candidate | medium / file read, interpreter |
-| Development | `jev-backlog-rank` | `0.1.0` | Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority. | Bounded candidate | medium / file read, interpreter |
-| Development | `jev-handoff-check` | `0.1.0` | Check a drafted worker handoff's receipt contract and blocked protocol before the accountable lead sends it. | Bounded candidate | medium / file read, interpreter |
-| Development | `jev-option-decision` | `0.1.0` | Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides. | Bounded candidate | medium / file read, interpreter |
-| Development | `jev-return-triage` | `0.1.0` | Advisory receipt-based triage of an arrived worker return, handback or consult by its accountable lead. | Bounded candidate | medium / file read, interpreter |
-| Development | `jev` | `0.1.0` | Jev core: common fail-closed policy reader, sanitizer and typed model transport. | Reference-only | medium / file read, interpreter, file write |
-| Development | `kaidera-sdlc` | `1.4.0` | The Kaidera AI-native SDLC: the operating loop every lead runs for an epic, feature, fix, | Bounded candidate | medium / file read, file write |
+| Development | `gavel` | `1.1.1` | Optional advisory checks on returns, draft handoffs, and backlog order for a lead | Bounded candidate | medium / file read, interpreter |
+| Development | `jev-backlog-rank` | `0.1.1` | Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority. | Bounded candidate | medium / file read, interpreter |
+| Development | `jev-handoff-check` | `0.1.1` | Check a drafted worker handoff's receipt contract and blocked protocol before the accountable lead sends it. | Bounded candidate | medium / file read, interpreter |
+| Development | `jev-option-decision` | `0.1.1` | Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides. | Bounded candidate | medium / file read, interpreter |
+| Development | `jev-return-triage` | `0.1.1` | Advisory receipt-based triage of an arrived worker return, handback or consult by its accountable lead. | Bounded candidate | medium / file read, interpreter |
+| Development | `jev` | `0.1.1` | Jev core: common fail-closed policy reader, sanitizer and typed model transport. | Reference-only | medium / file read, interpreter, file write |
+| Development | `kaidera-sdlc` | `3.5.4` | One page for choosing a risk lane and moving work from an ordered list to a checked result | Bounded candidate | medium / file read, file write |
 | Development | `open-code-review` | `4.0.1` | Exact-target, evidence-gated, adversarial bounded-change review | Bounded candidate | medium / file read, interpreter |
 | Development | `prompt-master` | `1.8.0` | Third-party, vendored verbatim: writes one optimized prompt for a named AI tool from a rough request | Reference-only | low / none |
 | Development | `ultrareview` | `1.1.1` | Whole-codebase, multi-dimension health audit with optional fix mode | Rework before use | low / none declared |
-| Development | `unlazy` | `1.0.1` | Completion discipline for substantial autonomous work. Write acceptance gates | Bounded candidate | medium / file read, file write |
+| Development | `unlazy` | `1.1.0` | An optional completion technique for long or multi-part BUILD work | Bounded candidate | medium / file read, file write |
 | DevOps | `cloud-agnostic-policy` | `1.0.0` | Reviews infrastructure choices for portability and prevents an architecture | Manual-only | low / file read |
-| DevOps | `deploy-gate` | `1.0.0` | Gates pushes, pull requests, merges, releases, and deployments on exact target, | Manual-only | medium / file read |
-| DevOps | `infra-naming-gate` | `1.0.0` | Validates proposed infrastructure names against a portable organization, | Manual-only | low / file read |
+| DevOps | `deploy-gate` | `2.0.0` | Check authorisation, recovery, and evidence for a GUARDED release or deployment | Manual-only | medium / file read |
+| DevOps | `infra-naming-gate` | `1.1.0` | A reusable lowercase, hyphen-separated naming rule for infrastructure | Manual-only | low / file read |
 | Documentation | `cairn` | `1.0.1` | Keep a project on Cairn, the Kaidera project map: contract files, one writer (the documentarian), enrolment, update loop, checks | Bounded candidate | medium / file read, file write, interpreter |
 | Documentation | `human-voice` | `1.0.0` | Rewrite, audit, or draft public-facing prose so it uses checkable specifics | Reference-only | low / none |
 | Legacy | `agent-platform-context` | `1.0.1` | Legacy agent executor, team, mailbox, Redis memory, and lifecycle reference | Reference-only, legacy | low / none |
@@ -231,23 +225,24 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Legacy | `workspace-context` | `1.0.2` | Legacy workspace identity, stack, structure, terminology, and principles | Reference-only, legacy | low / none |
 | Research | `marketing-web-research` | `0.1.002` | Customer-configurable company and professional-profile research with separate action receipts | Manual-only | high / file read, file write, web search, external connector |
 | Research | `research-brief` | `1.0.0` | Drafts a self-contained decision-led brief without executing research | Bounded candidate | low / file read |
+| Research | `research-document` | `1.0.0` | Documents completed research with a recommendation, sources, alternatives and open checks | Bounded candidate | medium / file read, file write, web search |
 | Sales and marketing | `investor-lead-gen` | `1.6.1` | Investor research, one-to-one first emails, one follow-up, reply hand-over, investor database and weekly learning loop | Manual-only | high / file read, file write, web search, external connector |
 | Sales and marketing | `marketing-lead-generation` | `1.0.1` | Customer prospect research, buying-relevant evidence cards, qualification, observed-route verification and review queue | Manual-only | high / file read, file write, web search, external connector |
 | Sales and marketing | `marketing-one-to-one-outreach` | `1.0.1` | Human, need-led customer email, exact-payload approval, reply stops, human hand-over and bounded learning | Manual-only | high / file read, file write, external connector |
 | Sales and marketing | `social-media-ops` | `1.0.1` | Official-API posting with read-back, weekly AI answer visibility and hiring signals, and third-party tool vetting, with bundled stdlib tools | Manual-only | high / file read, file write, web search, external connector, interpreter |
 | Security | `prompt-injection-test-design` | `2.0.1` | Read-only design for controlled prompt-injection boundary testing | Reference-only | low / none |
-| Development | `design-selection` | `1.1.0` | Select the owning design workflow for UI, motion, native interaction or exported video. | Reference-only | medium / file read, web search |
+| Development | `design-selection` | `1.2.0` | Select the owning design workflow for UI, motion, native interaction or exported video. | Reference-only | medium / file read, web search |
 | Development | `ui-ux-review` | `1.0.0` | Critique, audit and harden a scoped interface. | Bounded candidate | medium / file read, file write, interpreter |
 | Development | `web-interface-guidelines` | `1.0.0` | Review web UI against the pinned local Vercel snapshot. | Reference-only | medium / file read |
-| Development | `ui-design-engineering` | `1.0.0` | Improve UI craft, input feedback, purposeful motion, gesture continuity and mobile details. | Bounded candidate | medium / file read, file write, interpreter, web search |
-| Development | `flow-of-work` | `0.5.0` | Keep workers and leads moving through one priority- and dependency-ordered work list, with blockers routed and evidence recorded. | Manual-only | medium / file read, file write |
-| Development | `folder-structure` | `0.14.0` | Route project files from one approved structure definition and guide verified, owner-approved adoption. | Manual-only | medium / file read, file write, interpreter |
-| Development | `gsd-core` | `1.0.0` | Use persistent phase artifacts and bounded context to plan, execute or resume GSD Core work. | Bounded candidate | medium / file read, file write, interpreter, web search |
+| Development | `ui-design-engineering` | `1.1.0` | Improve UI craft, input feedback, purposeful motion, gesture continuity and mobile details. | Bounded candidate | medium / file read, file write, interpreter, web search |
+| Development | `flow-of-work` | `1.0.0` | A short guide to pulling work from one ordered list, handing it over, and routing questions | Manual-only | medium / file read, file write |
+| Development | `folder-structure` | `0.16.0` | Use the project’s work and document locations named in AGENTS.md | Manual-only | medium / file read, file write, interpreter |
+| Development | `gsd-core` | `2.0.0` | GSD planning, working slices, and resumption under kaidera-sdlc | Bounded candidate | medium / file read, file write, interpreter, web search |
 | Development | `hyperframes` | `1.0.0` | Author and locally render deterministic HTML video compositions and motion graphics. | Bounded candidate | medium / file read, file write, interpreter, web search |
 | Development | `visual-design-production` | `1.0.0` | Design and inspect branded or editorial graphics, posters, social assets and campaign compositions | Bounded candidate | medium / file read, file write, interpreter |
 | Development | `motion-3d-production` | `1.0.0` | Plan, build and inspect deterministic motion graphics, 3D renders and product explainers using the project-selected local stack | Bounded candidate | medium / file read, file write, interpreter |
 | Development | `presentation-design` | `1.0.0` | Design, build or restyle presentation decks using the configured brand and approved copy; preserve hand edits, produce editable sources and inspect PPTX/PDF exports | Bounded candidate | medium / file read, file write, interpreter |
-| Development | `agent-skill-onboarding` | `1.0.0` | Onboard an agent to a project: verify boot identity, profile/persona, responsibilities, assigned task and SOP authority; discover task-relevant shared skills, pin source and record approval/qualification gaps | Manual-only | medium / file read, file write, interpreter, web search |
+| Development | `agent-skill-onboarding` | `2.0.0` | Onboard an agent to a project: verify boot identity, profile/persona, responsibilities, assigned task and SOP authority; discover task-relevant shared skills, pin source and record approval/qualification gaps | Manual-only | medium / file read, file write, interpreter, web search |
 
 ## Ownership, licensing, attribution, and domain metadata
 
@@ -285,6 +280,7 @@ precedence issue remains a release hold.
 | `marketing-one-to-one-outreach` | `Kaidera-AI` | `Apache-2.0` | `github.com` | [Ethan Rogers](https://github.com/ethanplusai/harvey/tree/e2632eb20ee2d4fb6fe04ae715a52f578acf9a37) |
 | `social-media-ops` | `Kaidera-AI` | `Apache-2.0` | None | — |
 | `research-brief` | `Kaidera-AI` | `Apache-2.0` | `github.com` | [David Ondrej](https://github.com/davidondrej/skills/tree/69c3ae5228eb146724fd23dac3d43eab5805bcc3/skills/research-and-web/research-prompt) |
+| `research-document` | `Kaidera-AI` | `CC-BY-4.0` | None | — |
 | `security-review-checklist` | `kaidera` | `Apache-2.0` | None | — |
 | `dependency-audit` | `kaidera` | `Apache-2.0` | None | — |
 | `incident-response` | `kaidera` | `Apache-2.0` | `legacy-api.invalid` | — |
@@ -293,7 +289,7 @@ precedence issue remains a release hold.
 | `route-handoff-gate` | `Kaidera` | `Apache-2.0` | None | — |
 | `scope-work-gate` | `Kaidera` | `Apache-2.0` | None | — |
 | `assert-fact-gate` | `Kaidera` | `Apache-2.0` | None | — |
-| `kaidera-sdlc` | `Kaidera-AI` | `Apache-2.0` | `github.com`, `claude.com` | — |
+| `kaidera-sdlc` | `Kaidera-AI` | `Apache-2.0` | `github.com` | [Kaidera-AI](https://github.com/Kaidera-AI/skills) |
 | `gavel` | `Kaidera-AI` | `Apache-2.0` | `api.typesafe.ai`, `docs.typesafe.ai`, `github.com` | — |
 | `jev-backlog-rank` | `Kaidera-AI` | `Apache-2.0` | `api.typesafe.ai`, `github.com` | [TypeSafe AI and Joey Kudish](https://github.com/jkudish/jev-mcp) |
 | `jev-handoff-check` | `Kaidera-AI` | `Apache-2.0` | `api.typesafe.ai`, `github.com` | [TypeSafe AI and Joey Kudish](https://github.com/jkudish/jev-mcp) |
@@ -312,7 +308,8 @@ precedence issue remains a release hold.
 | `web-interface-guidelines` | `Kaidera-AI` | `MIT` | `github.com` | [Vercel Labs](https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937) |
 | `ui-design-engineering` | `Kaidera-AI` | `CC-BY-4.0` | `github.com`, `registry.npmjs.org` | [Emil Kowalski](https://github.com/emilkowalski/skills/tree/e8a175de22ae1e49370fc144c1f3bb9aeedf988d) |
 | `folder-structure` | `Kaidera-AI` | `CC-BY-4.0` | None | — |
-| `gsd-core` | `Kaidera-AI` | `CC-BY-4.0` | `github.com`, `registry.npmjs.org` | [OpenGSD](https://github.com/open-gsd/gsd-core/tree/87e87d34b2d8519e30d1af7d910fc98f2af4bc8d) |
+| `gsd-core` | `Kaidera-AI` | `CC-BY-4.0` | `github.com`, `registry.npmjs.org` | [OpenGSD](https://github.com/open-gsd/gsd-core/tree/9302bb79b05978f2f061cbaf0cfe4e9929dac960) |
+| `flow-of-work` | `Kaidera-AI` | `Apache-2.0` | `github.com` | [Kaidera-AI](https://github.com/Kaidera-AI/skills) |
 | `hyperframes` | `Kaidera-AI` | `CC-BY-4.0` | `github.com`, `registry.npmjs.org` | [HeyGen](https://github.com/heygen-com/hyperframes/tree/6f3f86a9c9824c8ad5b7bf760375e243466e5ee0) |
 | `visual-design-production` | `Kaidera-AI` | `CC-BY-4.0` | `github.com` | [Kaidera-AI](https://github.com/Kaidera-AI/skills) |
 | `motion-3d-production` | `Kaidera-AI` | `CC-BY-4.0` | `github.com` | [Kaidera-AI](https://github.com/Kaidera-AI/skills) |
@@ -328,27 +325,27 @@ references that used to sit in this category are filed under `legacy/`.
 
 ### `route-handoff-gate`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"context","legacy":false,"name":"route-handoff-gate","path":"skills/context/route-handoff-gate.SKILL.md","posture":"manual-only","review_fingerprint":"19a18cb0eb52c03ff905e2244518b229538147d62f00441ce4abbde150c66067","risk_level":"low","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"context","legacy":false,"name":"route-handoff-gate","path":"skills/context/route-handoff-gate.SKILL.md","posture":"manual-only","review_fingerprint":"9c624d31a5f653974aeca471a8795ffc23b496608f1f022056890e2a8aec8322","risk_level":"low","trust_tier":"unvetted","version":"2.0.0"} -->
 
 - **Manifest:** [route-handoff-gate.SKILL.md](../skills/context/route-handoff-gate.SKILL.md)
-- **Function:** Portable execution gate: a handoff is routed to exactly one owner and lane before any work starts, with the receiving project and role verified.
-- **Use when:** Creating, claiming or relaying a handoff, especially across projects or lanes.
-- **Do not use when:** As a substitute for the tracking system's own claim; do not route on a guess when the roster is readable.
-- **Inputs and output:** No parameters or tools; gate text only.
-- **Authority and effects:** Manual-only: the routing decision is recorded by the human or the tracking system, not by this skill.
-- **Kaidera action:** Manual-only: pair with Cortex handoff claims; a 409 on claim is a live-sibling alarm.
+- **Function:** Check the receiving project, owner, and risk lane for a GUARDED handoff.
+- **Use when:** Use for GUARDED handoffs across project or data boundaries and handoffs that carry reserved authority.
+- **Do not use when:** For routine handoffs that follow the project’s normal flow.
+- **Inputs and output:** Name one receiving owner. Verify the project and role before routing the handoff.
+- **Authority and effects:** Follow kaidera-sdlc and the receiving project’s claim process. Use normal flow for routine handoffs.
+- **Kaidera action:** Manual-only. The project decides whether to enable it.
 
 ### `scope-work-gate`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"context","legacy":false,"name":"scope-work-gate","path":"skills/context/scope-work-gate.SKILL.md","posture":"manual-only","review_fingerprint":"a8f712c0349c0deda5d0d02b9dd9ea8eacaabe65267e2e919297cf23f3b316f8","risk_level":"low","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"context","legacy":false,"name":"scope-work-gate","path":"skills/context/scope-work-gate.SKILL.md","posture":"manual-only","review_fingerprint":"50f48f3ec44ee0be7283408f9b9f6769f233cf7a6faaf6a7a583847df1099f35","risk_level":"low","trust_tier":"unvetted","version":"2.0.0"} -->
 
 - **Manifest:** [scope-work-gate.SKILL.md](../skills/context/scope-work-gate.SKILL.md)
-- **Function:** Portable execution gate: work is scoped (what changes, what does not, the proof) before the first edit.
-- **Use when:** Before starting any implementation, fix or migration.
-- **Do not use when:** For pure reading or investigation tasks with no mutation.
-- **Inputs and output:** No parameters or tools; gate text only.
-- **Authority and effects:** Manual-only: the scope is accepted by the lead; the gate does not grant write authority.
-- **Kaidera action:** Manual-only: the kaidera-sdlc plan template is the fuller form of this gate.
+- **Function:** Check the authority and scope of GUARDED work.
+- **Use when:** Use when GUARDED work might cross a project, role, or lane boundary.
+- **Do not use when:** To add a separate approval to reversible work within the assigned scope.
+- **Inputs and output:** Name what may change, what is excluded, and what proves completion. Resolve any missing authority before crossing the boundary.
+- **Authority and effects:** Use the scope and risk lane in kaidera-sdlc. The check grants no write or release permission.
+- **Kaidera action:** Manual-only. The project decides whether to enable it.
 
 ## Development skills
 
@@ -363,7 +360,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `agent-skill-onboarding`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"agent-skill-onboarding","path":"skills/development/agent-skill-onboarding.SKILL.md","posture":"manual-only","review_fingerprint":"dcd5c7177bfe606e16b8537ca9863a338d8bbd11aad28e4af05b80045a53dc78","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"agent-skill-onboarding","path":"skills/development/agent-skill-onboarding.SKILL.md","posture":"manual-only","review_fingerprint":"80a905d93760499c5a71c7eac7f5f11540bf00b91b3a12a22e220cc1c1b88d68","risk_level":"medium","trust_tier":"unvetted","version":"2.0.0"} -->
 
 - **Manifest:** [agent-skill-onboarding.SKILL.md](../skills/development/agent-skill-onboarding.SKILL.md)
 - **Function:** Onboard an agent to a project: verify boot identity, profile/persona, responsibilities, assigned task and SOP authority; discover task-relevant shared skills, pin source and record approval/qualification gaps. Use at first boot, project transfer, role change or skill-pack upgrade.
@@ -375,19 +372,19 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `assert-fact-gate`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"development","legacy":false,"name":"assert-fact-gate","path":"skills/development/assert-fact-gate.SKILL.md","posture":"manual-only","review_fingerprint":"1d517b0295c857f6facfda79330d7a79583942674945cd500391d51de1ea80ee","risk_level":"low","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"development","legacy":false,"name":"assert-fact-gate","path":"skills/development/assert-fact-gate.SKILL.md","posture":"manual-only","review_fingerprint":"099735ba558fe536c304b8038bc1f7eae4e8c3ab0aeca6ff95e6b3a39788ef17","risk_level":"low","trust_tier":"unvetted","version":"1.1.0"} -->
 
 - **Manifest:** [assert-fact-gate.SKILL.md](../skills/development/assert-fact-gate.SKILL.md)
-- **Function:** Portable execution gate: a fact is asserted only with its source and a check that could have failed.
-- **Use when:** Any report, review verdict or decision that states a fact about code, runtime or data.
-- **Do not use when:** For opinions or recommendations, which are labelled as such.
-- **Inputs and output:** No parameters or tools; gate text only.
-- **Authority and effects:** Manual-only: evidence is produced by commands the operator authorised; the gate only demands it.
-- **Kaidera action:** Manual-only: matches THE_WAY "verify the effect, never the declaration".
+- **Function:** An evidence technique under kaidera-sdlc. It explains what each source or check proves.
+- **Use when:** Use before reporting a fact about a command, commit, build, deployment, or result.
+- **Do not use when:** To turn a partial check or a proposal into an observed fact.
+- **Inputs and output:** Name the source and report the observed result. Keep a local commit, remote update, successful build, and live effect distinct.
+- **Authority and effects:** Use the evidence rules of the selected lane. The technique adds no approval gate.
+- **Kaidera action:** Manual-only. The project decides whether to enable it.
 
 ### `assumption-validation`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"assumption-validation","path":"skills/development/assumption-validation.SKILL.md","posture":"bounded-candidate","review_fingerprint":"6d060c1c7a87477382963674450b4600e00c977460a19574663d6a0c60c307ce","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"assumption-validation","path":"skills/development/assumption-validation.SKILL.md","posture":"bounded-candidate","review_fingerprint":"65904b9f43ec6843d4e5d02fcc45ae3620a74a3492484298d0186638a9e199eb","risk_level":"medium","trust_tier":"unvetted","version":"2.0.0"} -->
 
 - **Manifest:** [assumption-validation.SKILL.md](../skills/development/assumption-validation.SKILL.md)
 - **Function:** Separates whether an implementation is correct from whether a
@@ -412,7 +409,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `design-selection`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:web_search"],"category":"development","legacy":false,"name":"design-selection","path":"skills/development/design-selection.SKILL.md","posture":"reference-only","review_fingerprint":"b2735bb55cc4239c90175bd0d7ec0f8ae8f0fcc69570f7e2856395f1fc61d9f5","risk_level":"medium","trust_tier":"unvetted","version":"1.1.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:web_search"],"category":"development","legacy":false,"name":"design-selection","path":"skills/development/design-selection.SKILL.md","posture":"reference-only","review_fingerprint":"d218ebc3132db49e43515f04165d5e303ac60a7e2a51396ac3ad10c53a9ddd83","risk_level":"medium","trust_tier":"unvetted","version":"1.2.0"} -->
 
 - **Manifest:** [design-selection.SKILL.md](../skills/development/design-selection.SKILL.md)
 - **Function:** Select the owning design workflow for UI, motion, native interaction or exported video.
@@ -427,7 +424,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 <!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"development-workflow","path":"skills/development/development-workflow.SKILL.md","posture":"bounded-candidate","review_fingerprint":"906134356d5967050d8de574cf0ee6bab04d0fb282d3410d80216597da381c81","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
 
 - **Manifest:** [development-workflow.SKILL.md](../skills/development/development-workflow.SKILL.md)
-- **Function:** Generic distribution profile of the kaidera-sdlc lifecycle for AI and human software teams, with independent code review, risk-based QA, recorded human file review and ITIL-aligned operations.
+- **Function:** Earlier portable delivery profile. For the newer three-lane method, use [kaidera-sdlc](#kaidera-sdlc). This profile describes the earlier kaidera-sdlc lifecycle for AI and human software teams, with independent code review, risk-based QA, recorded human file review and ITIL-aligned operations.
 - **Use when:** A development project is adopting or executing a portable delivery process, architecture/plan, bounded task, review, or service change.
 - **Do not use when:** The project is non-development. Do not co-load a conflicting lifecycle owner. Repository-off mode forbids Git probes and repository requirements.
 - **Inputs and output:** Resolved project type/capabilities, accepted scope/policy and task; produces bounded task/evidence/decision records using the bundled templates. Tool setup persists incomplete and declined choices to avoid repeated boot prompts.
@@ -436,52 +433,52 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `flow-of-work`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"flow-of-work","path":"skills/development/flow-of-work.SKILL.md","posture":"manual-only","review_fingerprint":"2c2cdebd10af98701d56fa80700c6f319f193f9410fbc01a167da5b6448c6508","risk_level":"medium","trust_tier":"unvetted","version":"0.5.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"flow-of-work","path":"skills/development/flow-of-work.SKILL.md","posture":"manual-only","review_fingerprint":"4b86629e0ae82972cc39d1d3d0e33b3f1e6f5c2e58489ecdbb0dc0aa214759aa","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
 
 - **Manifest:** [flow-of-work.SKILL.md](../skills/development/flow-of-work.SKILL.md)
-- **Function:** Keep workers and leads moving through one priority- and dependency-ordered work list, with blockers routed and completion evidence recorded.
-- **Use when:** Choosing the next ready task, handing work to a role, responding to a blocker, or deciding what to do while another item waits.
-- **Do not use when:** Setting priority for the accountable lead, replacing a project policy, or performing an action that still needs its own approval.
-- **Inputs and output:** The accepted work list, roles, dependencies, blockers, and receipt requirements; produces the next eligible task, a routed blocker, or a recorded completion.
-- **Authority and effects:** Manual-only. It guides task selection and recordkeeping; it does not send messages, grant access, set lead priority, or override security, release, or publication gates.
-- **Kaidera action:** New 0.5.0 candidate. The canonical directory is in this repository and scripts/render-upstream-adapters.js generates its flat manifest. Incident examples and local tool commands were replaced with project-neutral method text. Keep the skill unvetted; source publication does not activate or bind it. Root/per-skill licence precedence and runtime Gate 3/4 holds remain.
-| `flow-of-work` | `Kaidera-AI` | `Apache-2.0` | None | [Kaidera-AI]() |
+- **Function:** A short guide to pulling work from one ordered list, handing it over, and routing questions.
+- **Use when:** Use when choosing the next ready item, handing over unfinished work, or waiting on a blocker.
+- **Do not use when:** To set another owner’s priority or grant access.
+- **Inputs and output:** Name the next owner and keep the answer or result on the item. When work is blocked, use the project’s route and pull the next ready item.
+- **Authority and effects:** The project lead sets priority. Use the project’s existing queue and approval process.
+- **Kaidera action:** Manual-only. The project decides whether to enable it.
 
 ### `folder-structure`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"folder-structure","path":"skills/development/folder-structure.SKILL.md","posture":"manual-only","review_fingerprint":"40e2c962d4eae1432a3e0e76ce3744ecc5c4c14b1c5ece8039d29b7f169c80fd","risk_level":"medium","trust_tier":"unvetted","version":"0.14.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"folder-structure","path":"skills/development/folder-structure.SKILL.md","posture":"manual-only","review_fingerprint":"ce7e1f03bddbe2fc4cb37337f2d3c848d73e5dba87a0a9d54ebc6be5b3fc9fe9","risk_level":"medium","trust_tier":"unvetted","version":"0.16.0"} -->
 
 - **Manifest:** [folder-structure.SKILL.md](../skills/development/folder-structure.SKILL.md)
-- **Function:** Route files from one project-owned structure definition and describe an owner-approved, hash-verified migration.
-- **Use when:** Choosing a destination in an adopted project layout or planning a read-only inventory and a product-by-product migration.
-- **Do not use when:** No accepted definition or disposition table exists, a release is active, custody is unclear, or an age-based deletion rule lacks explicit approval and tested implementation.
-- **Inputs and output:** Accepted `structure.yaml`, project root, scoped plan, read-only inventory, and approved exact-path table; produces a placement classification or a migration receipt.
-- **Authority and effects:** Manual-only; file and local computation capabilities do not grant write, migration, or deletion authority. Generated pages stay with their named generator. Lifecycle defaults remain inactive.
-- **Kaidera action:** New 0.9.0 candidate. It replaces the prior folder-placement skill and folds the project's documentation-placement rules into one structure definition. Its starter layout and templates await a real-project test; source publication does not install, bind, or promote trust. Root/per-skill licence precedence and runtime Gate 3/4 holds remain.
+- **Function:** Use the project’s work and document locations named in AGENTS.md.
+- **Use when:** Read the Folders section before placing files, creating a worktree, cleaning up, or moving project material.
+- **Do not use when:** To move or remove a file before checking its owner and the scope of the work.
+- **Inputs and output:** Use the recorded paths for repositories, worktrees, builds, caches and documents. Apply the rules for the project’s local or server setup.
+- **Authority and effects:** Keep existing project paths until a move is approved. Check ownership and retention before cleanup. Preserve unmerged work and respect Git’s refusal to remove a worktree.
+- **Kaidera action:** Manual-only. The project decides whether to enable it.
 
 ### `gavel`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"gavel","path":"skills/development/gavel.SKILL.md","posture":"bounded-candidate","review_fingerprint":"350cd20d78e6620629211e3c03c22cb40348167d33793eaa83f99afa936a633a","risk_level":"medium","trust_tier":"unvetted","version":"1.0.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"gavel","path":"skills/development/gavel.SKILL.md","posture":"bounded-candidate","review_fingerprint":"06f3d46c3e87a9172cd776d7dbcf4cb46378b88db5a4e6237dc0e620d2e43a5c","risk_level":"medium","trust_tier":"unvetted","version":"1.1.1"} -->
 
 - **Manifest:** [gavel.SKILL.md](../skills/development/gavel.SKILL.md)
-- **Function:** Gavel: typed judgments for a project lead who plans, adjudicates and coordinates while workers execute: triage a worker return (disposition, evidence quality, silent gaps, scope creep, irreversibility, next owner, urgency), check a draft handoff for its receipt contract, and score backlog items for gate-blocking and risk, using TypeSafe's System One model through a bundled stdlib helper.
-- **Use when:** A return, handback or consult lands; before sending a handoff; when ordering a checklist or backlog.
-- **Do not use when:** As the decision itself, as a code reviewer, or with secrets, credentials, customer data or private keys in the text; it sends what you pass to `api.typesafe.ai`.
-- **Inputs and output:** A JSON packet or plain text on stdin; typed answers with probabilities and confidence on stdout. Requires a user-supplied `JEV_API_KEY`.
-- **Authority and effects:** Advisory. It authorises no merge, deploy, publish, deletion or spend; thresholds and policy live in the skill text and the caller's code.
-- **Kaidera action:** Bounded candidate: the canonical source is Kaidera OS `.agents/skills/gavel/` (helper, question catalogue, calibration log, evals); this file is its marketplace projection, rendered by the source's `tools/render-public.py`, which also emits the directory form `skills/development/gavel/` for the agnostic skills CLI. Harness-agnostic by construction; project-agnostic wording.
+- **Function:** Optional advisory checks on returns, draft handoffs, and backlog order for a lead.
+- **Use when:** Use for a GUARDED return or handoff, or when a lead wants an extra opinion.
+- **Do not use when:** To replace the lead’s decision or the required GUARDED review.
+- **Inputs and output:** Use the skill’s declared inputs and apply the project’s transfer policy before sending them to a service.
+- **Authority and effects:** The lead keeps the decision. A tool result does not pass a GUARDED step or grant permission.
+- **Kaidera action:** Bounded candidate. The project decides whether to enable it. The [source folder](../skills/development/gavel/SKILL.md) sits beside the manifest in this repository.
 
 ### `gsd-core`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"gsd-core","path":"skills/development/gsd-core.SKILL.md","posture":"bounded-candidate","review_fingerprint":"861770b053eb3963d99a027abd0f2b4b0b1c09804168ba645d0dd3698b934dc1","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"gsd-core","path":"skills/development/gsd-core.SKILL.md","posture":"bounded-candidate","review_fingerprint":"597204ec5c0069685d0df4c2eb01d95acd389f9d7a7b710957ef010eab0a3b9e","risk_level":"medium","trust_tier":"unvetted","version":"2.0.0"} -->
 
 - **Manifest:** [gsd-core.SKILL.md](../skills/development/gsd-core.SKILL.md)
-- **Function:** Use persistent phase artifacts and bounded context to plan, execute or resume GSD Core work.
-- **Use when:** An explicitly chosen GSD workflow, interrupted phase, or legacy Get Shit Done migration.
-- **Do not use when:** As a replacement for Kaidera SDLC authority or permission to run upstream installers.
-- **Inputs and output:** Existing planning artifacts and accepted scope; phase plans, evidenced summaries and resume checkpoints.
-- **Authority and effects:** Reads/writes scoped artifacts and implementation; a native runtime migration is separately planned.
-- **Kaidera action:** Bounded candidate, unvetted. Canonical portable source is the directory beside the manifest; regenerate with `scripts/render-upstream-adapters.js`. This original CC-BY-4.0 adapter matches the root licence and cites pinned upstream sources without bundling their code. Source publication carries no runtime trust or binding; Gate 3/4 holds remain.
+- **Function:** GSD planning, working slices, and resumption under kaidera-sdlc.
+- **Use when:** Use the GSD method when work needs a plan or when you resume an interrupted slice.
+- **Do not use when:** As a substitute for the selected risk lane or a required approval.
+- **Inputs and output:** Use FAST inline. Use a short plan for BUILD. End each phase with something that runs and record the state before pausing.
+- **Authority and effects:** Use the risk lane and approval requirements in kaidera-sdlc. The method grants no authority to run an upstream installer.
+- **Source and attribution:** The directory carries the upstream attribution and licence. See the manifest and its references.
+- **Kaidera action:** Bounded candidate. The project decides whether to enable it.
 
 ### `hyperframes`
 
@@ -497,7 +494,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `jev-backlog-rank`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-backlog-rank","path":"skills/development/jev-backlog-rank.SKILL.md","posture":"bounded-candidate","review_fingerprint":"5c8709dc221909fa81b266fb5076fc1ffbfc6031639b1be2c99241d82b3c8e09","risk_level":"medium","trust_tier":"unvetted","version":"0.1.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-backlog-rank","path":"skills/development/jev-backlog-rank.SKILL.md","posture":"bounded-candidate","review_fingerprint":"4c2a03b9d4410e7d3f26e2186339ca1a63c0efb2d0cbb624b7a9763081109ecc","risk_level":"medium","trust_tier":"unvetted","version":"0.1.1"} -->
 
 - **Manifest:** [jev-backlog-rank.SKILL.md](../skills/development/jev-backlog-rank.SKILL.md)
 - **Function:** Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority.
@@ -505,11 +502,11 @@ entry is current-source; the EnGenAI-era development material is filed under
 - **Do not use when:** As an automatic decision, policy grant or installation action; do not send unclassified data. Do not co-install it with Gavel for the same lead moment.
 - **Inputs and output:** Classified minimum summaries or a reference query; typed advisory evidence with returned model identity, not human authority.
 - **Authority and effects:** The core reads only process `TYPESAFE_API_KEY`; project-owned `.agents/config/transfer-policy.<project>.json` must be separately approved and installed. No outbound call when the policy or allowed category is missing; receipts off by default.
-- **Kaidera action:** Bounded candidate, unvetted. Canonical source is Kaidera OS `.agents/skills/jev-backlog-rank/` at `86edd8eeb4ed37bb0aa646de42b3fc6c8af32c56`; published flat manifest and directory form are separate projections. Wrappers require `jev` installed in the same project. The three lead wrappers replace Gavel's corresponding moments, not supplement them. Gate 3/4 and root CC-BY-4.0 versus per-skill Apache-2.0 licence precedence remain HOLD.
+- **Kaidera action:** Bounded candidate, unvetted. The [source folder](../skills/development/jev-backlog-rank/SKILL.md) sits beside the manifest in this repository. Wrappers require `jev` installed in the same project. The three lead wrappers replace Gavel's corresponding moments, not supplement them. Gate 3/4 and root CC-BY-4.0 versus per-skill Apache-2.0 licence precedence remain HOLD.
 
 ### `jev-handoff-check`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-handoff-check","path":"skills/development/jev-handoff-check.SKILL.md","posture":"bounded-candidate","review_fingerprint":"04d442579100929faa813983325d91b5620df8f911c68166918af29984fcb043","risk_level":"medium","trust_tier":"unvetted","version":"0.1.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-handoff-check","path":"skills/development/jev-handoff-check.SKILL.md","posture":"bounded-candidate","review_fingerprint":"adbf5e2637bc922030a0d33d01c33ef068e0143fab7d5cdfb4295ce427b2923d","risk_level":"medium","trust_tier":"unvetted","version":"0.1.1"} -->
 
 - **Manifest:** [jev-handoff-check.SKILL.md](../skills/development/jev-handoff-check.SKILL.md)
 - **Function:** Check a drafted worker handoff's receipt contract and blocked protocol before the accountable lead sends it.
@@ -517,11 +514,11 @@ entry is current-source; the EnGenAI-era development material is filed under
 - **Do not use when:** As an automatic decision, policy grant or installation action; do not send unclassified data. Do not co-install it with Gavel for the same lead moment.
 - **Inputs and output:** Classified minimum summaries or a reference query; typed advisory evidence with returned model identity, not human authority.
 - **Authority and effects:** The core reads only process `TYPESAFE_API_KEY`; project-owned `.agents/config/transfer-policy.<project>.json` must be separately approved and installed. No outbound call when the policy or allowed category is missing; receipts off by default.
-- **Kaidera action:** Bounded candidate, unvetted. Canonical source is Kaidera OS `.agents/skills/jev-handoff-check/` at `86edd8eeb4ed37bb0aa646de42b3fc6c8af32c56`; published flat manifest and directory form are separate projections. Wrappers require `jev` installed in the same project. The three lead wrappers replace Gavel's corresponding moments, not supplement them. Gate 3/4 and root CC-BY-4.0 versus per-skill Apache-2.0 licence precedence remain HOLD.
+- **Kaidera action:** Bounded candidate, unvetted. The [source folder](../skills/development/jev-handoff-check/SKILL.md) sits beside the manifest in this repository. Wrappers require `jev` installed in the same project. The three lead wrappers replace Gavel's corresponding moments, not supplement them. Gate 3/4 and root CC-BY-4.0 versus per-skill Apache-2.0 licence precedence remain HOLD.
 
 ### `jev-option-decision`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-option-decision","path":"skills/development/jev-option-decision.SKILL.md","posture":"bounded-candidate","review_fingerprint":"07ad912df5c0f489a09db83067b553b3c4c15df841592fc59b631845ff10809a","risk_level":"medium","trust_tier":"unvetted","version":"0.1.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-option-decision","path":"skills/development/jev-option-decision.SKILL.md","posture":"bounded-candidate","review_fingerprint":"4d1a20819b3a2f1bbc474793c2e61490b60482dd38f487d2778f305288daf11c","risk_level":"medium","trust_tier":"unvetted","version":"0.1.1"} -->
 
 - **Manifest:** [jev-option-decision.SKILL.md](../skills/development/jev-option-decision.SKILL.md)
 - **Function:** Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides.
@@ -529,11 +526,11 @@ entry is current-source; the EnGenAI-era development material is filed under
 - **Do not use when:** As an automatic decision, policy grant or installation action; do not send unclassified data.
 - **Inputs and output:** Classified minimum summaries or a reference query; typed advisory evidence with returned model identity, not human authority.
 - **Authority and effects:** The core reads only process `TYPESAFE_API_KEY`; project-owned `.agents/config/transfer-policy.<project>.json` must be separately approved and installed. No outbound call when the policy or allowed category is missing; receipts off by default.
-- **Kaidera action:** Bounded candidate, unvetted. Canonical source is Kaidera OS `.agents/skills/jev-option-decision/` at `86edd8eeb4ed37bb0aa646de42b3fc6c8af32c56`; published flat manifest and directory form are separate projections. Wrappers require `jev` installed in the same project. The three lead wrappers replace Gavel's corresponding moments, not supplement them. Gate 3/4 and root CC-BY-4.0 versus per-skill Apache-2.0 licence precedence remain HOLD.
+- **Kaidera action:** Bounded candidate, unvetted. The [source folder](../skills/development/jev-option-decision/SKILL.md) sits beside the manifest in this repository. Wrappers require `jev` installed in the same project. The three lead wrappers replace Gavel's corresponding moments, not supplement them. Gate 3/4 and root CC-BY-4.0 versus per-skill Apache-2.0 licence precedence remain HOLD.
 
 ### `jev-return-triage`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-return-triage","path":"skills/development/jev-return-triage.SKILL.md","posture":"bounded-candidate","review_fingerprint":"10cb9eaadc4bd62be42371c96274c140415388364a4dc80b78754bb32f0885c3","risk_level":"medium","trust_tier":"unvetted","version":"0.1.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-return-triage","path":"skills/development/jev-return-triage.SKILL.md","posture":"bounded-candidate","review_fingerprint":"8725d3a8e639309aeb1a957d53a80b102969e717060665e66258aa51a7970e7f","risk_level":"medium","trust_tier":"unvetted","version":"0.1.1"} -->
 
 - **Manifest:** [jev-return-triage.SKILL.md](../skills/development/jev-return-triage.SKILL.md)
 - **Function:** Advisory receipt-based triage of an arrived worker return, handback or consult by its accountable lead.
@@ -541,11 +538,11 @@ entry is current-source; the EnGenAI-era development material is filed under
 - **Do not use when:** As an automatic decision, policy grant or installation action; do not send unclassified data. Do not co-install it with Gavel for the same lead moment.
 - **Inputs and output:** Classified minimum summaries or a reference query; typed advisory evidence with returned model identity, not human authority.
 - **Authority and effects:** The core reads only process `TYPESAFE_API_KEY`; project-owned `.agents/config/transfer-policy.<project>.json` must be separately approved and installed. No outbound call when the policy or allowed category is missing; receipts off by default.
-- **Kaidera action:** Bounded candidate, unvetted. Canonical source is Kaidera OS `.agents/skills/jev-return-triage/` at `86edd8eeb4ed37bb0aa646de42b3fc6c8af32c56`; published flat manifest and directory form are separate projections. Wrappers require `jev` installed in the same project. The three lead wrappers replace Gavel's corresponding moments, not supplement them. Gate 3/4 and root CC-BY-4.0 versus per-skill Apache-2.0 licence precedence remain HOLD.
+- **Kaidera action:** Bounded candidate, unvetted. The [source folder](../skills/development/jev-return-triage/SKILL.md) sits beside the manifest in this repository. Wrappers require `jev` installed in the same project. The three lead wrappers replace Gavel's corresponding moments, not supplement them. Gate 3/4 and root CC-BY-4.0 versus per-skill Apache-2.0 licence precedence remain HOLD.
 
 ### `jev`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter","tool:file_write"],"category":"development","legacy":false,"name":"jev","path":"skills/development/jev.SKILL.md","posture":"reference-only","review_fingerprint":"e79bd1262eb33aa65059f6e05f17e2cdf808e06119b87853b27c4f0054cc3c15","risk_level":"medium","trust_tier":"unvetted","version":"0.1.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter","tool:file_write"],"category":"development","legacy":false,"name":"jev","path":"skills/development/jev.SKILL.md","posture":"reference-only","review_fingerprint":"db2560bad8da14582ea00b765152e8985ab0a83b33708b3052836665c246174d","risk_level":"medium","trust_tier":"unvetted","version":"0.1.1"} -->
 
 - **Manifest:** [jev.SKILL.md](../skills/development/jev.SKILL.md)
 - **Function:** Jev core: common fail-closed policy reader, sanitizer and typed model transport.
@@ -553,20 +550,19 @@ entry is current-source; the EnGenAI-era development material is filed under
 - **Do not use when:** As an automatic decision, policy grant or installation action; do not send unclassified data.
 - **Inputs and output:** Classified minimum summaries or a reference query; typed advisory evidence with returned model identity, not human authority.
 - **Authority and effects:** The core reads only process `TYPESAFE_API_KEY`; project-owned `.agents/config/transfer-policy.<project>.json` must be separately approved and installed. No outbound call when the policy or allowed category is missing; receipts off by default.
-- **Kaidera action:** Reference-only, unvetted. Canonical source is Kaidera OS `.agents/skills/jev/` at `86edd8eeb4ed37bb0aa646de42b3fc6c8af32c56`; published flat manifest and directory form are separate projections. Wrappers require `jev` installed in the same project. The three lead wrappers replace Gavel's corresponding moments, not supplement them. Gate 3/4 and root CC-BY-4.0 versus per-skill Apache-2.0 licence precedence remain HOLD.
+- **Kaidera action:** Reference-only, unvetted. The [source folder](../skills/development/jev/SKILL.md) sits beside the manifest in this repository. Wrappers require `jev` installed in the same project. The three lead wrappers replace Gavel's corresponding moments, not supplement them. Gate 3/4 and root CC-BY-4.0 versus per-skill Apache-2.0 licence precedence remain HOLD.
 
 ### `kaidera-sdlc`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"kaidera-sdlc","path":"skills/development/kaidera-sdlc.SKILL.md","posture":"bounded-candidate","review_fingerprint":"fc01d968ac507e380c869614cc4d6d4801470814a4a9b32ed5863188b428ae08","risk_level":"medium","trust_tier":"unvetted","version":"1.4.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"kaidera-sdlc","path":"skills/development/kaidera-sdlc.SKILL.md","posture":"bounded-candidate","review_fingerprint":"634b9987744c65aad3a3f6462bb9dcf4ea7a4aefee0382263560f016784467b5","risk_level":"medium","trust_tier":"unvetted","version":"3.5.4"} -->
 
 - **Manifest:** [kaidera-sdlc.SKILL.md](../skills/development/kaidera-sdlc.SKILL.md)
-- **Function:** The AI-native SDLC loop every lead is born with: intent, grill, spec, plan before code, build inside a feedback loop, verify with output that can fail, adversarial review, ship through gates, close the loop.
-- **Use when:** Starting or scoping any work, a handoff or incident arrives, or the user asks to plan, spec, grill, review, retro or ship.
-- **Do not use when:** As an authorisation for a merge, deploy, publish or release; those wait for the release authority's go (a human). Do not skip the full grill where risk forces it: incidents, destructive work, security, money, customer data, migrations, removals or folds, cross-project change.
-- **Inputs and output:** No parameters; file read/write for the intent, spec and plan artifacts it produces; process reference otherwise.
-- **Authority and effects:** Advisory method. It never authorises a gate; facts are looked up and decisions are put to the human and awaited.
-- **Agnostic install:** the directory form `skills/development/kaidera-sdlc/` (SKILL.md, references, templates) installs with `npx skills add Kaidera-AI/skills --skill kaidera-sdlc -a universal -y --copy`; 1.3.0 adds `code-review.md`, `human-gates.md` and `human-guide.md` (two reviewers merging into one report, what a human decides at the gate, and why/how the process works) on top of 1.2.0's team, code-quality, evidence, writing and attribution references and review in bounded rounds; 1.4.0 adds the release system (a daily release cut, Linux x86_64 and macOS arm64 parity from one commit, version and signed manifest, Gate diagnostics, fix classes, quick-glance progress) as the "Release system" section of `references/stages.md`, release matrices in `templates/plan.md` and a new route-table row and non-negotiable 14 in `SKILL.md`. `references/stages.md` carries the text of the six-line `release-system` Cortex boot rule; binding that rule is a Kaidera OS action and is not part of installing this skill.
-- **Kaidera action:** Bounded candidate: the canonical source is Kaidera OS `.agents/skills/kaidera-sdlc/` (references, templates, evals); this file is its marketplace projection, rendered by the source's `tools/render-public.py` (its `--check`, run from a Kaidera OS checkout, proves the projection matches; marketplace CI cannot see that source, so `kaidera.source.content_sha256` names the rendered bytes and a stale projection is a review finding, not a CI failure). Never edited here.
+- **Function:** One page for choosing a risk lane and moving work from an ordered list to a checked result.
+- **Use when:** Choose FAST for reversible work inside one task, BUILD for work that needs a short plan, and GUARDED for work with sensitive or external effects.
+- **Do not use when:** As permission to release, publish, or touch live data.
+- **Inputs and output:** FAST uses a direct check and a one-line result. BUILD uses a short plan and working slices. GUARDED includes rollback, an independent review, and the approval required for the action.
+- **Authority and effects:** Choose the stricter lane when unsure. The skill guides checks and approvals. Use the project’s named authority for release and publication.
+- **Kaidera action:** Bounded candidate. The project decides whether to enable it.
 
 ### `motion-3d-production`
 
@@ -646,7 +642,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `ui-design-engineering`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"ui-design-engineering","path":"skills/development/ui-design-engineering.SKILL.md","posture":"bounded-candidate","review_fingerprint":"7132e7429ba0b60b5cc49d32581fdd66ce149a711578fc14ef5f51723de054bd","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"ui-design-engineering","path":"skills/development/ui-design-engineering.SKILL.md","posture":"bounded-candidate","review_fingerprint":"2e0d2cbbebec61c3cdea8f0f4c2eb67668340f148a2d9325481a704dfb4ee8e1","risk_level":"medium","trust_tier":"unvetted","version":"1.1.0"} -->
 
 - **Manifest:** [ui-design-engineering.SKILL.md](../skills/development/ui-design-engineering.SKILL.md)
 - **Function:** Improve UI craft, input feedback, purposeful motion, gesture continuity and mobile details.
@@ -692,15 +688,16 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `unlazy`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"unlazy","path":"skills/development/unlazy.SKILL.md","posture":"bounded-candidate","review_fingerprint":"d860071d9ee1323f61031c865d02a18741bea1cf6070b35ce2fbca5289d77b3f","risk_level":"medium","trust_tier":"unvetted","version":"1.0.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"unlazy","path":"skills/development/unlazy.SKILL.md","posture":"bounded-candidate","review_fingerprint":"6efe259833b7ce82a9ec6f94c21601ec8fcbea898537b1ee3e77742c70fb8b4f","risk_level":"medium","trust_tier":"unvetted","version":"1.1.0"} -->
 
 - **Manifest:** [unlazy.SKILL.md](../skills/development/unlazy.SKILL.md)
-- **Function:** Completion discipline for substantial autonomous work: gates written before the work, gates that can fail, nothing dropped silently, every claim re-measured before it is reported.
-- **Use when:** Long or multi-part tasks, work that came back half-done, or any return whose failure mode is quiet incompleteness.
-- **Do not use when:** Trivial one-step edits, or as a substitute for the repository's own verification commands.
-- **Inputs and output:** No parameters; authored acceptance ledger and process guidance; its optional checker and Stop hook are separate opt-in tooling.
-- **Authority and effects:** Advisory. Its gates describe evidence; they do not execute commands or grant authority.
-- **Kaidera action:** Bounded candidate: MIT method adaptation from pinned Leonxlnx/unlazy source targeting 2.1.0; 1.0.1 corrects the example check and optional-checker execution guidance.
+- **Function:** An optional completion technique for long or multi-part BUILD work.
+- **Use when:** Use when a substantial task can return with unchecked or missing parts.
+- **Do not use when:** For routine FAST work or as a mandatory gate.
+- **Inputs and output:** Name the results that must exist, check each one, and report any remaining gap.
+- **Authority and effects:** Use the project’s normal checks and kaidera-sdlc. Routine FAST work needs no extra step.
+- **Source and attribution:** MIT method adaptation from the pinned Leonxlnx/unlazy source. See the manifest for attribution.
+- **Kaidera action:** Bounded candidate. The project decides whether to enable it.
 
 ### `visual-design-production`
 
@@ -749,27 +746,27 @@ first. The EnGenAI-era deployment runbooks and platform patterns are filed under
 
 ### `deploy-gate`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"devops","legacy":false,"name":"deploy-gate","path":"skills/devops/deploy-gate.SKILL.md","posture":"manual-only","review_fingerprint":"9109023eaf0254a2ad1beeff90355a7a63e885766058fcb27e23db833fcaba4e","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"devops","legacy":false,"name":"deploy-gate","path":"skills/devops/deploy-gate.SKILL.md","posture":"manual-only","review_fingerprint":"e2b498bfca5b5d573f11d7608984dda7beadad452c56b9bfb223a8600b8a0c57","risk_level":"medium","trust_tier":"unvetted","version":"2.0.0"} -->
 
 - **Manifest:** [deploy-gate.SKILL.md](../skills/devops/deploy-gate.SKILL.md)
-- **Function:** Portable execution gate: no deployment without named authorisation, a rehearsed rollback and pasted pre-flight evidence.
-- **Use when:** Any deploy, release or environment mutation.
-- **Do not use when:** Local development runs that mutate nothing shared.
-- **Inputs and output:** No parameters or tools; gate text only.
-- **Authority and effects:** Manual-only: the named human authorises; the agent prepares and stops.
-- **Kaidera action:** Manual-only: the Kaidera production gate is the CTO's go; the agent acts up to it and cannot pass it.
+- **Function:** Check authorisation, recovery, and evidence for a GUARDED release or deployment.
+- **Use when:** Use for GUARDED releases, publication, and changes to protected or live destinations.
+- **Do not use when:** For routine local work outside the release or live deployment boundary.
+- **Inputs and output:** Name the exact target, prepare recovery, and record the applicable checks and approval.
+- **Authority and effects:** Use the release authority named by the project. Routine local work follows its own lane.
+- **Kaidera action:** Manual-only. The project decides whether to enable it.
 
 ### `infra-naming-gate`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"devops","legacy":false,"name":"infra-naming-gate","path":"skills/devops/infra-naming-gate.SKILL.md","posture":"manual-only","review_fingerprint":"ef65f211b252985fdbd829dc47b75b9f6316af899fc188115ceceda8772692b7","risk_level":"low","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"devops","legacy":false,"name":"infra-naming-gate","path":"skills/devops/infra-naming-gate.SKILL.md","posture":"manual-only","review_fingerprint":"2155855773e174d42be6a2a4d587fb855a6fec26982565501831959469636950","risk_level":"low","trust_tier":"unvetted","version":"1.1.0"} -->
 
 - **Manifest:** [infra-naming-gate.SKILL.md](../skills/devops/infra-naming-gate.SKILL.md)
-- **Function:** Portable execution gate: infrastructure objects follow the naming contract before they are created.
-- **Use when:** Creating resources, environments, buckets, clusters, secrets or DNS names.
-- **Do not use when:** Renaming existing production resources without a migration plan.
-- **Inputs and output:** No parameters or tools; gate text only.
-- **Authority and effects:** Manual-only: names are checked against the contract by the operator before creation.
-- **Kaidera action:** Manual-only: keep the naming contract in the owning repository; this gate points at it.
+- **Function:** A reusable lowercase, hyphen-separated naming rule for infrastructure.
+- **Use when:** Use when naming a resource. Use GUARDED controls when the change affects live data, credentials, spend, or public resources.
+- **Do not use when:** To infer that a resource change has been authorised.
+- **Inputs and output:** Choose the tokens that identify the owner, project, environment, role, and location where those details apply.
+- **Authority and effects:** The naming rule adds no approval step. Use the project’s naming policy and the lane in kaidera-sdlc.
+- **Kaidera action:** Manual-only. The project decides whether to enable it.
 
 ## Documentation skills
 
@@ -1238,13 +1235,8 @@ Kaidera-native skills that will replace them.
 
 ## Research skills
 
-Two skills at opposite ends of the authority range. `research-brief` is a bounded
-candidate that drafts a research mission and performs none of it.
-`marketing-web-research` is manual-only and high risk: it declares web search, file
-write and an external connector, and it is a projection regenerated from a canonical
-source elsewhere, so it is renamed and changed there rather than here. Neither
-authorises contact — research is not permission to follow, invite, message, email or
-spend.
+Use `research-brief` to plan a study and `research-document` to record completed findings. Both are bounded candidates. `marketing-web-research` covers a separate manual workflow for company and professional-profile research. It declares web search, file write and an external connector. Account actions require their own authority.
+
 
 ### `marketing-web-research`
 
@@ -1282,6 +1274,20 @@ spend.
   research execution skills so “draft” cannot silently become “run”. Its
   `github.com` allowed-domain declaration is currently inert and unnecessary:
   the skill forbids browsing and declares no network-capable tool.
+
+### `research-document`
+
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search"],"category":"research","legacy":false,"name":"research-document","path":"skills/research/research-document.SKILL.md","posture":"bounded-candidate","review_fingerprint":"ccaaf63d220af0f8a629ea3283b2e2c1e66322e0a71b13c6804fe91eb0ad96c9","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+
+- **Manifest:** [research-document.SKILL.md](../skills/research/research-document.SKILL.md)
+- **Function:** Turn completed research into a record that a decision owner can use and check.
+- **Use when:** Recording findings from a completed study or updating earlier findings.
+- **Do not use when:** To prepare questions or a source plan for research someone else will do.
+- **Inputs and output:** Use the decision, available evidence, and alternatives. Give the recommendation, its conditions, sources, and checks for what remains uncertain.
+- **Authority and effects:** Read and write the project’s research files within scope. Use public web sources under the project's access policy. The document records a recommendation.
+- **Related skill:** Use [research-brief](#research-brief) when someone else will carry out the research.
+- **Licence:** CC BY 4.0.
+- **Kaidera action:** Bounded candidate. The project decides whether to enable it.
 
 ## Sales and marketing skills
 
@@ -1391,6 +1397,7 @@ capability gates.
 | “Audit this entire authentication module for health and architecture debt.” | `ultrareview`, but only after its capability contract is repaired |
 | “Does this pricing default make sense, independent of whether the code works?” | `assumption-validation` |
 | “Write a research brief comparing three provider strategies.” | `research-brief` |
+| “Record what we learned from the completed provider comparison.” | `research-document` |
 | “Find decision makers matching our customer profile and return a sourced list here.” | `marketing-web-research`, with a separately approved host workflow |
 | “Find seed investors who back our sector and start writing to them.” | `investor-lead-gen`, with an instance file naming who releases names, approves copy and sends |
 | “Find ten customer prospects in this segment and show why each account is relevant now.” | `marketing-lead-generation`, with an instance naming policy, suppression, CRM and review ownership |
@@ -1410,7 +1417,7 @@ Install either Gavel or the Jev lead wrappers `jev-return-triage`, `jev-handoff-
 
 ### Context versus execution
 
-The two current context skills are ownership gates and grant nothing. The six
+The two current context skills help check ownership and scope for GUARDED work. They grant no execution authority. The six
 historical environment references are filed under `legacy/`. A development, DevOps,
 or security skill may consult legacy context as evidence, but context never grants
 execution authority and never outranks current source or runtime facts.

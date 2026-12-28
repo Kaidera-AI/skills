@@ -2,7 +2,7 @@
 
 Status: **human-facing index; the manifests and the catalogue remain authoritative**
 
-Published skills covered: **61**
+Published skills covered: **62**
 
 Rendered by `scripts/render-glossary.js` from the built marketplace, the catalogue
 markers and the authored prose in `scripts/glossary-prose.json`. Skill names, categories
@@ -31,19 +31,19 @@ the manifest wins and this file is stale — fix it in the same commit.
 | `devops/` | 3 |
 | `documentation/` | 2 |
 | `legacy/` | 21 |
-| `research/` | 2 |
+| `research/` | 3 |
 | `security/` | 1 |
 | `sales-and-marketing/` | 4 |
-| **Total** | **61** |
+| **Total** | **62** |
 
 | Posture | Published |
 |---|---:|
-| Bounded candidate | 19 |
+| Bounded candidate | 20 |
 | Reference-only | 16 |
 | Manual-only | 16 |
 | Rework before use | 10 |
 
-Legacy entries: **21** of 61 are filed under `legacy/`. 19 of them still name the retired product or its domains outright; the other 2 (`code-review` and `deploy-to-dev`) do not, and are legacy for stale escalation, kill-switch, organisation-scope and sprint-log controls, or because redaction removed their only product reference.
+Legacy entries: **21** of 62 are filed under `legacy/`. 19 of them still name the retired product or its domains outright; the other 2 (`code-review` and `deploy-to-dev`) do not, and are legacy for stale escalation, kill-switch, organisation-scope and sprint-log controls, or because redaction removed their only product reference.
 
 None of the 21 declares any capability, yet several bodies describe installs,
 live production diagnostics, database and cluster access, Git mutation or deployment.
@@ -56,7 +56,7 @@ in the path, so a loader can filter or down-rank on it; whether any current rout
 is unevaluated, which is the same Gate 3 hold the catalogue states. Filing them
 separately also keeps the good names free for the Kaidera-native skills that replace them.
 
-In flight: **6 pull requests** carrying **7** candidate skills.
+In flight: **5 pull requests** carrying **6** candidate skills.
 
 Consumed third-party, published by their owners elsewhere: **8**.
 
@@ -111,7 +111,6 @@ accepted. Historical review records and protocol identifiers keep their original
 | `marketing-web-research` | `account-and-contact-research` | **Withdrawn.** This manifest is a projection: it carries `kaidera.source` and is regenerated from a canonical directory in another repository, so a rename applied here is overwritten at the next render and desynchronises the skill from the family it belongs to. A projected skill inherits its name from its source owner. | withdrawn |
 | `code-review` | `retire, or fold into evidence-code-review` | Retirement declined by the owner on 2026-10-07. The name stays; the skill is now filed under `legacy/`, which is what stops a router from preferring it over the evidence-gated reviewer. | declined 2026-10-07 |
 | `deploy-to-dev` | `retire with the legacy set` | Retirement declined by the owner on 2026-10-07. The name stays; the skill is now filed under `legacy/`. | declined 2026-10-07 |
-| `adaptech-uiux-design` | `keep the name, move to the design category` | The product prefix is correct because the rulebook is product-specific, but `development` is the wrong category once `design/` exists. | advisory, unmerged candidate (#8) |
 | `gated-deck-web-page` | `deck-landing-page` | “Gated” describes the form, not the artifact. A landing page is what it builds. | advisory, unmerged candidate (#20) |
 | `linkedin-navigator` | `linkedin-follow-checklist` | “Navigator” does not say what it produces, and the name sits next to `social-channel-research`, which covers the same platform read-only. The split that matters is research versus account action. | advisory, unmerged candidate (#15) |
 | `model-fitness` | `worker-model-selection` | “Fitness” is a metaphor; the job is choosing which model each worker runs. | advisory, unmerged candidate (#16) |
@@ -141,7 +140,7 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`agent-skill-onboarding`](../skills/development/agent-skill-onboarding.SKILL.md) | `development` | Boot-to-qualification procedure: role, task, SOP authority, pinned skill selection and evidence. | Prevents copied skill files or a successful boot from being mistaken for runtime readiness. | Manual-only |
 | [`api-design`](../skills/legacy/api-design.SKILL.md) | `legacy` | Legacy FastAPI conventions for URLs, request/response schemas, auth, pagination, errors and OpenAPI. | Pattern reference in a repository that already matches; verify against current source first. | Reference-only, legacy |
 | [`api-test`](../skills/legacy/api-test.SKILL.md) | `legacy` | Legacy FastAPI contract and integration test structure, AsyncClient use, auth fixtures, async DB mocks. | Test-shape ideas only; it runs nothing and never supports a coverage claim. | Reference-only, legacy |
-| [`assert-fact-gate`](../skills/development/assert-fact-gate.SKILL.md) | `development` | Blocks any factual claim until a fresh source check in this turn backs it. | Cheapest honesty control in the portfolio: kills recalled SHAs, “tests pass” and “it’s deployed”. | Manual-only |
+| [`assert-fact-gate`](../skills/development/assert-fact-gate.SKILL.md) | `development` | An evidence technique under kaidera-sdlc. It explains what each source or check proves. | Use before reporting a fact about a command, commit, build, deployment, or result. | Manual-only |
 | [`assumption-validation`](../skills/development/assumption-validation.SKILL.md) | `development` | Separates “the code is correct” from “this costly, customer-visible assumption is supported”. | Run before ranking, pricing, quota, default or migration changes that tests cannot judge. | Bounded candidate |
 | [`backend-context`](../skills/legacy/backend-context.SKILL.md) | `legacy` | Legacy FastAPI service-layer, async DB access, authentication, middleware and security conventions. | Orientation inside old backend code; resolve every fact against the owning repository. | Reference-only, legacy |
 | [`cairn`](../skills/documentation/cairn.SKILL.md) | `documentation` | Keeps a project current on Cairn, the project map: its contract files, the documentarian as the one writer, enrolment, the update loop and the checks. | Every team updates Cairn the same way, from files on the machine, so the dashboards never drift or get typed by hand. | Bounded candidate |
@@ -150,20 +149,20 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`container-build`](../skills/legacy/container-build.SKILL.md) | `legacy` | Legacy multi-stage image builds, non-root UID, hardening, CI build pipeline and registry push. | Hardening ideas; note it disagrees with `k8s-deploy` on region and service names. | Reference-only, legacy |
 | [`database-migration`](../skills/legacy/database-migration.SKILL.md) | `legacy` | Legacy Alembic and PostgreSQL migration naming, safe practice, rollback, data migration and RLS patterns. | Pattern reference; its migration head disagrees with `backend-context`. | Rework before use, legacy |
 | [`dependency-audit`](../skills/legacy/dependency-audit.SKILL.md) | `legacy` | Legacy CVE scanning, supply-chain verification, dependency pinning and remediation workflow. | Installs and runs scanners while declaring no tools; split into separate workflows before reuse. | Rework before use, legacy |
-| [`deploy-gate`](../skills/devops/deploy-gate.SKILL.md) | `devops` | Gates push, pull request, merge, release and deploy on exact target, current authority, evidence and rollback. | The last deterministic stop before anything irreversible leaves the machine. | Manual-only |
+| [`deploy-gate`](../skills/devops/deploy-gate.SKILL.md) | `devops` | Check authorisation, recovery, and evidence for a GUARDED release or deployment. | Use for GUARDED releases, publication, and changes to protected or live destinations. | Manual-only |
 | [`deploy-to-dev`](../skills/legacy/deploy-to-dev.SKILL.md) | `legacy` | Legacy GitOps runbook: sprint-branch push triggers CI, image build, gitops update and ArgoCD sync. | Names one retired product's environment; its hostnames and project identifiers are now placeholders. Do not generalise it. | Manual-only, legacy |
 | [`design-selection`](../skills/development/design-selection.SKILL.md) | `development` | Select the owning design workflow for UI, motion, native interaction or exported video. | Choosing design capabilities or resolving UI versus video workflow ownership. | Reference-only |
-| [`development-workflow`](../skills/development/development-workflow.SKILL.md) | `development` | Portable AI-plus-human lifecycle: bounded tasks, independent review, risk-based QA, recorded decisions. | The generic SDLC profile for development projects; select exactly one lifecycle owner per project. | Bounded candidate |
-| [`flow-of-work`](../skills/development/flow-of-work.SKILL.md) | `development` | Choose the next task from a priority- and dependency-ordered work list, route blockers, and close work with durable evidence. | Keep workers moving without turning task dates into priority or bypassing approval gates. | Manual-only |
-| [`folder-structure`](../skills/development/folder-structure.SKILL.md) | `development` | Route project files from one approved structure definition and plan verified migrations. | Keep one home per fact, expose uncertain custody, and require an approved table before moves or removals. | Manual-only |
+| [`development-workflow`](../skills/development/development-workflow.SKILL.md) | `development` | Earlier portable delivery profile for software teams. | Use where a project has adopted this profile. Kaidera SDLC is the newer three-lane method. | Bounded candidate |
+| [`flow-of-work`](../skills/development/flow-of-work.SKILL.md) | `development` | A short guide to pulling work from one ordered list, handing it over, and routing questions. | Use when choosing the next ready item, handing over unfinished work, or waiting on a blocker. | Manual-only |
+| [`folder-structure`](../skills/development/folder-structure.SKILL.md) | `development` | Use the project’s work and document locations named in AGENTS.md. | Read the Folders section before placing files, creating a worktree, cleaning up, or moving project material. | Manual-only |
 | [`frontend-context`](../skills/legacy/frontend-context.SKILL.md) | `legacy` | Legacy Next.js 14 App Router, React Flow, Tailwind, Zustand and strict-TypeScript conventions. | Orientation inside old frontend code only. | Reference-only, legacy |
-| [`gavel`](../skills/development/gavel.SKILL.md) | `development` | Typed, probabilistic judgments on a lead’s three decision moments: a return, a handoff, a backlog order. | A calibrated second opinion before you rule. Mutually exclusive with the Jev lead wrappers. | Bounded candidate |
+| [`gavel`](../skills/development/gavel.SKILL.md) | `development` | Optional advisory checks on returns, draft handoffs, and backlog order for a lead. | Use for a GUARDED return or handoff, or when a lead wants an extra opinion. | Bounded candidate |
 | [`git-workflow`](../skills/legacy/git-workflow.SKILL.md) | `legacy` | Legacy conventional commits, branch strategy, sprint branching, pull-request process and merge rules. | Describes Git mutation under a no-tool manifest; rework before use. | Rework before use, legacy |
-| [`gsd-core`](../skills/development/gsd-core.SKILL.md) | `development` | Use persistent phase artifacts and bounded context to plan, execute or resume GSD Core work. | An explicitly chosen GSD workflow, interrupted phase, or legacy Get Shit Done migration. | Bounded candidate |
+| [`gsd-core`](../skills/development/gsd-core.SKILL.md) | `development` | GSD planning, working slices, and resumption under kaidera-sdlc. | Use the GSD method when work needs a plan or when you resume an interrupted slice. | Bounded candidate |
 | [`human-voice`](../skills/documentation/human-voice.SKILL.md) | `documentation` | Drafts, rewrites or audits public prose so it carries checkable specifics and a named person’s voice. | Removes machine-generic copy from posts, articles, email, decks, newsletters and web pages. | Reference-only |
 | [`hyperframes`](../skills/development/hyperframes.SKILL.md) | `development` | Author and locally render deterministic HTML video compositions and motion graphics. | An exported film, motion graphic or operation on an existing HyperFrames composition. | Bounded candidate |
 | [`incident-response`](../skills/legacy/incident-response.SKILL.md) | `legacy` | Legacy incident runbook: classification, blast-radius containment, kill switch, evidence, post-incident review. | Its containment-before-preservation ordering is unsafe; rebuild human-gated before any use. | Rework before use, legacy |
-| [`infra-naming-gate`](../skills/devops/infra-naming-gate.SKILL.md) | `devops` | Validates infrastructure names against an organisation, project, environment, role, locality and ordinal grammar. | Prevents resources that cannot later be renamed and collisions across projects. | Manual-only |
+| [`infra-naming-gate`](../skills/devops/infra-naming-gate.SKILL.md) | `devops` | A reusable lowercase, hyphen-separated naming rule for infrastructure. | Use when naming a resource. Use GUARDED controls when the change affects live data, credentials, spend, or public resources. | Manual-only |
 | [`infrastructure-context`](../skills/legacy/infrastructure-context.SKILL.md) | `legacy` | Legacy GKE, ArgoCD GitOps, Terraform, Helm, CI/CD pipeline and hardening overview. | Orientation inside old infrastructure code only. | Reference-only, legacy |
 | [`investor-lead-gen`](../skills/sales-and-marketing/investor-lead-gen.SKILL.md) | `sales-and-marketing` | Finds investors for an early-stage round, writes to each person one to one, follows up once and hands replies to the owners. | Investor lead generation with a portable investor database and a weekly learning loop. Research never authorises a send. | Manual-only |
 | [`jev`](../skills/development/jev.SKILL.md) | `development` | Reference for the shared Jev core, project transfer policy, CLI, result statuses and the four wrappers. | Setup and troubleshooting. It is not an automatic decision-moment router; install wrappers separately. | Reference-only |
@@ -172,7 +171,7 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`jev-option-decision`](../skills/development/jev-option-decision.SKILL.md) | `development` | Examines one bounded implementation or architecture choice with named candidates, evidence and requirements. | Structured option comparison for a decision that is genuinely open; the accountable person decides. | Bounded candidate |
 | [`jev-return-triage`](../skills/development/jev-return-triage.SKILL.md) | `development` | Advisory receipt-based triage of an arrived worker return, handback or consult. | Separates acceptable work from rework before the lead rules on it. | Bounded candidate |
 | [`k8s-deploy`](../skills/legacy/k8s-deploy.SKILL.md) | `legacy` | Legacy Kubernetes manifests, resource limits, health probes, ArgoCD workflow, Helm charts and GKE config. | Pattern reference; contradicts `container-build` on region and services. | Reference-only, legacy |
-| [`kaidera-sdlc`](../skills/development/kaidera-sdlc.SKILL.md) | `development` | The Kaidera loop: intent, grill, spec, plan, build, verify, review, ship, maintain, re-enter from incidents. | The operating method every lead runs. Nothing is implemented without an accepted plan. | Bounded candidate |
+| [`kaidera-sdlc`](../skills/development/kaidera-sdlc.SKILL.md) | `development` | One page for choosing a risk lane and moving work from an ordered list to a checked result. | Choose FAST for reversible work inside one task, BUILD for work that needs a short plan, and GUARDED for work with sensitive or external effects. | Bounded candidate |
 | [`marketing-lead-generation`](../skills/sales-and-marketing/marketing-lead-generation.SKILL.md) | `sales-and-marketing` | Researches and qualifies customer prospects, builds source-dated evidence cards and queues a reviewable batch. | Customer prospecting before outreach, with observed contact routes and separate qualification, policy and approval gates. | Manual-only |
 | [`marketing-one-to-one-outreach`](../skills/sales-and-marketing/marketing-one-to-one-outreach.SKILL.md) | `sales-and-marketing` | Writes, sends and measures short evidence-led customer emails with exact-payload approval and reply stops. | One-to-one sales outreach after qualification, with suppression checks, human hand-off and bounded learning. | Manual-only |
 | [`marketing-web-research`](../skills/research/marketing-web-research.SKILL.md) | `research` | Researches companies, current decision makers and professional profiles from public and authorised sessions. | Market mapping, leadership lists and follow reconciliation. Research never authorises contact. | Manual-only |
@@ -183,8 +182,9 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`prompt-injection-test-design`](../skills/security/prompt-injection-test-design.SKILL.md) | `security` | Read-only design checklist for testing a skill-content injection boundary: threats, corpus, rejection criteria. | Designs a separately controlled harness; it embeds no payloads and executes nothing. | Reference-only |
 | [`prompt-master`](../skills/development/prompt-master.SKILL.md) | `development` | Vendored verbatim from the donor: writes one optimised prompt for a named AI tool from a rough request. | Only on an explicit prompt-engineering request. Donor name, licence and attribution are preserved. | Reference-only |
 | [`research-brief`](../skills/research/research-brief.SKILL.md) | `research` | Turns an ambiguous research request into a self-contained, decision-led brief with a source plan. | Drafts the mission. It performs no research, invokes no vendor, spends nothing, contacts nobody. | Bounded candidate |
-| [`route-handoff-gate`](../skills/context/route-handoff-gate.SKILL.md) | `context` | Verifies project, lane, layer, role and dependency boundaries before work is created or rerouted. | Prevents cross-lane and wrong-project dispatch, the most common multi-agent failure. | Manual-only |
-| [`scope-work-gate`](../skills/context/scope-work-gate.SKILL.md) | `context` | Confirms proposed work belongs to the current project, role, lane and approved objective. | Stops “while we’re here” scope creep before it starts, not after review. | Manual-only |
+| [`research-document`](../skills/research/research-document.SKILL.md) | `research` | Documents completed research with a recommendation, sources, alternatives and open checks. | Give a decision owner a record they can use and verify after the research is done. | Bounded candidate |
+| [`route-handoff-gate`](../skills/context/route-handoff-gate.SKILL.md) | `context` | Check the receiving project, owner, and risk lane for a GUARDED handoff. | Use for GUARDED handoffs across project or data boundaries and handoffs that carry reserved authority. | Manual-only |
+| [`scope-work-gate`](../skills/context/scope-work-gate.SKILL.md) | `context` | Check the authority and scope of GUARDED work. | Use when GUARDED work might cross a project, role, or lane boundary. | Manual-only |
 | [`security-context`](../skills/legacy/security-context.SKILL.md) | `legacy` | Legacy threat model, OWASP Top 10 checklist, forbidden patterns and required security controls. | Reference lens; its control claims are unverified against current source. | Reference-only, legacy |
 | [`security-review-checklist`](../skills/legacy/security-review-checklist.SKILL.md) | `legacy` | Legacy product security checklist covering auth, secrets, tenant isolation and supply chain. | A supporting lens under an evidence-gated review; never a competing verdict. | Rework before use, legacy |
 | [`social-media-ops`](../skills/sales-and-marketing/social-media-ops.SKILL.md) | `sales-and-marketing` | Publishes approved posts through each platform's official API with read-back, runs weekly AI answer visibility and hiring-signal checks, and vets scraping or automation tools. | Social channels and market listening for any brand without scraping, login automation or block evasion. A dry run never posts. | Manual-only |
@@ -194,7 +194,7 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`ui-design-engineering`](../skills/development/ui-design-engineering.SKILL.md) | `development` | Improve UI craft, input feedback, purposeful motion, gesture continuity and mobile details. | Building or polishing components, or reviewing a bounded interaction. | Bounded candidate |
 | [`ui-ux-review`](../skills/development/ui-ux-review.SKILL.md) | `development` | Critique task flow, audit web UI evidence and harden scoped edge cases using a portable Impeccable-derived method. | Prioritize actual user obstacles and recovery without installing upstream CLI or hooks. | Bounded candidate |
 | [`ultrareview`](../skills/development/ultrareview.SKILL.md) | `development` | Whole-codebase or module health audit across eight dimensions with adversarial verification of findings. | Repository-wide scope. Its opt-in fix mode exceeds its declared no-tool contract. | Rework before use |
-| [`unlazy`](../skills/development/unlazy.SKILL.md) | `development` | Completion discipline: write acceptance gates first, decompose with a depth tree, re-measure every claim. | The counter to quiet incompleteness on long, multi-part, parallel or exhaustive work. | Bounded candidate |
+| [`unlazy`](../skills/development/unlazy.SKILL.md) | `development` | An optional completion technique for long or multi-part BUILD work. | Use when a substantial task can return with unchecked or missing parts. | Bounded candidate |
 | [`visual-design-production`](../skills/development/visual-design-production.SKILL.md) | `development` | Static visual craft: hierarchy, grid, exact text/marks, brand composition and inspected export. | Makes Gem’s still-production methods reusable without copying a customer brand. | Bounded candidate |
 | [`web-interface-guidelines`](../skills/development/web-interface-guidelines.SKILL.md) | `development` | Review named web UI files against the pinned local Vercel guideline snapshot. | Apply repeatable web implementation guidance with stack and product context, without a live fetch. | Reference-only |
 | [`workspace-context`](../skills/legacy/workspace-context.SKILL.md) | `legacy` | Legacy workspace identity, tech stack, team structure, terminology and development principles. | Orientation only; it names a retired organisation and product. | Reference-only, legacy |
@@ -209,7 +209,6 @@ a candidate's name is not reserved until its pull request merges.
 
 | Skill | PR | Category | What it does | Why you reach for it | Risk |
 |---|---|---|---|---|---|
-| `adaptech-uiux-design` | #8 | `development` | Governing UI/UX and design-system rulebook for the ASW Connect / AdapTech dark-aviation products. | Enforces one house style, computed WCAG 2.2 AA contrast and an elevation ladder for that product only. | medium |
 | `gated-deck-web-page` | #20 | `design` | Turns an approved deck into an unlisted static page that emails the PDF after a name, title and address. | Lead capture on a deck. It does not deploy the page, build the endpoint or send the email. | medium |
 | `kaidera-deck-design` | #20 | `design` | Designs, builds and checks house-style investor and partner decks as a scripted PPTX with PDF export. | Repeatable deck quality with a recorded QA pass. Writes local files only; never sends or publishes. | medium |
 | `lead-generation-outreach` | #22 | `research` | Finds, qualifies and verifies prospective customers, then contacts each one personally by email. | Drafts from cited evidence, queues each batch for owner approval, records every send, stops on any reply. | high |
@@ -229,10 +228,10 @@ category labels in `scripts/test-skills-catalog.js`; that pull request adds both
 `kaidera.source` or a generation marker, and are re-rendered from a canonical source
 instead of being edited in place.
 
-15 of them keep their canonical directory inside this repository (`agent-skill-onboarding`, `design-selection`, `development-workflow`, `flow-of-work`, `folder-structure`, `gsd-core`, `hyperframes`, `investor-lead-gen`, `motion-3d-production`, `presentation-design`, `social-media-ops`, `ui-design-engineering`, `ui-ux-review`, `visual-design-production`, `web-interface-guidelines`): the flat manifest is generated from
+22 of them keep their canonical directory inside this repository (`agent-skill-onboarding`, `design-selection`, `development-workflow`, `flow-of-work`, `folder-structure`, `gavel`, `gsd-core`, `hyperframes`, `investor-lead-gen`, `jev`, `jev-backlog-rank`, `jev-handoff-check`, `jev-option-decision`, `jev-return-triage`, `kaidera-sdlc`, `motion-3d-production`, `presentation-design`, `social-media-ops`, `ui-design-engineering`, `ui-ux-review`, `visual-design-production`, `web-interface-guidelines`): the flat manifest is generated from
 the directory of the same name, and `npm test` fails if the two drift.
 
-The other 8 are projected from a canonical directory in `Kaidera-AI/kaideraos`: `gavel`, `jev`, `jev-backlog-rank`, `jev-handoff-check`, `jev-option-decision`, `jev-return-triage`, `kaidera-sdlc`, `marketing-web-research`.
+The other 1 are projected from a canonical directory in `Kaidera-AI/kaideraos`: `marketing-web-research`.
 
 Three consequences, and they are the reason the rename register above withdraws one
 proposal:
