@@ -1,9 +1,9 @@
 ---
 name: scope-work-gate
-version: 1.0.0
+version: 2.0.0
 description: |
-  Confirms that proposed work belongs to the current project, role, lane, and
-  approved objective before execution or assignment.
+  Pointer only. Scope and ownership are covered by the lanes in kaidera-sdlc
+  3.0.0; this is not a step to run before routine work.
 
 kaidera:
   category: context
@@ -19,7 +19,7 @@ kaidera:
 
 author: Kaidera
 license: Apache-2.0
-updated: 2026-07-29
+updated: 2026-12-05
 tags: [scope, ownership, roles, orchestration, delivery]
 
 parameters:
@@ -33,25 +33,11 @@ safety_constraints:
   - Do not expand a bounded task into an unrelated cleanup or redesign.
   - Preserve sensitive project boundaries while routing out-of-scope work.
 ---
-
 # Scope Work Gate
 
-Before taking on or assigning a new piece of work:
-
-1. Identify the project that owns the outcome.
-2. Identify the lane and system layer that own the change.
-3. Confirm that the work belongs to the current role.
-4. Map it to the active objective, epic, or increment.
-5. Separate the smallest required adjacent change from unrelated cleanup.
-
-Proceed when all four boundaries align:
-
-- project
-- lane and layer
-- role
-- approved objective
-
-When work belongs elsewhere, retain any transferable learning but route the
-execution to the owning role through the handoff gate. When scope is ambiguous,
-stop and request the smallest decision that resolves ownership. Do not absorb
-another role's work merely because it is nearby or convenient.
+**Pointer only. Not a gate.** Scope is covered by the lanes in
+the skill `kaidera-sdlc` (it wins):
+pull the top item you can do, keep to your own task, and send work that belongs to
+another role to that role in one line. Work that changes what another team builds
+against is BUILD. Live customer data, deleting data, credentials, money or anything
+public is GUARDED: do not cross a project or lane boundary there without current authority.
