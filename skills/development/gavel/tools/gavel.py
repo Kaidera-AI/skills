@@ -6,36 +6,67 @@ Usage:
   gavel.py dispatch <handoff.txt|-> [--json]   # a draft handoff before sending
   gavel.py rank     <items.json>  [--json]
   gavel.py selftest                        # offline: question maps + redactor, no tokens spent     # candidate work items -> ordered list
-Key: JEV_API_KEY from the environment, else read by name from the nearest .env above the CWD (never printed).
+Key: TYPESAFE_API_KEY from the environment, else read by name from the nearest .env of the working project (never printed).
 The judgments are inputs to the lead's decision, never the decision.
 """
-import json, os, re, ssl, sys, urllib.request, pathlib
+import http.client
+import io
+import json
+import os
+import pathlib
+import re
+import ssl
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+import urllib.response
 
-API = "https://api.typesafe.ai/v1/systemone"; MODEL = os.environ.get("JEV_MODEL", "jev-latest")
+API = "https://api.typesafe.ai/v1/systemone"; MODEL = "jev-1.14.0"  # fixed: a new version of the skill changes it
 REDACT = re.compile(r"(apikey_[A-Za-z0-9_]+|ghp_[A-Za-z0-9]+|AKIA[0-9A-Z]{16}|Bearer\s+\S+|-----BEGIN[^-]+-----)")
 
 def key():
-    k = os.environ.get("JEV_API_KEY")
+    k = os.environ.get("TYPESAFE_API_KEY")
     if not k:
-        roots = [pathlib.Path.cwd(), *pathlib.Path.cwd().parents, *pathlib.Path(__file__).resolve().parents]
-        for p in (r / ".env" for r in roots):
-            if p.is_file():
-                for line in p.read_text().splitlines():
-                    if line.startswith("JEV_API_KEY="):
-                        k = line.split("=", 1)[1].strip().strip('"').strip("'"); break
-            if k: break
-    if not k: sys.exit("JEV_API_KEY not set and not found in .env")
+        # Only the nearest .env of the working project counts, and only an ordinary file of your own.
+        p = nearest_env(pathlib.Path.cwd())
+        if p:
+            if p.is_symlink() or not p.is_file(): sys.exit(f"{p} is not an ordinary file; set TYPESAFE_API_KEY instead")
+            if hasattr(os, "getuid") and p.stat().st_uid != os.getuid(): sys.exit(f"{p} belongs to somebody else; set TYPESAFE_API_KEY instead")
+            for line in p.read_text().splitlines():
+                if line.startswith("TYPESAFE_API_KEY="):
+                    k = line.split("=", 1)[1].strip().strip('"').strip("'"); break
+            if k: print(f"TYPESAFE_API_KEY read from {p}", file=sys.stderr)
+    if not k: sys.exit("TYPESAFE_API_KEY not set and not found in a .env of the working project")
     return k
 
 def ask(state, questions):
     body = json.dumps({"state": json.loads(REDACT.sub("<redacted>", json.dumps(state))), "model": MODEL, "questions": questions}).encode()
     req = urllib.request.Request(API, data=body, headers={"Authorization": "Bearer " + key(), "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60, context=_ssl()) as r: return json.load(r)
+    return send(req, urllib.request.HTTPSHandler(context=_ssl()))
+
+def nearest_env(here):
+    """The nearest .env from here up to the top of the Git repository; without Git only the one in here."""
+    up = [here, *here.parents]
+    top = next((i for i, r in enumerate(up) if (r / ".git").exists()), 0)
+    return next((r / ".env" for r in up[:top + 1] if os.path.lexists(r / ".env")), None)
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """The text and the key go to API and nowhere else: a redirect ends the call."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl): return None
+
+def send(req, *handlers):
+    try:
+        with urllib.request.build_opener(NoRedirect, *handlers).open(req, timeout=60) as r: return json.load(r)
+    except urllib.error.HTTPError as e:
+        # Neither the key nor the text nor the answer stands in the message.
+        sys.exit(f"TypeSafe answered HTTP {e.code}" + ("; a redirect is never followed, nothing was sent on" if 300 <= e.code < 400 else ""))
 
 def _ssl():
     # ponytail: python.org builds ship no CA bundle; prefer certifi, else the macOS/Linux system bundle
     try:
-        import certifi; return ssl.create_default_context(cafile=certifi.where())
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
     except ImportError:
         for ca in ("/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt"):
             if os.path.exists(ca): return ssl.create_default_context(cafile=ca)
@@ -89,7 +120,30 @@ def selftest():
     sample = " ".join(["api" + "key_" + "abc123", "gh" + "p_" + "a" * 16, "AK" + "IA" + "A" * 16, "Bear" + "er " + "xyz.123"])
     red = REDACT.sub("<redacted>", sample)
     assert red.count("<redacted>") == 4 and "xyz.123" not in red, red
-    print("selftest ok: %d triage, %d dispatch, %d rank questions; redactor masks 4 token shapes" % (len(TRIAGE), len(DISPATCH), len(RANK)))
+    # a key file above the project is never taken, with Git or without
+    with tempfile.TemporaryDirectory() as t:
+        above = pathlib.Path(t); project = above / "project"; deep = project / "a" / "b"; deep.mkdir(parents=True)
+        (above / ".env").write_text("")
+        assert nearest_env(deep) is None
+        (project / ".git").mkdir()
+        assert nearest_env(deep) is None
+        (project / ".env").write_text("")
+        assert nearest_env(deep) == project / ".env"
+    # a redirect to another host ends the call, and no second request is made (mocked, no network)
+    seen = []
+    class Mock(urllib.request.HTTPSHandler):
+        def https_open(self, req):
+            seen.append(req.full_url)
+            head = http.client.HTTPMessage(); head["Location"] = "https://docs.typesafe.ai/"
+            answer = urllib.response.addinfourl(io.BytesIO(b"{}"), head, req.full_url, code); answer.msg = "moved"
+            return answer
+    for code in (301, 302, 303, 307, 308):
+        seen.clear()
+        try: send(urllib.request.Request(API, data=b"text", headers={"Authorization": "Bearer none"}), Mock())
+        except SystemExit as e: assert f"HTTP {code}; a redirect is never followed" in str(e) and "none" not in str(e), e
+        else: raise AssertionError(f"HTTP {code} was followed")
+        assert seen == [API], seen
+    print(f"selftest ok: {len(TRIAGE)} triage, {len(DISPATCH)} dispatch, {len(RANK)} rank questions; redactor masks 4 token shapes; 5 kinds of redirect refused; no key file above the project")
 
 def main(a):
     if a[:1] == ["selftest"]: return selftest()

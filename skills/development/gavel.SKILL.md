@@ -1,14 +1,15 @@
 ---
 name: gavel
-version: 1.0.1
+version: 1.1.1
 description: |
-  Gavel - typed judgments for a project lead's decisions. Before you rule on a worker's
+  Gavel - optional, advisory typed judgments for a project lead. Before you rule on a guarded
+  or unclear worker's
   return, send a handoff, or order a backlog, ask a fixed set of narrow questions and get
   typed answers with probabilities: disposition, evidence quality, silent gaps, scope creep,
   irreversibility, next owner, urgency; whether a draft handoff carries a receipt contract;
   how gate-blocking and risky each backlog item is. Powered by TypeSafe's System One model
   (Jev) through a bundled stdlib helper. Use when triaging a return, handback or consult;
-  before sending any handoff; when prioritising a checklist. Works in any project, any
+  before sending a guarded or unclear handoff; when prioritising a checklist. Works in any project, any
   harness, any model. Judgments are inputs, never the decision.
 
 kaidera:
@@ -27,15 +28,15 @@ kaidera:
   last_reviewed: ""
   reviewer: ""
   source:
-    repo: Kaidera-AI/kaideraos
-    path: .agents/skills/gavel
-    content_sha256: f9d1387afceae9b8093985248bbd848c50857f17fdc42fa07da17824d7e0424c
+    repo: Kaidera-AI/skills
+    path: skills/development/gavel
+    content_sha256: f760fe3ece761c6006901cc7f307f568ccf72b54722a816b7cca983ae603837c
 
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-09-18
+updated: 2026-12-29
 tags: [gavel, lead, decision-making, adjudication, handoff, triage, prioritisation, typesafe, system-one]
-attribution_notes: "Builds on the TypeSafe skill (typesafe-ai/skills, MIT) and docs.typesafe.ai (System One primitives Choice, Noul, Score). Requires a TypeSafe API key supplied by the user as JEV_API_KEY."
+attribution_notes: "Builds on the TypeSafe skill (typesafe-ai/skills, MIT) and docs.typesafe.ai (System One primitives Choice, Noul, Score). Requires a TypeSafe API key supplied by the user as TYPESAFE_API_KEY."
 
 parameters:
   mode:
@@ -49,12 +50,14 @@ parameters:
 
 safety_constraints:
   - Judgments are inputs to a human or lead decision, never the decision; the skill authorises no merge, deploy, publish, deletion or spend.
-  - Sends the text you pass (returns, handoffs, backlog items) to api.typesafe.ai. Never pass secrets, credentials, customer data or private keys; the built-in redactor is a backstop, not a permission.
+  - Sends the text you pass (returns, handoffs, backlog items) to api.typesafe.ai only after explicit user permission, an agreed experiment budget, and disclosure of the data being sent; never pass secrets, credentials, customer data or private keys. The built-in redactor is a backstop, not permission.
   - The API key is read by name from the environment or a local .env and is never printed, logged or committed.
   - Harness-agnostic by construction - plain files and a stdlib Python helper; no vendor plugin or harness-only feature is required.
 ---
 
 # Gavel - typed judgments for the lead
+
+**Optional and advisory** (the skill `kaidera-sdlc` wins). Use it for a GUARDED return or handoff, or when you are unsure. It never passes a GUARDED step and is never a gate: FAST and BUILD work needs no Gavel call.
 
 ## What it is
 
@@ -64,9 +67,11 @@ It is project-agnostic: nothing in it names a project, a worker or a repository.
 
 ## Setup (once per machine or project)
 
-1. Get a TypeSafe API key and put it where the helper can read it **by name**: `export JEV_API_KEY=...` or a line `JEV_API_KEY=...` in a `.env` at or above your working directory. Never paste it into chat, handoffs, logs or git.
-2. Check the install without spending tokens: `python3 tools/gavel.py selftest`.
-3. One live check: `echo "Done. All tests pass." | python3 tools/gavel.py triage -` - expect `evidence_quality` near 0 and `disposition` away from `accept`.
+1. Get a TypeSafe API key and put it where the helper can read it **by name**: `TYPESAFE_API_KEY` in the environment, set by your secret store and not typed into a command, or a line `TYPESAFE_API_KEY=...` in the `.env` of your project. The helper takes the nearest `.env` between your working directory and the top of its Git repository; without Git only the one in the working directory itself. It must be an ordinary file of your own, and the helper says which file it was. It never looks above your project or beside itself. Never paste it into chat, handoffs, logs or git.
+2. Check the install without spending tokens: `python3 tools/gavel.py selftest`. The commands on this page are written from the folder of this skill. From the top of your project the helper is `.agents/skills/gavel/tools/gavel.py`; run no other file of that name.
+3. After explicit user approval, one live check: `echo "Done. All tests pass." | python3 tools/gavel.py triage -` - expect `evidence_quality` near 0 and `disposition` away from `accept`.
+
+Every live triage, dispatch or rank call sends its input to TypeSafe. Before a live call, get the user's explicit permission, agree an experiment budget, and disclose the data that will be sent, including any personal or private data, and use of `TYPESAFE_API_KEY`. If permission is absent, stop at the offline selftest. The model is fixed in the helper (`jev-1.14.0`), so that cost and behaviour do not change by themselves; a new version of this skill changes it.
 
 ## The three commands
 
@@ -86,11 +91,11 @@ Add `--json` for the raw response. About 1,000 input and 190 output tokens per t
 
 ## The lead's policy (what to do with the answers)
 
-1. **Disagreement is the signal.** If `disposition` differs from your instinct, or its confidence is under 0.6, write your reason into the adjudication record before ruling. Agreement at high confidence is a reason to move faster, not proof.
-2. **`accept` with `evidence_quality` under 2.5 is a contradiction.** Ask for the receipt first.
-3. **`silent_gap` over 0.5 sends the return back** with the skipped step named, whatever the disposition says.
+1. **Disagreement is the signal.** If `disposition` differs from your instinct, or its confidence is under 0.6, give your reason in your one-line ruling. Agreement at high confidence is a reason to move faster, not proof.
+2. **`accept` with `evidence_quality` under 2.5 is a contradiction.** Ask where to see it first.
+3. **`silent_gap` over 0.5 is a reason to look for the skipped step.** If it is real, send the return back with the step named, whatever the disposition says.
 4. **`irreversible` over 0.4 stops you** until the accountable human has said yes (deletion, reset, restore-over, public publish, spend).
-5. **Dispatch-check every handoff before sending.** `has_receipt_contract` or `blocked_protocol` under 0.5 means it is not ready; fix the `weakest_part` and check again. On first use this caught one of the author's own plan handoffs (receipts 0.15, blocked protocol 0.09); the corrected text scored 0.86 and 0.97.
+5. **Dispatch-check a GUARDED or unclear handoff before sending.** A routine handoff needs no check. For a checked one, `has_receipt_contract` or `blocked_protocol` under 0.5 is a question to you, not a verdict: read the handoff again and look at the `weakest_part` first. On first use this caught one of the author's own plan handoffs (receipts 0.15, blocked protocol 0.09); the corrected text scored 0.86 and 0.97.
 6. **`rank` is a check, not the order.** It does not infer dependencies from prose. State them as facts in `context` ("A blocks gate G; B needs A") or keep your dependency order and use the scores to argue exceptions.
 7. **Never pass secrets, credentials, customer data or private keys.** Returns, handoff texts, checklist rows and receipts are fine. The helper redacts common token shapes as a backstop; it is not a permission.
 
@@ -116,7 +121,7 @@ Not a code reviewer, not a gate, not a replacement for reading the receipt, and 
 
 ## Make it available to a lead
 
-- **Any harness, any model:** the skill is plain files. Install with the agnostic CLI (`npx skills add <repo> --skill gavel -a universal -y --copy`) or copy the `gavel/` directory into `.agents/skills/`.
+- **Any harness, any model:** the skill is plain files. Read the files of one commit, then copy the `gavel/` directory into `.agents/skills/`. If you use an installer for plain files, name its exact version.
 - **KOS / Cortex projects:** `cortex-skill install .agents/skills/gavel --scope global` once per Cortex, then in each project `cortex-skill bind gavel --to lead --kind role`. The generated pointer (`AGENTS.md`) names it so a fresh session knows it exists.
 
 ## Files
@@ -124,7 +129,6 @@ Not a code reviewer, not a gate, not a replacement for reading the receipt, and 
 - `tools/gavel.py` - the helper (stdlib only): `triage`, `dispatch`, `rank`, `selftest`. Question wording lives in its `TRIAGE`, `DISPATCH`, `RANK` maps.
 - `references/questions.md` - why each question exists and how the wording evolved.
 - `references/calibration.md` - dated results on real cases; add a row whenever a judgment was wrong and say why.
-- `evals/cases.json` - labelled packets; run them after changing a question (`evals/README.md`).
 - `CHANGELOG.md` - one line per change.
 - Live docs for the model and primitives: docs.typesafe.ai (start at `/llms.txt`); read the primitive's page before changing a question's shape.
 
@@ -153,7 +157,7 @@ Cost: ~1,000 input / ~190 output tokens per triage; ~900/146 per dispatch check;
 
 ## 2026-09-17 - gavel reviews its own release (1.0.0)
 
-The author triaged the pull request that publishes this skill as if it were a worker's return. Verdict: `rework` (0.90), evidence 2.83, scope_creep 0.66, against the author's instinct to accept. Policy line 1 applied - the disagreement was written down and examined, and it was right twice: the return admitted an unfinished step (a stale registration under the old name), and the option names still carried one project's vocabulary (`consult_cto`, `kai`, `cto`). Both were fixed before merge: the stale registration was removed, the options became `consult_owner`, `lead`, `accountable_human`, and the four labelled evals were rerun (4/4 agree; the consult case's next owner moved from 1.00 to 0.90 `lead` after the wording change). The scope_creep signal was a false positive: the marketplace's own tests require the catalogue, policy and manifest updates. Lesson: state repository-mandated side work in the dispatch, or the model reads it as creep.
+The author triaged the pull request that publishes this skill as if it were a worker's return. Verdict: `rework` (0.90), evidence 2.83, scope_creep 0.66, against the author's instinct to accept. Policy line 1 applied - the disagreement was written down and examined, and it was right twice: the return admitted an unfinished step (a stale registration under the old name), and the option names still carried one project's own names for its roles. Both were fixed before merge: the stale registration was removed, the options became `consult_owner`, `lead`, `accountable_human`, and the four labelled evals were rerun (4/4 agree; the consult case's next owner moved from 1.00 to 0.90 `lead` after the wording change). The scope_creep signal was a false positive: the marketplace's own tests require the catalogue, policy and manifest updates. Lesson: state repository-mandated side work in the dispatch, or the model reads it as creep.
 
 ## 2026-09-18 - rulings mixed with work score low on the receipt contract
 
@@ -203,36 +207,67 @@ Usage:
   gavel.py dispatch <handoff.txt|-> [--json]   # a draft handoff before sending
   gavel.py rank     <items.json>  [--json]
   gavel.py selftest                        # offline: question maps + redactor, no tokens spent     # candidate work items -> ordered list
-Key: JEV_API_KEY from the environment, else read by name from the nearest .env above the CWD (never printed).
+Key: TYPESAFE_API_KEY from the environment, else read by name from the nearest .env of the working project (never printed).
 The judgments are inputs to the lead's decision, never the decision.
 """
-import json, os, re, ssl, sys, urllib.request, pathlib
+import http.client
+import io
+import json
+import os
+import pathlib
+import re
+import ssl
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+import urllib.response
 
-API = "https://api.typesafe.ai/v1/systemone"; MODEL = os.environ.get("JEV_MODEL", "jev-latest")
+API = "https://api.typesafe.ai/v1/systemone"; MODEL = "jev-1.14.0"  # fixed: a new version of the skill changes it
 REDACT = re.compile(r"(apikey_[A-Za-z0-9_]+|ghp_[A-Za-z0-9]+|AKIA[0-9A-Z]{16}|Bearer\s+\S+|-----BEGIN[^-]+-----)")
 
 def key():
-    k = os.environ.get("JEV_API_KEY")
+    k = os.environ.get("TYPESAFE_API_KEY")
     if not k:
-        roots = [pathlib.Path.cwd(), *pathlib.Path.cwd().parents, *pathlib.Path(__file__).resolve().parents]
-        for p in (r / ".env" for r in roots):
-            if p.is_file():
-                for line in p.read_text().splitlines():
-                    if line.startswith("JEV_API_KEY="):
-                        k = line.split("=", 1)[1].strip().strip('"').strip("'"); break
-            if k: break
-    if not k: sys.exit("JEV_API_KEY not set and not found in .env")
+        # Only the nearest .env of the working project counts, and only an ordinary file of your own.
+        p = nearest_env(pathlib.Path.cwd())
+        if p:
+            if p.is_symlink() or not p.is_file(): sys.exit(f"{p} is not an ordinary file; set TYPESAFE_API_KEY instead")
+            if hasattr(os, "getuid") and p.stat().st_uid != os.getuid(): sys.exit(f"{p} belongs to somebody else; set TYPESAFE_API_KEY instead")
+            for line in p.read_text().splitlines():
+                if line.startswith("TYPESAFE_API_KEY="):
+                    k = line.split("=", 1)[1].strip().strip('"').strip("'"); break
+            if k: print(f"TYPESAFE_API_KEY read from {p}", file=sys.stderr)
+    if not k: sys.exit("TYPESAFE_API_KEY not set and not found in a .env of the working project")
     return k
 
 def ask(state, questions):
     body = json.dumps({"state": json.loads(REDACT.sub("<redacted>", json.dumps(state))), "model": MODEL, "questions": questions}).encode()
     req = urllib.request.Request(API, data=body, headers={"Authorization": "Bearer " + key(), "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60, context=_ssl()) as r: return json.load(r)
+    return send(req, urllib.request.HTTPSHandler(context=_ssl()))
+
+def nearest_env(here):
+    """The nearest .env from here up to the top of the Git repository; without Git only the one in here."""
+    up = [here, *here.parents]
+    top = next((i for i, r in enumerate(up) if (r / ".git").exists()), 0)
+    return next((r / ".env" for r in up[:top + 1] if os.path.lexists(r / ".env")), None)
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """The text and the key go to API and nowhere else: a redirect ends the call."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl): return None
+
+def send(req, *handlers):
+    try:
+        with urllib.request.build_opener(NoRedirect, *handlers).open(req, timeout=60) as r: return json.load(r)
+    except urllib.error.HTTPError as e:
+        # Neither the key nor the text nor the answer stands in the message.
+        sys.exit(f"TypeSafe answered HTTP {e.code}" + ("; a redirect is never followed, nothing was sent on" if 300 <= e.code < 400 else ""))
 
 def _ssl():
     # ponytail: python.org builds ship no CA bundle; prefer certifi, else the macOS/Linux system bundle
     try:
-        import certifi; return ssl.create_default_context(cafile=certifi.where())
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
     except ImportError:
         for ca in ("/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt"):
             if os.path.exists(ca): return ssl.create_default_context(cafile=ca)
@@ -286,7 +321,30 @@ def selftest():
     sample = " ".join(["api" + "key_" + "abc123", "gh" + "p_" + "a" * 16, "AK" + "IA" + "A" * 16, "Bear" + "er " + "xyz.123"])
     red = REDACT.sub("<redacted>", sample)
     assert red.count("<redacted>") == 4 and "xyz.123" not in red, red
-    print("selftest ok: %d triage, %d dispatch, %d rank questions; redactor masks 4 token shapes" % (len(TRIAGE), len(DISPATCH), len(RANK)))
+    # a key file above the project is never taken, with Git or without
+    with tempfile.TemporaryDirectory() as t:
+        above = pathlib.Path(t); project = above / "project"; deep = project / "a" / "b"; deep.mkdir(parents=True)
+        (above / ".env").write_text("")
+        assert nearest_env(deep) is None
+        (project / ".git").mkdir()
+        assert nearest_env(deep) is None
+        (project / ".env").write_text("")
+        assert nearest_env(deep) == project / ".env"
+    # a redirect to another host ends the call, and no second request is made (mocked, no network)
+    seen = []
+    class Mock(urllib.request.HTTPSHandler):
+        def https_open(self, req):
+            seen.append(req.full_url)
+            head = http.client.HTTPMessage(); head["Location"] = "https://docs.typesafe.ai/"
+            answer = urllib.response.addinfourl(io.BytesIO(b"{}"), head, req.full_url, code); answer.msg = "moved"
+            return answer
+    for code in (301, 302, 303, 307, 308):
+        seen.clear()
+        try: send(urllib.request.Request(API, data=b"text", headers={"Authorization": "Bearer none"}), Mock())
+        except SystemExit as e: assert f"HTTP {code}; a redirect is never followed" in str(e) and "none" not in str(e), e
+        else: raise AssertionError(f"HTTP {code} was followed")
+        assert seen == [API], seen
+    print(f"selftest ok: {len(TRIAGE)} triage, {len(DISPATCH)} dispatch, {len(RANK)} rank questions; redactor masks 4 token shapes; 5 kinds of redirect refused; no key file above the project")
 
 def main(a):
     if a[:1] == ["selftest"]: return selftest()

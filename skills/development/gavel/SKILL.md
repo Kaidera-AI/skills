@@ -1,18 +1,20 @@
 ---
 name: gavel
-description: "Gavel - typed judgments for a project lead's decisions. Before you rule on a worker's return, send a handoff, or order a backlog, ask a fixed set of narrow questions and get typed answers with probabilities: disposition (accept / rework / withdraw / consult owner / answer questions), evidence quality, silent gaps, scope creep, irreversibility, next owner, urgency; whether a draft handoff carries a receipt contract; how gate-blocking and risky each backlog item is. Powered by TypeSafe's System One model (Jev) through a bundled stdlib helper. Use when triaging a return, handback or consult; before sending any handoff; when prioritising a checklist; whenever a lead decision should be checked against calibrated common sense. Works in any project, any harness, any model."
+description: "Gavel - optional, advisory typed judgments for a project lead: a cheap check on a worker's return, a draft handoff, or a backlog order, with typed answers and probabilities (disposition, evidence quality, silent gaps, scope creep, irreversibility, next owner, urgency). Use it for a GUARDED return or handoff, or when you are unsure; routine work needs no check. It advises and never passes a GUARDED step. kaidera-sdlc wins. Powered by TypeSafe's System One model (Jev) through a bundled stdlib helper. Works in any project, any harness, any model."
 license: Apache-2.0
 metadata:
-  version: 1.0.1
-  authority: "CTO 2026-09-17: a reusable decision instrument for every project lead in KOS; docs/SOP_PLAN_AND_EXECUTE.md (the lead plans and adjudicates, workers execute); design 41 (harness-agnostic tools only)"
+  version: 1.1.1
+  authority: "The accountable lead plans and decides; this skill advises. It works with any harness."
   sources: "typesafe-ai/skills (MIT) and docs.typesafe.ai - System One primitives Choice, Noul, Score; confidence; HTTP API v1"
   applies_to: [lead, cpo, pm, orchestrator]
-  requires: "python3 (stdlib only) and a TypeSafe API key in JEV_API_KEY (environment, or a .env file at or above the working directory; read by name, never printed)"
+  requires: "python3 (stdlib only) and a TypeSafe API key in TYPESAFE_API_KEY (environment, or the nearest .env file between the working directory and the top of its Git repository; read by name, never printed)"
   bias: "judgments are inputs, never the decision; one narrow question per dimension; thresholds live in code and in this file, not in prompts; nothing secret leaves the machine"
   conflicts_with: []
 ---
 
 # Gavel - typed judgments for the lead
+
+**Optional and advisory** (the skill `kaidera-sdlc` wins). Use it for a GUARDED return or handoff, or when you are unsure. It never passes a GUARDED step and is never a gate: FAST and BUILD work needs no Gavel call.
 
 ## What it is
 
@@ -22,9 +24,11 @@ It is project-agnostic: nothing in it names a project, a worker or a repository.
 
 ## Setup (once per machine or project)
 
-1. Get a TypeSafe API key and put it where the helper can read it **by name**: `export JEV_API_KEY=...` or a line `JEV_API_KEY=...` in a `.env` at or above your working directory. Never paste it into chat, handoffs, logs or git.
-2. Check the install without spending tokens: `python3 tools/gavel.py selftest`.
-3. One live check: `echo "Done. All tests pass." | python3 tools/gavel.py triage -` - expect `evidence_quality` near 0 and `disposition` away from `accept`.
+1. Get a TypeSafe API key and put it where the helper can read it **by name**: `TYPESAFE_API_KEY` in the environment, set by your secret store and not typed into a command, or a line `TYPESAFE_API_KEY=...` in the `.env` of your project. The helper takes the nearest `.env` between your working directory and the top of its Git repository; without Git only the one in the working directory itself. It must be an ordinary file of your own, and the helper says which file it was. It never looks above your project or beside itself. Never paste it into chat, handoffs, logs or git.
+2. Check the install without spending tokens: `python3 tools/gavel.py selftest`. The commands on this page are written from the folder of this skill. From the top of your project the helper is `.agents/skills/gavel/tools/gavel.py`; run no other file of that name.
+3. After explicit user approval, one live check: `echo "Done. All tests pass." | python3 tools/gavel.py triage -` - expect `evidence_quality` near 0 and `disposition` away from `accept`.
+
+Every live triage, dispatch or rank call sends its input to TypeSafe. Before a live call, get the user's explicit permission, agree an experiment budget, and disclose the data that will be sent, including any personal or private data, and use of `TYPESAFE_API_KEY`. If permission is absent, stop at the offline selftest. The model is fixed in the helper (`jev-1.14.0`), so that cost and behaviour do not change by themselves; a new version of this skill changes it.
 
 ## The three commands
 
@@ -44,11 +48,11 @@ Add `--json` for the raw response. About 1,000 input and 190 output tokens per t
 
 ## The lead's policy (what to do with the answers)
 
-1. **Disagreement is the signal.** If `disposition` differs from your instinct, or its confidence is under 0.6, write your reason into the adjudication record before ruling. Agreement at high confidence is a reason to move faster, not proof.
-2. **`accept` with `evidence_quality` under 2.5 is a contradiction.** Ask for the receipt first.
-3. **`silent_gap` over 0.5 sends the return back** with the skipped step named, whatever the disposition says.
+1. **Disagreement is the signal.** If `disposition` differs from your instinct, or its confidence is under 0.6, give your reason in your one-line ruling. Agreement at high confidence is a reason to move faster, not proof.
+2. **`accept` with `evidence_quality` under 2.5 is a contradiction.** Ask where to see it first.
+3. **`silent_gap` over 0.5 is a reason to look for the skipped step.** If it is real, send the return back with the step named, whatever the disposition says.
 4. **`irreversible` over 0.4 stops you** until the accountable human has said yes (deletion, reset, restore-over, public publish, spend).
-5. **Dispatch-check every handoff before sending.** `has_receipt_contract` or `blocked_protocol` under 0.5 means it is not ready; fix the `weakest_part` and check again. On first use this caught one of the author's own plan handoffs (receipts 0.15, blocked protocol 0.09); the corrected text scored 0.86 and 0.97.
+5. **Dispatch-check a GUARDED or unclear handoff before sending.** A routine handoff needs no check. For a checked one, `has_receipt_contract` or `blocked_protocol` under 0.5 is a question to you, not a verdict: read the handoff again and look at the `weakest_part` first. On first use this caught one of the author's own plan handoffs (receipts 0.15, blocked protocol 0.09); the corrected text scored 0.86 and 0.97.
 6. **`rank` is a check, not the order.** It does not infer dependencies from prose. State them as facts in `context` ("A blocks gate G; B needs A") or keep your dependency order and use the scores to argue exceptions.
 7. **Never pass secrets, credentials, customer data or private keys.** Returns, handoff texts, checklist rows and receipts are fine. The helper redacts common token shapes as a backstop; it is not a permission.
 
@@ -74,7 +78,7 @@ Not a code reviewer, not a gate, not a replacement for reading the receipt, and 
 
 ## Make it available to a lead
 
-- **Any harness, any model:** the skill is plain files. Install with the agnostic CLI (`npx skills add <repo> --skill gavel -a universal -y --copy`) or copy the `gavel/` directory into `.agents/skills/`.
+- **Any harness, any model:** the skill is plain files. Read the files of one commit, then copy the `gavel/` directory into `.agents/skills/`. If you use an installer for plain files, name its exact version.
 - **KOS / Cortex projects:** `cortex-skill install .agents/skills/gavel --scope global` once per Cortex, then in each project `cortex-skill bind gavel --to lead --kind role`. The generated pointer (`AGENTS.md`) names it so a fresh session knows it exists.
 
 ## Files
@@ -82,6 +86,5 @@ Not a code reviewer, not a gate, not a replacement for reading the receipt, and 
 - `tools/gavel.py` - the helper (stdlib only): `triage`, `dispatch`, `rank`, `selftest`. Question wording lives in its `TRIAGE`, `DISPATCH`, `RANK` maps.
 - `references/questions.md` - why each question exists and how the wording evolved.
 - `references/calibration.md` - dated results on real cases; add a row whenever a judgment was wrong and say why.
-- `evals/cases.json` - labelled packets; run them after changing a question (`evals/README.md`).
 - `CHANGELOG.md` - one line per change.
 - Live docs for the model and primitives: docs.typesafe.ai (start at `/llms.txt`); read the primitive's page before changing a question's shape.
