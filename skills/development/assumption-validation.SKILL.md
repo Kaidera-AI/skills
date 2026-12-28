@@ -1,13 +1,12 @@
 ---
 name: assumption-validation
-version: 1.0.0
+version: 2.0.0
 description: |
-  Validate product and data assumptions behind expensive or customer-visible
-  changes before implementation or release. Use for filtering, ranking, changed
-  defaults, public API behaviour, billing, pricing, quotas, provider transforms,
-  migrations, or destructive workflows where code tests cannot show that the
-  proposed behaviour is desirable. This does not authorise production access,
-  deployment, or a product decision.
+  GUARDED only. Check the product or data claim behind a change that touches live
+  customer data, money (billing, pricing, quotas), a public API or a destructive
+  or migration workflow, where code tests cannot show the behaviour is wanted.
+  Not for routine work; kaidera-sdlc wins. It does not authorise production
+  access, deployment, or a product decision.
 
 kaidera:
   category: development
@@ -25,7 +24,7 @@ kaidera:
 
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-08-24
+updated: 2026-12-05
 tags: [assumptions, product-risk, evidence, evaluation, release-gate, decision-support]
 
 attribution_author: David Ondrej
@@ -62,140 +61,39 @@ safety_constraints:
 
 # Assumption Validation
 
-Separate two questions that are often conflated:
+**GUARDED only.** Use it when a change touches live customer data, money, a public
+API or a destructive or migration workflow, and its worth depends on a claim about
+data, people, providers or usage. Skip it for routine work and for a refactor whose
+behaviour and risk do not change. The lanes and the one-page standard win:
+the skill `kaidera-sdlc`. GUARDED means one
+safety net, one reviewer, one pass, then the human go.
 
-1. **Correctness:** does the implementation do what its specification says?
-2. **Validity:** is that specified behaviour supported by real evidence and safe
-   enough for the intended users and operating conditions?
+Two questions get mixed up:
 
-Ordinary tests and code review answer the first question. Use this skill to
-answer the second. Do not repeat implementation review unless a measurement
-exposes a concrete technical defect.
+1. **Correctness:** does the code do what the spec says? Tests and CI answer this.
+2. **Validity:** is that behaviour supported by real evidence and safe for the users?
+   This skill answers this. Do not repeat code review.
 
-## Route the request
+## Steps
 
-Apply this workflow when a material outcome depends on a claim about data,
-people, providers, economics, or operations—for example, that a filter rarely
-removes useful results, a default fits most customers, an upstream field is
-usually present, a migration's loss tolerance and recovery objective are
-acceptable, or a price/limit matches actual usage. Whether concrete migration
-and rollback code actually preserves data is implementation correctness and
-belongs in migration testing or review instead.
+1. **Name the decision.** The proposed choice, who decides (or `UNASSIGNED`), who and
+   what it affects, what a wrong call costs, and the rollback or kill switch.
+2. **List the claims** that decision rests on, one line each: the claim, what would
+   refute it, and the threshold to accept it. Set the threshold before you see the
+   result. A plausible claim is still `unverified` until evidence supports it.
+3. **Get the smallest evidence that can change the decision**, from what is already
+   supplied: primary sources (specs, contracts, release notes), a bounded sample of
+   the real distribution with its edge cases, a before/after comparison on the same
+   cases, or existing support and research data. Anecdotes are hypotheses. Note the
+   date of any time-sensitive claim.
+4. **Challenge it once.** Look for segments and counterexamples the average hides,
+   sampling or survivorship bias, and another explanation for the result. Ask what
+   would reverse the recommendation. Do not use an opaque model score as the only proof.
+5. **Answer** with one of `PROCEED TO <named next stage>`, `CHANGE THE DESIGN`, or
+   `HOLD - insufficient evidence`, the named decision owner (or `UNASSIGNED`), and the
+   smallest safe next step if a gap remains. Missing evidence is never a positive
+   result. A critical claim with no agreed threshold, or no owner, is never `PROCEED`.
+   `PROCEED` means the evidence supports that stage only. It is not release authority.
 
-Skip it for a purely internal refactor whose observable behaviour and risk
-envelope are unchanged. If the only uncertainty is code correctness, use the
-appropriate test or review skill instead.
-
-## Establish the decision boundary
-
-Before collecting evidence, record:
-
-- the proposed decision and the latest point at which it can still change;
-- who owns that decision, if known;
-- the affected users, data, services, editions, and time horizon;
-- the cost of a false positive and a false negative;
-- the supplied evidence sources and permitted local environments; and
-- the rollback, kill-switch, or containment option.
-
-If the proposed choice, affected population, material scope, or latest decision
-point is too vague to make the claims falsifiable, clarify it or return `HOLD —
-insufficient evidence`. Do not invent the missing change. If a needed source is
-not already supplied within this skill's boundary, keep it in the evidence gap.
-Do not silently widen access.
-
-## Build the assumption ledger
-
-Write one row per decision-bearing assumption:
-
-| ID | Falsifiable claim | Why the change needs it | Failure impact | Evidence required | Acceptance threshold | Rollback/stop threshold | Owner | State |
-|---|---|---|---|---|---|---|---|---|
-
-Use `unverified`, `supported`, `refuted`, or `insufficient`. A plausible claim is
-still `unverified`. Make acceptance and rollback thresholds concrete before
-seeing the candidate result; otherwise state that the threshold itself needs
-product-owner approval. Use `UNASSIGNED` when no decision owner is known. A
-critical unapproved threshold or unassigned decision owner forbids `PROCEED`.
-
-## Choose evidence proportionate to risk
-
-Use the smallest combination that can genuinely change the decision:
-
-- **Primary authority:** official specifications, contracts, source data
-  definitions, release notes, filings, or maintained repositories.
-- **Observed distribution:** a bounded supplied sample that shows frequencies,
-  missingness, outliers, and important segments—not only the average case.
-- **Before/after evaluation:** compare the current and proposed behaviours over
-  the same cases with predeclared metrics.
-- **User evidence:** existing support data, research, accessibility findings, or
-  an explicitly commissioned study; anecdotes are hypotheses, not prevalence.
-- **Failure-envelope evidence:** reversibility, blast radius, detection latency,
-  degraded modes, and what happens when the assumption is false.
-
-Prefer primary and independent sources already supplied within scope.
-Record publication and event dates for time-sensitive claims. Separate confirmed
-facts, inference, and unresolved conflict. When current external evidence is
-needed, produce a `research-brief` handoff or request a separately authorised
-research task, then bind its returned source receipt before changing the ledger.
-
-## Design the measurement
-
-Create cases from the expected distribution and its risky edges. The count is
-driven by heterogeneity, decision impact, and available evidence—not a universal
-minimum. Include relevant negative, boundary, language, accessibility, failure,
-and low-frequency cases.
-
-For each case record:
-
-- source/provenance and whether it is synthetic, public, anonymised, or private;
-- immutable input identifiers or hashes, environment, timestamp, and redaction
-  status;
-- baseline and candidate inputs held constant;
-- metric or blinded rubric, expected direction, and threshold;
-- command or query when safely executed, exit status, observed result digest,
-  uncertainty, and exclusions; and
-- whether the case supports, refutes, or cannot resolve an assumption.
-
-Do not use an opaque model score as sole proof. When judgement is subjective,
-define the rubric first, blind the comparison where practical, retain the raw
-observable rubric scores, concise decision rationale, and evidence receipt, and
-disclose evaluator limitations. Never request or expose hidden model reasoning.
-
-## Challenge the conclusion
-
-Before recommending a decision:
-
-1. search for segments and counterexamples hidden by aggregate metrics;
-2. test whether sampling, survivorship, recency, or provider bias changes the
-   result;
-3. identify a plausible alternative explanation for each decisive observation;
-4. compare the evidence with the predeclared threshold; and
-5. ask what evidence would reverse the recommendation.
-
-If a critical assumption remains unresolved, return `HOLD — insufficient
-evidence`; do not average it away with stronger evidence for a different claim.
-
-## Output
-
-Return:
-
-1. **Decision and scope** — exact proposed choice, affected surfaces, stage, and
-   authorisation boundary.
-2. **Assumption ledger** — every material claim and current state.
-3. **Evidence receipt** — source and event dates, immutable input identifiers or
-   hashes, environment, timestamp, redaction status, datasets or fixtures,
-   exact commands or queries when safely run, exit status, sample construction,
-   metrics, result digests, exclusions, and retained result links.
-4. **Adversarial readback** — counterexamples, bias checks, contradictions, and
-   limitations.
-5. **Recommendation** — `PROCEED TO <named next stage>`, `CHANGE THE DESIGN`, or
-   `HOLD — insufficient evidence`, tied to the predeclared thresholds. Proceed
-   means only that the evidence supports that named stage; it is never release
-   or implementation authority.
-6. **Human decision gate** — the named owner, or `UNASSIGNED`, and the exact
-   approval still needed. Never return an unqualified proceed result while a
-   critical owner or threshold is unapproved.
-7. **Smallest safe next step** — only when a gap remains; do not perform it if it
-   needs new access or authority.
-
-A recommendation is decision support, not implementation, acceptance, release,
-or deployment authority.
+Keep the evidence note short: sources and dates, the command or query if you ran one
+and its result, and what you excluded. Redact anything private.
