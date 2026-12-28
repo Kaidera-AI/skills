@@ -1,9 +1,10 @@
 ---
 name: infra-naming-gate
-version: 1.0.0
+version: 1.1.0
 description: |
-  Validates proposed infrastructure names against a portable organization,
-  project, environment, role, locality, and ordinal grammar before creation.
+  A naming rule, not a gate: lowercase-hyphen grammar for infrastructure names
+  (organization, project, environment, role, locality, ordinal). Apply it when
+  you name a resource. kaidera-sdlc wins.
 
 kaidera:
   category: devops
@@ -19,7 +20,7 @@ kaidera:
 
 author: Kaidera
 license: Apache-2.0
-updated: 2026-07-29
+updated: 2026-12-05
 tags: [infrastructure, naming, governance, cloud, operations]
 
 parameters:
@@ -36,9 +37,13 @@ safety_constraints:
 
 # Infrastructure Naming Gate
 
-Collect the resource type, owning organization and project, environment,
-functional role, singleton or fleet shape, locality needs, and target naming
-policy before deciding.
+**A naming rule, not a gate.** Apply it when you name a resource. Creating a
+resource you can undo is FAST. It becomes GUARDED if it touches live customer
+data, credentials, money, or anything public or outside your organization
+(the skill `kaidera-sdlc`, it wins).
+
+Know the resource type, the owning organization and project, the environment, the
+functional role, whether it is a singleton or a fleet, and the target naming policy.
 
 ## Portable grammar
 
@@ -51,7 +56,7 @@ unique in the target inventory:
 - `{org}-{project}-{env}-{role}-{region}-{zone}-{n}`
 
 The target project's canonical policy may omit a redundant token or define a
-documented exception. That policy must be read before approval.
+documented exception. Read that policy before you name.
 
 ## Reject
 
@@ -63,16 +68,8 @@ documented exception. That policy must be read before approval.
 - an ordinal on a singleton without a documented reason
 - an asserted exception with no owner or approval evidence
 
-## Required output
+## Answer
 
-```text
-Result: PASS or FAIL
-Name: proposed-name
-Reason: one sentence
-Canonical form: singleton, fleet, locality-bound, or exception
-Required fix: none or corrected-name
-Evidence needed before creation: policy source, inventory read, or approved exception
-```
+One line: `PASS <name>` or `FAIL <name>: <reason>; use <corrected-name>`.
 
-Naming approval is not provisioning approval. Run the relevant deployment and
-change gates separately.
+Existing live names stay exact until a migration has checked every consumer.
