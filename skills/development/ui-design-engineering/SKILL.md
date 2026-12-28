@@ -3,15 +3,15 @@ name: ui-design-engineering
 description: "Build or polish interface components using Emil Kowalski-inspired design engineering: purposeful motion, responsive feedback, gesture continuity and mobile platform details. Use for UI craft, interaction quality or a bounded design review."
 license: CC-BY-4.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   risk_level: "medium"
   capabilities_required: ["tool:file_read", "tool:file_write", "tool:code_interpreter", "tool:web_search"]
   allowed_domains: ["github.com", "registry.npmjs.org"]
-  updated: "2026-10-10"
+  updated: "2026-11-21"
   tags: ["design", "ui", "motion", "accessibility"]
   attribution_author: "Emil Kowalski"
   attribution_url: "https://github.com/emilkowalski/skills/tree/e8a175de22ae1e49370fc144c1f3bb9aeedf988d"
-  attribution_notes: "Original Kaidera adaptation and routing text informed by inspected pinned upstream sources. No upstream executable, installer, plugin or skill body is bundled."
+  attribution_notes: "Original Kaidera adaptation and routing text informed by inspected pinned Emil sources. No upstream executable, installer, plugin or skill body is bundled."
   safety_constraints: ["Read-only reviews remain read-only until implementation is in the accepted task scope.", "Preserve accessibility, existing design tokens and user intent; describe unobserved device behavior as unverified.", "Use only the task-authorized tools, data and external actions.", "Source publication does not grant runtime trust, installation, release authority or provider spend."]
 ---
 
@@ -38,5 +38,11 @@ Use existing duration/easing tokens. Assess perceived responsiveness, readabilit
 Use viewport units appropriate to browser chrome and keyboard behavior; pad fixed controls for safe areas. Preserve user zoom, selectable content and native scrolling where useful. Scope selection or touch suppression to the control that needs it. Avoid applying app-shell overscroll rules to a scrolling document. Device emulation cannot establish real touch behavior: state when a proposed fix still needs hardware evidence.
 
 For motion review, cite the component/path, visible symptom, mechanism and smallest remedy. When interaction cannot be observed, distinguish source findings from visual judgments. For implementation, explain the changed behavior and remaining evidence needed.
+
+## Review interface copy
+
+When a front-end task includes headings, controls, empty states, onboarding or error text, review that copy directly against the screen and the user's task. A tool that looks for weak wording is optional and only reports: its findings are prompts to inspect wording in context, not proof of authorship or a reason to rewrite.
+
+Change only copy within the accepted task scope. Preserve approved text, product terms, factual claims, accessibility names and required legal or security wording. Prefer a concrete action or state over generic praise; do not invent a benefit to make a screen sound natural. If there is no confirmed defect, leave the copy unchanged. Keep proposed edits reviewable alongside the wireframe or component.
 
 Read [specialist selection](references/specialist-selection.md) when the request needs motion auditing, mobile/Expo/Swift, prototyping, stress data or a library decision.
