@@ -1,9 +1,10 @@
 ---
 name: assert-fact-gate
-version: 1.0.0
+version: 1.1.0
 description: |
-  Requires a fresh source check before reporting repository, build, test,
-  deployment, route, version, identifier, or handoff state.
+  A technique, not a gate: the evidence ladder for what a command, commit, build
+  or deployment does and does not prove. Done and report rules are in
+  kaidera-sdlc, which wins.
 
 kaidera:
   category: development
@@ -19,7 +20,7 @@ kaidera:
 
 author: Kaidera
 license: Apache-2.0
-updated: 2026-07-29
+updated: 2026-12-05
 tags: [verification, evidence, source-control, testing, release]
 
 parameters:
@@ -33,27 +34,22 @@ safety_constraints:
   - Never fabricate command output, identifiers, versions, or test results.
   - Never expose credentials or sensitive payloads while collecting evidence.
 ---
-
 # Assert Fact Gate
 
-Before stating a fact about code, infrastructure, tests, releases, routes,
-handoffs, or artifacts:
+**A technique, not a gate.** The rule is on the `kaidera-sdlc` page, section 3
+(the skill `kaidera-sdlc`, it wins): done
+means you saw it run on the real thing. Read the real source when you report a
+fact, then report `DONE <what> <where to see it>`.
 
-1. Identify the authoritative source for the claim.
-2. Read or query that source during the current task.
-3. Prefer the remote branch, immutable artifact, target environment, or API record
-   over a local working copy or another person's report.
-4. Check that the evidence proves the exact claim. Empty output is not success.
-5. Report the result with the relevant revision, target, command, or source path.
-
-Use these evidence boundaries:
+What each piece of evidence proves:
 
 - A local commit does not prove a remote branch was updated.
 - A remote branch does not prove a build completed.
 - A build does not prove deployment.
 - Deployment health does not prove the user journey.
 - A returned handoff does not prove its promised artifact exists.
+- Empty output is not success.
 
-If the source is unavailable, stale, ambiguous, or incomplete, report
-`UNVERIFIED` and name the missing evidence. Do not upgrade an inference into a
-confirmed fact.
+Prefer the remote branch, the artifact, the target environment or the API record
+over a local copy or someone else's report. If you could not check it, say
+`NOT CHECKED <what>`. Do not upgrade a guess into a fact.
