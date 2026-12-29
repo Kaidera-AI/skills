@@ -1,9 +1,9 @@
-# Dispatch block (kaidera-sdlc 3.5.4)
+# Dispatch block (kaidera-sdlc 3.6.0)
 
 For a dispatch row between workers. A card follows section 2a of the page. Paste at the end of the row:
 
 ```
-RULES: .agents/skills/kaidera-sdlc/SKILL.md (3.5.4). LANE: <FAST | BUILD | GUARDED>.
+RULES: .agents/skills/kaidera-sdlc/SKILL.md (3.6.0). LANE: <FAST | BUILD | GUARDED>.
 ```
 
 For BUILD add the five lines, for example:

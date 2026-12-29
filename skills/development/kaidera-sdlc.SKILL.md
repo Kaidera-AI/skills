@@ -1,6 +1,6 @@
 ---
 name: kaidera-sdlc
-version: 3.5.4
+version: 3.6.0
 description: "The one-page way of working for every lead and worker: pick a lane by risk, pull work,
   prove it runs, write the least code, never drop an idea, spend few tokens. Read at the start of
   any work."
@@ -13,14 +13,14 @@ kaidera:
     - tool:file_write
   allowed_domains:
     - github.com
-  content_hash: 4330625b88d0b1e49f841fd43ff310afd5e8d9c3cabe0e0991d638b57f1d299d
+  content_hash: 9f56b222bb9296bc01f3ebcc162e5d3e3b9022d646bd14ae9afb29a5a10cdd9a
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/development/kaidera-sdlc
-    content_sha256: c709a5f1b2d18b18298869786f72dea0ee1d333f83246f40e3a16025786d5791
+    content_sha256: 8cf01f596786a4f883c7fad55d08b3b9f4ae5ed3d252475f42f44e0687a22e58
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-29
@@ -68,6 +68,7 @@ Unsure between two lanes: take the stricter. Never add a step the lane does not 
 
 - **Ask before you plan, decide or try.** Look in the memory of the project first. With Cortex: `cortex search "<question>"`. A project without Cortex uses its own rules and notes instead; then leave out the commands that begin with `cortex`. Ask a full question in plain words, and read the best hit, not only its title: `cortex --format json record show <record-id>`. The record ID is the whole long word right before the kind of the record (`knowledge`, `note`, `lesson`, `decision`). The text stands in `body`; a record without `body` has its text in `summary` and `fields`. Nothing found: ask again with the main words joined by `or`, for example `"temporary or files or folder"`; a computer without search by meaning compares only words. What you learned and nobody has written down becomes a record.
 - One ordered list per product. Pull the top item you can do and start in the same turn. Do not wait to be told.
+- **Nothing is put off to an hour.** Whoever has a task works on it until it is done and seen; day and night are the same. A date is the latest moment, never the moment to begin. Waiting is allowed only for a named thing: a result of somebody (ask now; a run asks its lead, and what is not urgent goes as a message that rings nobody), a running job, a backup that must be finished, a window on a live system, a word only the owner can give. While one part waits, do the next. A change on a live system still comes after its backup and inside its approved window. No reminder says "begin then"; reminders are for outer dates only, such as a licence that ends. No turn ends with an open task and nothing running, unless its last line names what it waits for and from whom.
 - One item in hand. Finish before you start.
 - Blocked: write who can unblock it, tell that person once, pull the next item.
 - Break, or find broken, anything shared (a host service, a shared folder, another team's tool): tell your lead at once, with the cause if you know it. Never go round it silently. Check shared things in a private copy, never the live one.
@@ -84,6 +85,14 @@ Unsure between two lanes: take the stricter. Never add a step the lane does not 
 - The lead reads the result, runs the check, and makes the commit. A worker returns changed files, never a commit.
 - A rule counts as enforced only where a program outside the model stops it, and that program is named. Any other rule is advice, checked afterwards and reported as found. Never say a rule is enforced on a text alone.
 - Every card leaves a record, in Cortex or in the project's own list: who ordered it, the card, the worker, the model, the cost, the result and the check outcome. A record is added to, never changed.
+
+**Tiny pieces, small models, one strong reading.** This is the standard for every job that is too big for one small piece. A small job stays one piece and gets no extra reading.
+- **Cut** until each piece has one question or one place, everything it needs in its card, and a check that a program can do. If a small model needs much more than ten minutes, cut again or take the next size. One place in the code is one piece: cut finer, the pieces cost more than they save. Write the card so that no question is left open.
+- **Choose by piece** the smallest size of model that is good enough. Small: find, list, sort, word by a pattern. Middle: a small change with a test, reading and comparing, a piece across several places. Strong: the plan and the cut, a piece that the smaller sizes missed, the reading at the end. After two misses on one size, take the next size; no third try. Is there no larger model left, or is the limit of the card reached: stop and tell the lead.
+- **Programs check first.** What a test, a count or a comparison can say, no model is asked.
+- **One strong reading at the end:** a model that wrote none of the pieces reads the joined result once: the order, the difference, the results of the checks. It accepts or lists places, and writes nothing itself. What goes back is a new small piece. For code in a release this counts as the second reading only when another worker on another model reads exactly the change that goes into the release.
+- Keep together what cannot be checked apart. Security, keys, money, customer data, deleting and signing never go to a small model alone.
+- The lead writes down with the job: the pieces, their cost, the cost of the reading, and how many went back.
 
 ## 3. Done
 
@@ -106,7 +115,7 @@ Done means it runs and you saw it run: the command or the screen, on the real th
 - This holds on every harness, whichever one you use: the gate is the item's done-checks, run outside the worker's program; a harness hook only adds an earlier check.
 
 Report `DONE <what> <where to see it>` with each check's result or `BLOCKED <what> <who can unblock>`. Add `NOT CHECKED <what>` if you skipped anything. Nothing else.
-After a second rework of one item, make the item smaller. Do not review it a third time.
+After a second rework of one item, make the item smaller; a piece that is already tiny goes to the next size of model instead. Do not review it a third time.
 
 ## 4. Least code
 
@@ -139,7 +148,7 @@ Every worker gets the sentences themselves, at the start and in the order of eac
 - State lives in one place per item: the card, the handoff, or one short file that is replaced, not appended. Resume from it, not from history.
 - A new unrelated task gets a fresh session. On a long task, update the state file and start fresh from it.
 - Load a skill or document when the step needs it, never "in case". A loaded skill cannot be unloaded from a conversation: for independent work, hand it to a fresh worker with only that skill, take back a short result, and end that worker.
-- Use the smallest kind of model that does the job, and only a model the team has admitted for that kind of work. The large model plans and decides. A change written by a model not yet admitted for the kind of work is accepted by a second model or person on the final commit before it is merged.
+- Use the smallest size of model that does the piece (section 2a), and only a model the team has admitted for that kind of work. The large model plans and decides. A change written by a model not yet admitted for the kind of work is accepted by a second model or person on the final commit before it is merged.
 - A cheap typed check comes before an expensive read: route by risk, check a handoff, triage a return. It advises; it never passes a GUARDED step.
 
 **Writing**
@@ -160,7 +169,7 @@ A lead writes to the owner only for PUBLISH, DECISION or BLOCKED. Everything els
 **Many workers at once.**
 - Split by ownership: each worker owns its own files or module, in its own worktree and branch, so no two edit the same file. A shared contract has one owner and is frozen before the others start.
 - Map the dependencies first; start every item that waits on nothing at once, and line up the rest behind the item they wait on.
-- Review and checks run alongside the build, not after it: the reviewer reads each slice as it lands.
+- Review and checks run alongside the build, not after it: the reviewer reads each slice as it lands. In a job of tiny pieces (section 2a) the checks run with each piece, and the one reading takes the joined result.
 - Merge small and often to the integration branch; whoever merges second rebases.
 - Workers talk through one-line messages, never by watching each other. A blocked worker writes who unblocks it and pulls its next item.
 - Have more than one approved harness or provider ready, so that an outage of one cannot stop a release, and keep to the limits of each account. Give each worker a worktree of its own.
@@ -189,6 +198,9 @@ Name the default for any choice that can be undone, so nobody waits for you. Ans
 
 # Changelog
 
+- 3.6.0 (2026-12-29) - section 2: nothing is put off to an hour, a date is the latest moment, and waiting needs a named thing;
+  section 2a: the standard for a job of more than one piece, with tiny pieces, the smallest model that is good enough, programs that
+  check first and one strong reading at the end.
 - 3.5.4 (2026-12-29) - rewritten as one page: three lanes by risk (FAST, BUILD, GUARDED), one ordered list, cards and
   records, done means it was seen running, one yes is enough, no idea is dropped, a rule is said once, few tokens.
   The stage model of 1.4.0 (intent, grill, spec, plan, build, verify, review, ship, maintain) lives on in the
@@ -651,7 +663,7 @@ Mistake twice, rule once. Working knowledge lives in the boot pointer and in Cor
 
 ## Bundled file: references/state-and-briefs.md
 
-# State file and sub-agent brief (kaidera-sdlc 3.5.4, section 6)
+# State file and sub-agent brief (kaidera-sdlc 3.6.0, section 6)
 
 The page says when to use each. These are the formats.
 
@@ -838,12 +850,12 @@ triage:
 
 ## Bundled file: templates/dispatch-block.md
 
-# Dispatch block (kaidera-sdlc 3.5.4)
+# Dispatch block (kaidera-sdlc 3.6.0)
 
 For a dispatch row between workers. A card follows section 2a of the page. Paste at the end of the row:
 
 ```
-RULES: .agents/skills/kaidera-sdlc/SKILL.md (3.5.4). LANE: <FAST | BUILD | GUARDED>.
+RULES: .agents/skills/kaidera-sdlc/SKILL.md (3.6.0). LANE: <FAST | BUILD | GUARDED>.
 ```
 
 For BUILD add the five lines, for example:

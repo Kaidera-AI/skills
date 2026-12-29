@@ -1,5 +1,8 @@
 # Changelog
 
+- 3.6.0 (2026-12-29) - section 2: nothing is put off to an hour, a date is the latest moment, and waiting needs a named thing;
+  section 2a: the standard for a job of more than one piece, with tiny pieces, the smallest model that is good enough, programs that
+  check first and one strong reading at the end.
 - 3.5.4 (2026-12-29) - rewritten as one page: three lanes by risk (FAST, BUILD, GUARDED), one ordered list, cards and
   records, done means it was seen running, one yes is enough, no idea is dropped, a rule is said once, few tokens.
   The stage model of 1.4.0 (intent, grill, spec, plan, build, verify, review, ship, maintain) lives on in the

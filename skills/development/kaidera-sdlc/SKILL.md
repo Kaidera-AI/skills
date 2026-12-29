@@ -3,7 +3,7 @@ name: kaidera-sdlc
 description: "The one-page way of working for every lead and worker: pick a lane by risk, pull work, prove it runs, write the least code, never drop an idea, spend few tokens. Read at the start of any work."
 license: Apache-2.0
 metadata:
-  version: 3.5.4
+  version: 3.6.0
   updated: "2026-12-29"
   sources: "Anthropic, The AI-Native SDLC playbook (2026-08-21); grill-me (Matt Pocock lineage, MIT); molten-os-core molten-validate (Switch Dimension, MIT); gstack plan reviews and ship (Garry Tan, MIT); unlazy (Leonxlnx, MIT); 1.2.0 ideas from michaelshimeles/skills, unslop (L. Tan, MIT), greploop (Greptile, MIT), before-and-after (vercel-labs): see references/attribution.md"
   risk_level: medium
@@ -39,6 +39,7 @@ Unsure between two lanes: take the stricter. Never add a step the lane does not 
 
 - **Ask before you plan, decide or try.** Look in the memory of the project first. With Cortex: `cortex search "<question>"`. A project without Cortex uses its own rules and notes instead; then leave out the commands that begin with `cortex`. Ask a full question in plain words, and read the best hit, not only its title: `cortex --format json record show <record-id>`. The record ID is the whole long word right before the kind of the record (`knowledge`, `note`, `lesson`, `decision`). The text stands in `body`; a record without `body` has its text in `summary` and `fields`. Nothing found: ask again with the main words joined by `or`, for example `"temporary or files or folder"`; a computer without search by meaning compares only words. What you learned and nobody has written down becomes a record.
 - One ordered list per product. Pull the top item you can do and start in the same turn. Do not wait to be told.
+- **Nothing is put off to an hour.** Whoever has a task works on it until it is done and seen; day and night are the same. A date is the latest moment, never the moment to begin. Waiting is allowed only for a named thing: a result of somebody (ask now; a run asks its lead, and what is not urgent goes as a message that rings nobody), a running job, a backup that must be finished, a window on a live system, a word only the owner can give. While one part waits, do the next. A change on a live system still comes after its backup and inside its approved window. No reminder says "begin then"; reminders are for outer dates only, such as a licence that ends. No turn ends with an open task and nothing running, unless its last line names what it waits for and from whom.
 - One item in hand. Finish before you start.
 - Blocked: write who can unblock it, tell that person once, pull the next item.
 - Break, or find broken, anything shared (a host service, a shared folder, another team's tool): tell your lead at once, with the cause if you know it. Never go round it silently. Check shared things in a private copy, never the live one.
@@ -55,6 +56,14 @@ Unsure between two lanes: take the stricter. Never add a step the lane does not 
 - The lead reads the result, runs the check, and makes the commit. A worker returns changed files, never a commit.
 - A rule counts as enforced only where a program outside the model stops it, and that program is named. Any other rule is advice, checked afterwards and reported as found. Never say a rule is enforced on a text alone.
 - Every card leaves a record, in Cortex or in the project's own list: who ordered it, the card, the worker, the model, the cost, the result and the check outcome. A record is added to, never changed.
+
+**Tiny pieces, small models, one strong reading.** This is the standard for every job that is too big for one small piece. A small job stays one piece and gets no extra reading.
+- **Cut** until each piece has one question or one place, everything it needs in its card, and a check that a program can do. If a small model needs much more than ten minutes, cut again or take the next size. One place in the code is one piece: cut finer, the pieces cost more than they save. Write the card so that no question is left open.
+- **Choose by piece** the smallest size of model that is good enough. Small: find, list, sort, word by a pattern. Middle: a small change with a test, reading and comparing, a piece across several places. Strong: the plan and the cut, a piece that the smaller sizes missed, the reading at the end. After two misses on one size, take the next size; no third try. Is there no larger model left, or is the limit of the card reached: stop and tell the lead.
+- **Programs check first.** What a test, a count or a comparison can say, no model is asked.
+- **One strong reading at the end:** a model that wrote none of the pieces reads the joined result once: the order, the difference, the results of the checks. It accepts or lists places, and writes nothing itself. What goes back is a new small piece. For code in a release this counts as the second reading only when another worker on another model reads exactly the change that goes into the release.
+- Keep together what cannot be checked apart. Security, keys, money, customer data, deleting and signing never go to a small model alone.
+- The lead writes down with the job: the pieces, their cost, the cost of the reading, and how many went back.
 
 ## 3. Done
 
@@ -77,7 +86,7 @@ Done means it runs and you saw it run: the command or the screen, on the real th
 - This holds on every harness, whichever one you use: the gate is the item's done-checks, run outside the worker's program; a harness hook only adds an earlier check.
 
 Report `DONE <what> <where to see it>` with each check's result or `BLOCKED <what> <who can unblock>`. Add `NOT CHECKED <what>` if you skipped anything. Nothing else.
-After a second rework of one item, make the item smaller. Do not review it a third time.
+After a second rework of one item, make the item smaller; a piece that is already tiny goes to the next size of model instead. Do not review it a third time.
 
 ## 4. Least code
 
@@ -110,7 +119,7 @@ Every worker gets the sentences themselves, at the start and in the order of eac
 - State lives in one place per item: the card, the handoff, or one short file that is replaced, not appended. Resume from it, not from history.
 - A new unrelated task gets a fresh session. On a long task, update the state file and start fresh from it.
 - Load a skill or document when the step needs it, never "in case". A loaded skill cannot be unloaded from a conversation: for independent work, hand it to a fresh worker with only that skill, take back a short result, and end that worker.
-- Use the smallest kind of model that does the job, and only a model the team has admitted for that kind of work. The large model plans and decides. A change written by a model not yet admitted for the kind of work is accepted by a second model or person on the final commit before it is merged.
+- Use the smallest size of model that does the piece (section 2a), and only a model the team has admitted for that kind of work. The large model plans and decides. A change written by a model not yet admitted for the kind of work is accepted by a second model or person on the final commit before it is merged.
 - A cheap typed check comes before an expensive read: route by risk, check a handoff, triage a return. It advises; it never passes a GUARDED step.
 
 **Writing**
@@ -131,7 +140,7 @@ A lead writes to the owner only for PUBLISH, DECISION or BLOCKED. Everything els
 **Many workers at once.**
 - Split by ownership: each worker owns its own files or module, in its own worktree and branch, so no two edit the same file. A shared contract has one owner and is frozen before the others start.
 - Map the dependencies first; start every item that waits on nothing at once, and line up the rest behind the item they wait on.
-- Review and checks run alongside the build, not after it: the reviewer reads each slice as it lands.
+- Review and checks run alongside the build, not after it: the reviewer reads each slice as it lands. In a job of tiny pieces (section 2a) the checks run with each piece, and the one reading takes the joined result.
 - Merge small and often to the integration branch; whoever merges second rebases.
 - Workers talk through one-line messages, never by watching each other. A blocked worker writes who unblocks it and pulls its next item.
 - Have more than one approved harness or provider ready, so that an outage of one cannot stop a release, and keep to the limits of each account. Give each worker a worktree of its own.
