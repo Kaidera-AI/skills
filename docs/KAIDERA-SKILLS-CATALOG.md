@@ -192,7 +192,7 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Development | `jev-option-decision` | `0.1.1` | Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides. | Bounded candidate | medium / file read, interpreter |
 | Development | `jev-return-triage` | `0.1.1` | Advisory receipt-based triage of an arrived worker return, handback or consult by its accountable lead. | Bounded candidate | medium / file read, interpreter |
 | Development | `jev` | `0.1.1` | Jev core: common fail-closed policy reader, sanitizer and typed model transport. | Reference-only | medium / file read, interpreter, file write |
-| Development | `kaidera-sdlc` | `3.5.4` | One page for choosing a risk lane and moving work from an ordered list to a checked result | Bounded candidate | medium / file read, file write |
+| Development | `kaidera-sdlc` | `3.6.0` | One page for choosing a risk lane and moving work from an ordered list to a checked result | Bounded candidate | medium / file read, file write |
 | Development | `open-code-review` | `4.0.1` | Exact-target, evidence-gated, adversarial bounded-change review | Bounded candidate | medium / file read, interpreter |
 | Development | `prompt-master` | `1.8.0` | Third-party, vendored verbatim: writes one optimized prompt for a named AI tool from a rough request | Reference-only | low / none |
 | Development | `ultrareview` | `1.1.1` | Whole-codebase, multi-dimension health audit with optional fix mode | Rework before use | low / none declared |
@@ -235,7 +235,7 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Development | `ui-ux-review` | `1.0.0` | Critique, audit and harden a scoped interface. | Bounded candidate | medium / file read, file write, interpreter |
 | Development | `web-interface-guidelines` | `1.0.0` | Review web UI against the pinned local Vercel snapshot. | Reference-only | medium / file read |
 | Development | `ui-design-engineering` | `1.1.0` | Improve UI craft, input feedback, purposeful motion, gesture continuity and mobile details. | Bounded candidate | medium / file read, file write, interpreter, web search |
-| Development | `flow-of-work` | `1.0.0` | A short guide to pulling work from one ordered list, handing it over, and routing questions | Manual-only | medium / file read, file write |
+| Development | `flow-of-work` | `1.1.0` | A short guide to pulling work from one ordered list, handing it over, and routing questions | Manual-only | medium / file read, file write |
 | Development | `folder-structure` | `0.16.0` | Use the project’s work and document locations named in AGENTS.md | Manual-only | medium / file read, file write, interpreter |
 | Development | `gsd-core` | `2.0.0` | GSD planning, working slices, and resumption under kaidera-sdlc | Bounded candidate | medium / file read, file write, interpreter, web search |
 | Development | `hyperframes` | `1.0.0` | Author and locally render deterministic HTML video compositions and motion graphics. | Bounded candidate | medium / file read, file write, interpreter, web search |
@@ -433,7 +433,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `flow-of-work`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"flow-of-work","path":"skills/development/flow-of-work.SKILL.md","posture":"manual-only","review_fingerprint":"4b86629e0ae82972cc39d1d3d0e33b3f1e6f5c2e58489ecdbb0dc0aa214759aa","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"flow-of-work","path":"skills/development/flow-of-work.SKILL.md","posture":"manual-only","review_fingerprint":"5031e7703f09ac839a13f4d45f61ab30394dea3bf5775aa0d8419e3b83a3d964","risk_level":"medium","trust_tier":"unvetted","version":"1.1.0"} -->
 
 - **Manifest:** [flow-of-work.SKILL.md](../skills/development/flow-of-work.SKILL.md)
 - **Function:** A short guide to pulling work from one ordered list, handing it over, and routing questions.
@@ -554,7 +554,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `kaidera-sdlc`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"kaidera-sdlc","path":"skills/development/kaidera-sdlc.SKILL.md","posture":"bounded-candidate","review_fingerprint":"634b9987744c65aad3a3f6462bb9dcf4ea7a4aefee0382263560f016784467b5","risk_level":"medium","trust_tier":"unvetted","version":"3.5.4"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"kaidera-sdlc","path":"skills/development/kaidera-sdlc.SKILL.md","posture":"bounded-candidate","review_fingerprint":"60743214f7a475e90e25f63ab766e7bc86bacb0f7e105253a3a9e553e0473d27","risk_level":"medium","trust_tier":"unvetted","version":"3.6.0"} -->
 
 - **Manifest:** [kaidera-sdlc.SKILL.md](../skills/development/kaidera-sdlc.SKILL.md)
 - **Function:** One page for choosing a risk lane and moving work from an ordered list to a checked result.

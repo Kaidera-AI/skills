@@ -313,7 +313,7 @@
     },
     {
       "name": "flow-of-work",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Use when you must decide what to do next, hand work on, ask a question or wait. Work is pulled from one ordered list, never by a time.",
       "category": "development",
       "trust_tier": "unvetted",
@@ -333,14 +333,14 @@
       "parameters": {},
       "author": "Kaidera-AI",
       "license": "Apache-2.0",
-      "updated": "2026-12-05",
+      "updated": "2026-12-29",
       "tags": [
         "planning",
         "priority",
         "operations",
         "coordination"
       ],
-      "content_hash": "ffb50b1e1e84bbc56ee1ccff777f95a6a8eeb9303d7ef0f6daf6e5cae7fd7bee",
+      "content_hash": "1ac2aa831321e925cf792519b6a7e83d83836c51f3f51d7b67bfc6467278a283",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
@@ -759,7 +759,7 @@
     },
     {
       "name": "kaidera-sdlc",
-      "version": "3.5.4",
+      "version": "3.6.0",
       "description": "The one-page way of working for every lead and worker: pick a lane by risk, pull work, prove it runs, write the least code, never drop an idea, spend few tokens. Read at the start of any work.",
       "category": "development",
       "trust_tier": "unvetted",
@@ -790,7 +790,7 @@
         "governance",
         "lead"
       ],
-      "content_hash": "4330625b88d0b1e49f841fd43ff310afd5e8d9c3cabe0e0991d638b57f1d299d",
+      "content_hash": "9f56b222bb9296bc01f3ebcc162e5d3e3b9022d646bd14ae9afb29a5a10cdd9a",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
