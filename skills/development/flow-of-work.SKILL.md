@@ -1,6 +1,6 @@
 ---
 name: flow-of-work
-version: 1.0.0
+version: 1.1.0
 description: Use when you must decide what to do next, hand work on, ask a question or wait. Work is
   pulled from one ordered list, never by a time.
 kaidera:
@@ -12,17 +12,17 @@ kaidera:
     - tool:file_write
   allowed_domains:
     - github.com
-  content_hash: ffb50b1e1e84bbc56ee1ccff777f95a6a8eeb9303d7ef0f6daf6e5cae7fd7bee
+  content_hash: 1ac2aa831321e925cf792519b6a7e83d83836c51f3f51d7b67bfc6467278a283
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/development/flow-of-work
-    content_sha256: 1ddd9b5b3887d5f898ade06726bcb6ca9095448de665c38c13d2d75b261b3920
+    content_sha256: 0ae6f30fe35c22b113ee2ac4168d213130c9ae85948baccebdc40b74d594eebb
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-12-05
+updated: 2026-12-29
 tags:
   - planning
   - priority
@@ -53,6 +53,20 @@ Two words: a **row** is an entry on the project's work list. To **ring** somebod
 - Shelve work finished ahead of its turn. Write on the list its exact commit, the commit it was built on, and what it waits for.
 - When the awaited item lands, the orchestrator puts "merge it" at the top. If the base moved, "re-check on the new base" comes first.
 
+## The pieces of a job
+
+How a job is cut and which model takes a piece stands in section 2a of `kaidera-sdlc`. On the list it looks like this:
+
+- Name each piece "job, piece n of m". What the pieces share is the first piece, and it is frozen before the others start.
+- Start at once every piece that waits on nothing. One worker takes one piece.
+- Joining the pieces is an item of its own, and it waits for all of them. The one strong reading is the last item.
+- What the reading sends back is a new small piece. It comes before new work, unless the lead puts it elsewhere.
+
+## Waiting
+
+- An item is started when it can be started, at any hour. A date on it is the latest moment. A change on a live system waits for its approved window; that is a reason.
+- An item that waits names the thing and the person it waits for, and that person has been asked, by the lead when a run needs it. An hour alone is no reason.
+
 ## The question route
 
 - Ask your team lead by a row and a ring. The lead answers or asks the programme lead. The programme lead answers or takes it to the owner.
@@ -79,6 +93,10 @@ Two words: a **row** is an entry on the project's work list. To **ring** somebod
 ## Bundled file: CHANGELOG.md
 
 # Changelog
+
+## 1.1.0 — 2026-12-29
+
+- New: the pieces of a job on the list, and what counts as a reason to wait.
 
 ## 1.0.0 — 2026-12-29
 

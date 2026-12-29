@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 — 2026-12-29
+
+- New: the pieces of a job on the list, and what counts as a reason to wait.
+
 ## 1.0.0 — 2026-12-29
 
 - Short form under the one-page way of working (`kaidera-sdlc`): the shelf, the question route, shared machines and the

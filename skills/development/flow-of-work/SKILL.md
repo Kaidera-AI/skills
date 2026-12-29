@@ -3,8 +3,8 @@ name: flow-of-work
 description: "Use when you must decide what to do next, hand work on, ask a question or wait. Work is pulled from one ordered list, never by a time."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
-  updated: "2026-12-05"
+  version: 1.1.0
+  updated: "2026-12-29"
   author: Kaidera-AI
   applies_to: [lead, project-manager, orchestrator, developer, devops, reviewer, security-reviewer, documentarian]
   authority: "The project's accepted work policy and lead-owned priority order."
@@ -31,6 +31,20 @@ Two words: a **row** is an entry on the project's work list. To **ring** somebod
 
 - Shelve work finished ahead of its turn. Write on the list its exact commit, the commit it was built on, and what it waits for.
 - When the awaited item lands, the orchestrator puts "merge it" at the top. If the base moved, "re-check on the new base" comes first.
+
+## The pieces of a job
+
+How a job is cut and which model takes a piece stands in section 2a of `kaidera-sdlc`. On the list it looks like this:
+
+- Name each piece "job, piece n of m". What the pieces share is the first piece, and it is frozen before the others start.
+- Start at once every piece that waits on nothing. One worker takes one piece.
+- Joining the pieces is an item of its own, and it waits for all of them. The one strong reading is the last item.
+- What the reading sends back is a new small piece. It comes before new work, unless the lead puts it elsewhere.
+
+## Waiting
+
+- An item is started when it can be started, at any hour. A date on it is the latest moment. A change on a live system waits for its approved window; that is a reason.
+- An item that waits names the thing and the person it waits for, and that person has been asked, by the lead when a run needs it. An hour alone is no reason.
 
 ## The question route
 
