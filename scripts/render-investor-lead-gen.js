@@ -3,7 +3,7 @@
 
 // Directory source -> single-file catalogue projection, following render-development-workflow.js.
 // Edit skills/sales-and-marketing/investor-lead-gen/ and regenerate; never edit the projection.
-// The version and date come from the source SKILL.md metadata, so a weekly refresh that bumps
+// The version and date come from the source SKILL.md metadata, so a change that bumps
 // them there needs no change here.
 const fs = require('node:fs')
 const path = require('node:path')

@@ -1,6 +1,6 @@
 ---
 name: investor-lead-gen
-version: 1.6.2
+version: 1.6.3
 description: Find investors for an early-stage round, write to each person one to one, follow up
   once, hand replies to the people who take the meetings, and keep a reusable investor database and
   learning log. Use for investor lead generation and cold investor outreach by any company or brand;
@@ -15,14 +15,14 @@ kaidera:
     - tool:web_search
     - tool:mcp_external
   allowed_domains: []
-  content_hash: 3dde1ae97d8a35ed0dea257d8e6a3f037bed521b9437ab3ecbbd78e902ed37f9
+  content_hash: 8dcb706c6c2a0ce194a607ccf1ff34cb785b168396fe340bdcea127e50af44e4
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/sales-and-marketing/investor-lead-gen
-    content_sha256: 96839f3741ab556b3c5c9a4a67ef1de8360137778e7a9942da224d67a57cabe1
+    content_sha256: 6dccf8873d9e18597dc7b07992b94de3a4159e7ca438311dea738243aea802a3
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
@@ -74,7 +74,7 @@ The skill grants no authority. Sending email, writing to a CRM, paying for enric
 4. **Release.** One list per research turn to the release owner, naming every person to be written to with role, fund, figure, send day and the exact opening line they will read. Record the yes by lead id with the owner's message reference. A name the owner strikes stays out.
 5. **Send** ([outreach strategy](#file-references-outreach-strategy-md)). One email per person, in the investor's own morning, with the deck built for that investor attached. One follow-up, then stop.
 6. **Replies.** Any reply from anyone at the fund stops every sequence there. Answer within the hour with the standard reply the owners approved, then hand the thread to them. Pitch forms, documents and terms are the owners' to decide.
-7. **Learn** ([learnings](#file-references-learnings-md), [weekly refresh](#file-references-weekly-refresh-md)). Every reply, pass, bounce and owner correction becomes a dated learning with its evidence and the rule it changes. Once a week rebuild the database, update the learnings, ingest both into the team's memory store and republish the generic edition of this skill.
+7. **Learn** ([learnings](#file-references-learnings-md), [weekly refresh](#file-references-weekly-refresh-md)). Every reply, pass, bounce and owner correction becomes a dated learning with its evidence and the rule it changes. Once a week rebuild the database, update the learnings and ingest both into the team's memory store. All of it stays inside the project.
 
 ## Stop conditions
 
@@ -89,7 +89,7 @@ Count by fund, because the fund is what answers: people and funds written to, fu
 
 ## What never leaves the instance
 
-Investor names, addresses, notes, message references, round terms and the owners' words stay in the instance's own storage. The generic edition of this skill carries methods and general lessons only; see the publishing check in [weekly refresh](#file-references-weekly-refresh-md).
+Investor names, addresses, notes, message references, round terms and the owners' words stay in the instance's own storage. The generic edition of this skill carries methods and general lessons only, and the [weekly refresh](#file-references-weekly-refresh-md) never writes to it.
 
 <a id="file-references-database-md"></a>
 
@@ -192,8 +192,7 @@ CREATE TABLE learnings (
   title TEXT,
   observed TEXT,
   rule TEXT,
-  evidence TEXT,
-  generic INTEGER                    -- 1 when the lesson is safe to publish without names
+  evidence TEXT
 );
 ```
 
@@ -292,7 +291,7 @@ memory:
 
 # Learnings
 
-General lessons for investor outreach. Each one names a risk, the rule that answers it and how to check the rule holds. What happened in a particular raise, with its names, dates, counts and message references, belongs in the log of the instance and never here. Add new ones at the end with the next number.
+General lessons for investor outreach. Each one names a risk, the rule that answers it and how to check the rule holds. What happened in a particular raise, with its names, dates, counts and message references, belongs in the log of the instance and never here. New lessons go into that log too.
 
 ### L01 · Match the deck's round figure to each fund's minimum
 - **Risk:** A deck stating a raise below a fund's published minimum cheque tells the fund the round is not for them before they read on.
@@ -718,7 +717,7 @@ Write each lead to the database and the CRM, pacing CRM writes under its rate li
 
 ## Bundled file: references/weekly-refresh.md
 
-# Weekly refresh: keep the database, the learnings and this skill current
+# Weekly refresh: keep the project's database and learnings current
 
 Run once a week, on a fixed day, as one task with one owner. It takes under an hour when the daily records are kept.
 
@@ -732,18 +731,16 @@ Read every reply, decline, bounce, opt-out and owner instruction from the week, 
 
 ## 3. Write the learnings
 
-Add each lesson to the instance log with the next number, the date it was learned, what was observed, the rule it produced, the evidence (message references, record ids) and whether it is safe to publish without names. A lesson becomes a rule only when the rule is also in the instance's procedure and, where it can be, in the send code. Retire a lesson that a later one replaced, and say which.
+Add each lesson to the instance log with the next number, the date it was learned, what was observed, the rule it produced, and the evidence (message references, record ids). A lesson becomes a rule only when the rule is also in the instance's procedure and, where it can be, in the send code. Retire a lesson that a later one replaced, and say which.
 
 ## 4. Feed the memory store
 
 Ingest the refreshed instance skill, the learning log and the week's reports into the team's memory store, then prove retrieval: search for two of this week's lessons by phrase and by meaning, and check that the store's graph links them to the funds and rules they mention. If vector or graph search returns nothing new, the store is not learning. Report it to the owner with the evidence rather than assuming it worked.
 
-## 5. Publish the generic edition
+## 5. Keep it inside the project
 
-1. Copy every lesson marked safe to publish into the generic learnings, rewritten without names, figures that identify the raise, message references, addresses or dates that point at a person.
-2. Run the publishing check: search the generic files for the instance's investor names, fund domains, people, email addresses, internal paths, message references and round figures. Any hit blocks publication.
-3. Bump the skill version (patch for new lessons, minor for a changed procedure), render the single-file edition, run the repository's validation, security scan and tests, and open or update one pull request. Merging is the repository maintainer's decision.
+The refresh writes only inside the project that uses this skill: its database, its learning log, its procedure and its memory store. It never changes the shared skill or any public copy of it, because facts give a company away even without names: a count, a date or what somebody answered can be enough.
 
 ## 6. Report
 
-One short note to the owners: the week's numbers by fund, the new lessons in a sentence each, whether the memory store took them, and the pull request. Nothing is sent to investors as part of this task.
+One short note to the owners: the week's numbers by fund, the new lessons in a sentence each, and whether the memory store took them. Nothing is sent to investors as part of this task.

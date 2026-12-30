@@ -1,6 +1,6 @@
 # Learnings
 
-General lessons for investor outreach. Each one names a risk, the rule that answers it and how to check the rule holds. What happened in a particular raise, with its names, dates, counts and message references, belongs in the log of the instance and never here. Add new ones at the end with the next number.
+General lessons for investor outreach. Each one names a risk, the rule that answers it and how to check the rule holds. What happened in a particular raise, with its names, dates, counts and message references, belongs in the log of the instance and never here. New lessons go into that log too.
 
 ### L01 · Match the deck's round figure to each fund's minimum
 - **Risk:** A deck stating a raise below a fund's published minimum cheque tells the fund the round is not for them before they read on.

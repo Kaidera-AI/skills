@@ -1428,7 +1428,7 @@
     },
     {
       "name": "human-voice",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "Rewrite, audit, or draft public-facing prose so it uses checkable specifics\nand preserves a named person's actual voice instead of generic machine-like\npatterns. Use for posts, articles, emails, decks, newsletters, web copy,\nstrategy documents, and voice-matched editing. Do not use for specifications,\nlogs, structured data, translation, or already approved attributed copy.\n",
       "category": "documentation",
       "trust_tier": "unvetted",
@@ -2204,7 +2204,7 @@
     },
     {
       "name": "investor-lead-gen",
-      "version": "1.6.2",
+      "version": "1.6.3",
       "description": "Find investors for an early-stage round, write to each person one to one, follow up once, hand replies to the people who take the meetings, and keep a reusable investor database and learning log. Use for investor lead generation and cold investor outreach by any company or brand; customer prospecting belongs to a customer lead-generation skill.",
       "category": "sales-and-marketing",
       "trust_tier": "unvetted",
@@ -2244,7 +2244,7 @@
         "crm",
         "learning-loop"
       ],
-      "content_hash": "3dde1ae97d8a35ed0dea257d8e6a3f037bed521b9437ab3ecbbd78e902ed37f9",
+      "content_hash": "8dcb706c6c2a0ce194a607ccf1ff34cb785b168396fe340bdcea127e50af44e4",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
@@ -2359,7 +2359,7 @@
     },
     {
       "name": "social-media-ops",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "Publish to LinkedIn, X, Instagram, Threads and Bluesky through each platform's official API and read every post back, measure whether AI answer engines name the brand, read prospects' own job boards for hiring signals, and vet scraping or automation tools before anyone runs them. Use for any company's or brand's social channels and market listening; never for scraping a social network or driving a logged-in browser.",
       "category": "sales-and-marketing",
       "trust_tier": "unvetted",
@@ -2405,14 +2405,14 @@
         "hiring-signals",
         "tool-vetting"
       ],
-      "content_hash": "30508332b966a5a53da0a2690552ab899bc08c28851ac51b7a67e8347cd6b2e2",
+      "content_hash": "a388603efee4985566e6a201868331392ce5fd033656dacf4d1c32db070e6169",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
       "file": "skills/sales-and-marketing/social-media-ops.SKILL.md",
       "attribution_author": "",
       "attribution_url": "",
-      "attribution_notes": "Independently authored from running a brand's social channels and market listening with an AI marketing agent and human owners. Lessons are anonymised; no account, person, token, prospect or competitor list is included."
+      "attribution_notes": "Independently authored for social channels and market listening by an AI marketing agent with human owners. Lessons are general; no account, person, token, prospect or competitor list is included."
     },
     {
       "name": "prompt-injection-test-design",

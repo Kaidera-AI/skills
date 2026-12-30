@@ -201,7 +201,7 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | DevOps | `deploy-gate` | `2.0.0` | Check authorisation, recovery, and evidence for a GUARDED release or deployment | Manual-only | medium / file read |
 | DevOps | `infra-naming-gate` | `1.1.0` | A reusable lowercase, hyphen-separated naming rule for infrastructure | Manual-only | low / file read |
 | Documentation | `cairn` | `1.0.1` | Keep a project on Cairn, the Kaidera project map: contract files, one writer (the documentarian), enrolment, update loop, checks | Bounded candidate | medium / file read, file write, interpreter |
-| Documentation | `human-voice` | `1.0.1` | Rewrite, audit, or draft public-facing prose so it uses checkable specifics | Reference-only | low / none |
+| Documentation | `human-voice` | `1.0.2` | Rewrite, audit, or draft public-facing prose so it uses checkable specifics | Reference-only | low / none |
 | Legacy | `agent-platform-context` | `1.0.1` | Legacy agent executor, team, mailbox, Redis memory, and lifecycle reference | Reference-only, legacy | low / none |
 | Legacy | `api-design` | `1.0.1` | Legacy FastAPI URL, schema, auth, error, pagination, and OpenAPI patterns | Reference-only, legacy | low / none |
 | Legacy | `api-test` | `1.0.1` | Legacy FastAPI contract/integration testing and async mock patterns | Reference-only, legacy | low / none |
@@ -226,10 +226,10 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Research | `marketing-web-research` | `0.1.002` | Customer-configurable company and professional-profile research with separate action receipts | Manual-only | high / file read, file write, web search, external connector |
 | Research | `research-brief` | `1.0.0` | Drafts a self-contained decision-led brief without executing research | Bounded candidate | low / file read |
 | Research | `research-document` | `1.0.0` | Documents completed research with a recommendation, sources, alternatives and open checks | Bounded candidate | medium / file read, file write, web search |
-| Sales and marketing | `investor-lead-gen` | `1.6.2` | Investor research, one-to-one first emails, one follow-up, reply hand-over, investor database and weekly learning loop | Manual-only | high / file read, file write, web search, external connector |
+| Sales and marketing | `investor-lead-gen` | `1.6.3` | Investor research, one-to-one first emails, one follow-up, reply hand-over, investor database and weekly learning loop | Manual-only | high / file read, file write, web search, external connector |
 | Sales and marketing | `marketing-lead-generation` | `1.0.1` | Customer prospect research, buying-relevant evidence cards, qualification, observed-route verification and review queue | Manual-only | high / file read, file write, web search, external connector |
 | Sales and marketing | `marketing-one-to-one-outreach` | `1.0.1` | Human, need-led customer email, exact-payload approval, reply stops, human hand-over and bounded learning | Manual-only | high / file read, file write, external connector |
-| Sales and marketing | `social-media-ops` | `1.0.2` | Official-API posting with read-back, weekly AI answer visibility and hiring signals, and third-party tool vetting, with bundled stdlib tools | Manual-only | high / file read, file write, web search, external connector, interpreter |
+| Sales and marketing | `social-media-ops` | `1.0.3` | Official-API posting with read-back, weekly AI answer visibility and hiring signals, and third-party tool vetting, with bundled stdlib tools | Manual-only | high / file read, file write, web search, external connector, interpreter |
 | Security | `prompt-injection-test-design` | `2.0.1` | Read-only design for controlled prompt-injection boundary testing | Reference-only | low / none |
 | Development | `design-selection` | `1.2.0` | Select the owning design workflow for UI, motion, native interaction or exported video. | Reference-only | medium / file read, web search |
 | Development | `ui-ux-review` | `1.0.0` | Critique, audit and harden a scoped interface. | Bounded candidate | medium / file read, file write, interpreter |
@@ -785,7 +785,7 @@ Writing and documentation guidance. Reference-only unless a manifest says otherw
 
 ### `human-voice`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"human-voice","path":"skills/documentation/human-voice.SKILL.md","posture":"reference-only","review_fingerprint":"08415a397c8d9c18adba00207cd8eba6fc0a35776f648a8a769574de63e87b1a","risk_level":"low","trust_tier":"unvetted","version":"1.0.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"human-voice","path":"skills/documentation/human-voice.SKILL.md","posture":"reference-only","review_fingerprint":"bada052cb103f692381adbf5dde33cb9733248c000eefd430d9ac5f9d514f1e8","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
 
 - **Manifest:** [human-voice.SKILL.md](../skills/documentation/human-voice.SKILL.md)
 - **Function:** Writing guidance for prose that reads as a person wrote it: rhythm, specificity, no filler, no machine tells.
@@ -1308,7 +1308,7 @@ systems, regions and approvals stay outside this public repository.
 
 ### `investor-lead-gen`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external"],"category":"sales-and-marketing","legacy":false,"name":"investor-lead-gen","path":"skills/sales-and-marketing/investor-lead-gen.SKILL.md","posture":"manual-only","review_fingerprint":"c6b635706fcaed765e9937123300afcf4d769b01c1140ccf53f39174c060d700","risk_level":"high","trust_tier":"unvetted","version":"1.6.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external"],"category":"sales-and-marketing","legacy":false,"name":"investor-lead-gen","path":"skills/sales-and-marketing/investor-lead-gen.SKILL.md","posture":"manual-only","review_fingerprint":"d98ed0c4f4347bf793827e8801f876cc9ad6f87324d34c8a70f37ad8b0c8b519","risk_level":"high","trust_tier":"unvetted","version":"1.6.3"} -->
 
 - **Manifest:** [investor-lead-gen.SKILL.md](../skills/sales-and-marketing/investor-lead-gen.SKILL.md)
 - **Function:** Run investor lead generation for an early-stage round: research funds and their decision makers from the funds' own pages, record minimums, competitor conflicts and pitch routes, write one plain first email per person with a deck built for that investor, follow up once, hand replies to the people who take meetings, keep a portable investor database and a dated learning log, and refresh both weekly.
@@ -1347,7 +1347,7 @@ systems, regions and approvals stay outside this public repository.
 
 ### `social-media-ops`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external","tool:code_interpreter"],"category":"sales-and-marketing","legacy":false,"name":"social-media-ops","path":"skills/sales-and-marketing/social-media-ops.SKILL.md","posture":"manual-only","review_fingerprint":"2ef3150cf7122c7fcc401345c4bec624557ace78e945218cfc1eaf7bcd244328","risk_level":"high","trust_tier":"unvetted","version":"1.0.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external","tool:code_interpreter"],"category":"sales-and-marketing","legacy":false,"name":"social-media-ops","path":"skills/sales-and-marketing/social-media-ops.SKILL.md","posture":"manual-only","review_fingerprint":"36f08b1d3c2dbccbf57584b2bef560e7eebf0e2b2910efce10c8994c2e658ab2","risk_level":"high","trust_tier":"unvetted","version":"1.0.3"} -->
 
 - **Manifest:** [social-media-ops.SKILL.md](../skills/sales-and-marketing/social-media-ops.SKILL.md)
 - **Function:** Run a brand's social channels and market listening on official routes only: publish approved posts to LinkedIn, X, Instagram, Threads and Bluesky through their APIs with the approved picture and alt text and a read-back before anything counts as published; ask fixed buyer questions of web-grounded AI answer engines weekly and record who is named and cited; read prospects' own job boards weekly for AI, data and digital roles; and vet third-party scrapers, extensions and auto-posters without running them.
@@ -1356,7 +1356,7 @@ systems, regions and approvals stay outside this public repository.
 - **Inputs:** A filled-in instance template (owners and gates, channels, scopes and accounts, picture rules, visibility questions, engines and competitors, hiring-signal accounts) or an ordinary owner request that supplies the same values; environment credentials for the bundled tools.
 - **Output:** Published posts with their read-back URLs and send-log lines, weekly visibility results (named, rank, competitors named, cited domains, cost), weekly hiring-signal lists with source health, and vetting write-ups with the ideas worth keeping.
 - **Authority and effects:** High-risk, manual-only source candidate. Every post and every paid call needs the authority the instance names, and an approval covers only the copy and picture shown; the bundled tools post only with `--live`. Results, accounts, tokens and market lists stay in the instance's storage. The tools are standard-library Python outside Gate 1 and Gate 2, listed by hash in the manifest; no scraper code, credentials or provider subscription is included.
-- **Kaidera action:** Preserve unvetted status and the Gate 3/4 holds. Qualify the host's platform apps, scopes, token storage and approval surface before binding, and read the bundled tools before running them. The lessons come from one brand's live channels and are evidence for review, not proof of effect.
+- **Kaidera action:** Preserve unvetted status and the Gate 3/4 holds. Qualify the host's platform apps, scopes, token storage and approval surface before binding, and read the bundled tools before running them. The lessons are general guidance for review, not proof of effect.
 
 ## Security skills
 

@@ -84,7 +84,7 @@ Word count fell by a third. Every paragraph now contains something a reader coul
 >
 > Fifteen minutes next week?
 
-The rewrite works because of one researched fact in the first line. Without a real observation about the recipient, no amount of editing saves a cold email, that is the gap step 2 of the skill warns about.
+The rewrite works because of one researched fact in the first line. Without a real observation about the recipient, no amount of editing saves a cold email, that is the gap the skill's section on the trade-off warns about.
 
 ---
 
@@ -111,7 +111,7 @@ The rewrite works because of one researched fact in the first line. Without a re
 >
 > She started the class after a neighbour threw away nine loaves in a row and could not say what had gone wrong.
 
-Note the third human signal from step 10 in play: a definite claim ("runs the night shift at Examplia Bakery") instead of a hedge, and a detail ("she is a bell-ringer") that a machine would not have volunteered because it does not obviously serve the argument.
+Note the third human signal from the skill's list of what human writing looks like in play: a definite claim ("runs the night shift at Examplia Bakery") instead of a hedge, and a detail ("she is a bell-ringer") that a machine would not have volunteered because it does not obviously serve the argument.
 
 ---
 
@@ -140,7 +140,7 @@ Note the third human signal from step 10 in play: a definite claim ("runs the ni
 
 (The figures for revenue and hiring are invented.)
 
-Admitting the miss and naming the uncertainty are both human signals from step 10, and both make the confident parts more credible rather than less.
+Admitting the miss and naming the uncertainty are both human signals in the skill's sense, and both make the confident parts more credible rather than less.
 
 ---
 
@@ -228,7 +228,7 @@ Prose instead of decorated bullets, and the last clause does the work that "Insi
 
 ## 8. Same content, two voices
 
-The skill's step 11 is the part most often skipped. Here is the same factual content written in two different real voices, to show that de-slopping alone does not produce a voice, it only clears the ground for one.
+Preserving a named person's voice (steps 1 and 6 of the skill) is the part most often skipped. Here is the same factual content written in two different real voices, to show that de-slopping alone does not produce a voice, it only clears the ground for one.
 
 **The facts:** the company shipped per-tenant memory isolation; it took five months; the delay was caused by a compliance review, not engineering; two customers were waiting.
 
@@ -236,7 +236,7 @@ The skill's step 11 is the part most often skipped. Here is the same factual con
 
 > Per-tenant memory isolation shipped this week. It took five months. Most of that was a compliance review rather than engineering work. Two customers were waiting for it.
 
-Correct, clean, and could have been written by anyone. This is the trap: it passes every check in step 12 and still has nobody behind it.
+Correct, clean, and could have been written by anyone. This is the trap: it passes nearly every item of the editor's checklist and still has nobody behind it.
 
 ### Voice A, builder thinking out loud
 

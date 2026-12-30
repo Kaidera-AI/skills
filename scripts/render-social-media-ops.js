@@ -86,7 +86,7 @@ const manifest = {
   author: 'Kaidera-AI', license: config.license, updated: String(config.metadata.updated),
   tags: ['sales', 'marketing', 'social-media', 'publishing', 'linkedin', 'x', 'instagram', 'threads', 'bluesky',
     'ai-visibility', 'hiring-signals', 'tool-vetting'],
-  attribution_notes: 'Independently authored from running a brand\'s social channels and market listening with an AI marketing agent and human owners. Lessons are anonymised; no account, person, token, prospect or competitor list is included.',
+  attribution_notes: 'Independently authored for social channels and market listening by an AI marketing agent with human owners. Lessons are general; no account, person, token, prospect or competitor list is included.',
   parameters: {
     instance: {
       type: 'object',

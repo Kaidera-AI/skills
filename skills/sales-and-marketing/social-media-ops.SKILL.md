@@ -1,6 +1,6 @@
 ---
 name: social-media-ops
-version: 1.0.2
+version: 1.0.3
 description: Publish to LinkedIn, X, Instagram, Threads and Bluesky through each platform's official
   API and read every post back, measure whether AI answer engines name the brand, read prospects'
   own job boards for hiring signals, and vet scraping or automation tools before anyone runs them.
@@ -17,14 +17,14 @@ kaidera:
     - tool:mcp_external
     - tool:code_interpreter
   allowed_domains: []
-  content_hash: 30508332b966a5a53da0a2690552ab899bc08c28851ac51b7a67e8347cd6b2e2
+  content_hash: a388603efee4985566e6a201868331392ce5fd033656dacf4d1c32db070e6169
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/sales-and-marketing/social-media-ops
-    content_sha256: b991b936764403895e96c7c3812591099a688f3caf61802008735eaa0b2dbbf6
+    content_sha256: 038268e98f1ac2c545bae96351032c8604b9688fa33af89f5bcd2f205b74da9c
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
@@ -41,9 +41,9 @@ tags:
   - ai-visibility
   - hiring-signals
   - tool-vetting
-attribution_notes: Independently authored from running a brand's social channels and market
-  listening with an AI marketing agent and human owners. Lessons are anonymised; no account, person,
-  token, prospect or competitor list is included.
+attribution_notes: Independently authored for social channels and market listening by an AI
+  marketing agent with human owners. Lessons are general; no account, person, token, prospect or
+  competitor list is included.
 parameters:
   instance:
     type: object
@@ -115,7 +115,7 @@ Per channel: posted, read back, URL. Per listening run: questions asked, answers
 
 ## What never leaves the instance
 
-Account ids, tokens, owners' words, approval records, competitor lists, prospect lists and every result file stay in the instance's own storage. The generic edition of this skill carries methods, tools and anonymised lessons only.
+Account ids, tokens, owners' words, approval records, competitor lists, prospect lists and every result file stay in the instance's own storage. The generic edition of this skill carries methods, tools and general lessons only.
 
 <a id="file-references-instance-template-md"></a>
 
@@ -182,59 +182,59 @@ For each channel: account, role (primary, mirror, repost only), cadence, credent
 
 # Learnings
 
-Dated lessons from running a brand's social channels and listening with an AI marketing agent and human owners. Anonymised: no account, person, message or customer is named. Each has what was observed, the rule it produced, and how to check it.
+General lessons for social channels and market listening. Each names a risk, the rule that answers it, and how to check the rule holds. What happened on a particular brand's channels, with its names, dates and counts, belongs in the log of the instance and never here.
 
-### L01 · 2026-05-10 and 2026-10-03 · LinkedIn drops text after an unescaped character
+### L01 · LinkedIn drops text after an unescaped character
 
-- **Observed:** a page post was cut at a bracket. LinkedIn answered success; everything after the `(` was gone. A second time, in a later month, a `|` before a link removed the link, the question and the hashtags from every page post for weeks.
+- **Risk:** LinkedIn can answer success and still drop everything after an unescaped reserved character, including the link and the hashtags.
 - **Rule:** escape every reserved little-text character before posting, and read back the live text to check it still ends the way the sent text ends.
 - **Check:** post a test containing `( ) | { } _ *` and compare the read-back commentary.
 
-### L02 · 2026-09-15 · An API version lapses on a date
+### L02 · An API version lapses on a date
 
-- **Observed:** every LinkedIn call started failing with 426 `NONEXISTENT_VERSION` the day the pinned monthly version was retired.
+- **Risk:** when a pinned monthly version is retired, every LinkedIn call fails with 426 `NONEXISTENT_VERSION`.
 - **Rule:** keep the version a setting, note its retirement date, and move it forward a month ahead.
 - **Check:** a daily identity call with the pinned version header.
 
-### L03 · by 2026-08-06 · A link in an X post costs thirteen times more
+### L03 · A link in an X post costs more
 
-- **Observed:** under pay-per-use pricing a post carrying a URL cost $0.200 against $0.015 without.
+- **Risk:** under pay-per-use pricing a post carrying a URL can cost many times more than one without.
 - **Rule:** put the link in a reply to the post.
 - **Check:** the developer console's usage by request type.
 
-### L04 · by 2026-08-06 · An OAuth sign-in captures whoever is logged in
+### L04 · An OAuth sign-in captures whoever is logged in
 
-- **Observed:** a consent run saved tokens for a different account than the one the app was meant for, because the browser had that account open.
+- **Risk:** a consent run saves tokens for whichever account the browser has open, not the one the app was meant for.
 - **Rule:** after every token exchange, ask the platform who the token is, and refuse to save it when it is not the expected account.
 - **Check:** the identity call before any write.
 
-### L05 · 2026-09-25 · A mirror that carries no picture makes picture rules moot, until it does
+### L05 · A mirror that carries no picture makes picture rules moot, until it does
 
-- **Observed:** the X mirror was text only, so worries about a news photograph's credit on X were unfounded. Switching pictures on reverses that: every credited picture then needs a plan.
+- **Risk:** a text-only mirror hides questions about picture credits. Once pictures are switched on, every credited picture needs a plan.
 - **Rule:** keep credited pictures off any mirror that cannot carry the credit, and keep units approved as text only on a mirror text only there.
 - **Check:** the approval request records which picture it drew on each mirror; the publisher attaches only that hash.
 
-### L06 · 2026-10-10 · Four "reach" repositories, one failure
+### L06 · Tools that promise reach share one failure
 
-- **Observed:** a browser-extension cross-poster, a paid-unblocker scraper collection, a logged-in browser bot that scraped jobs and auto-applied, and a social-network spider that ignored robots.txt with a key committed in its settings. Each promised reach; each depended on driving accounts through the UI or getting past blocks.
+- **Risk:** tools that promise reach often depend on driving accounts through the UI or getting past blocks: cross-posting extensions, paid-unblocker scrapers, logged-in browser bots, spiders that ignore robots.txt.
 - **Rule:** run the four-question vetting before anyone installs anything, and keep the idea rather than the code.
-- **Check:** `vet` flags all four on their own code.
+- **Check:** `vet` flags a tool of each kind on its own code.
 
-### L07 · 2026-10-10 · Most large employers' job boards are not machine-readable within the rules
+### L07 · Many employers' job boards are not machine-readable within the rules
 
-- **Observed:** of nineteen aviation employers, seven could be read: two through public postings APIs, two through their career sites' own job lists, three through job sitemaps. The rest drew their lists with scripts, loaded them through paths robots.txt disallows, or disallowed all automated reading.
+- **Risk:** many career sites draw their lists with scripts, load them through paths robots.txt disallows, or disallow all automated reading.
 - **Rule:** keep unreadable accounts on the list with the reason; the gap is information for the owner.
 - **Check:** the source health table in each report.
 
-### L08 · 2026-10-10 · A router can refuse a call it could afford
+### L08 · A router can refuse a call it could afford
 
-- **Observed:** with a few cents left, answer-engine calls failed because no `max_tokens` was sent and the router reserved the model's whole output window.
+- **Risk:** when no `max_tokens` is sent, a router may reserve the model's whole output window and refuse a call the balance could have paid for.
 - **Rule:** send `max_tokens` on every call, check the spendable credit (the lower of account credit and the key's own monthly limit) first, and abstain with a note below a floor.
 - **Check:** the run writes an abstention file instead of errors.
 
-### L09 · 2026-10-10 · X's sign-in code is too short-lived for a relay
+### L09 · X's sign-in code is too short-lived for a relay
 
-- **Observed:** a paste-back sign-in that worked for LinkedIn (codes live 30 minutes) was built for X too, before checking that X's code expires 30 seconds after the redirect. Relayed through a chat, the address would always arrive dead.
+- **Risk:** X's sign-in code expires 30 seconds after the redirect, so an address relayed through a chat arrives dead. A paste-back sign-in that works for LinkedIn (codes live 30 minutes) does not work for X.
 - **Rule:** check each platform's code lifetime before choosing a headless consent route; for X, a listener reached through an SSH tunnel, or a public callback on the host.
 - **Check:** the consent completes within seconds of the approval, with no human in the relay.
 

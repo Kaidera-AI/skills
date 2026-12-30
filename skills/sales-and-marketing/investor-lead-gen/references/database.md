@@ -95,8 +95,7 @@ CREATE TABLE learnings (
   title TEXT,
   observed TEXT,
   rule TEXT,
-  evidence TEXT,
-  generic INTEGER                    -- 1 when the lesson is safe to publish without names
+  evidence TEXT
 );
 ```
 

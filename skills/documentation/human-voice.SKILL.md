@@ -1,6 +1,6 @@
 ---
 name: human-voice
-version: 1.0.1
+version: 1.0.2
 description: |
   Rewrite, audit, or draft public-facing prose so it uses checkable specifics
   and preserves a named person's actual voice instead of generic machine-like

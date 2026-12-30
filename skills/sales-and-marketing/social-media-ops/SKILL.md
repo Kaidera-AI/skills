@@ -3,7 +3,7 @@ name: social-media-ops
 description: Publish to LinkedIn, X, Instagram, Threads and Bluesky through each platform's official API and read every post back, measure whether AI answer engines name the brand, read prospects' own job boards for hiring signals, and vet scraping or automation tools before anyone runs them. Use for any company's or brand's social channels and market listening; never for scraping a social network or driving a logged-in browser.
 license: Apache-2.0
 metadata:
-  version: 1.0.2
+  version: 1.0.3
   updated: 2026-12-30
   source: Kaidera-AI/skills
   posture: unvetted-source-candidate
@@ -55,4 +55,4 @@ Per channel: posted, read back, URL. Per listening run: questions asked, answers
 
 ## What never leaves the instance
 
-Account ids, tokens, owners' words, approval records, competitor lists, prospect lists and every result file stay in the instance's own storage. The generic edition of this skill carries methods, tools and anonymised lessons only.
+Account ids, tokens, owners' words, approval records, competitor lists, prospect lists and every result file stay in the instance's own storage. The generic edition of this skill carries methods, tools and general lessons only.

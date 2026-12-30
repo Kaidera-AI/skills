@@ -36,6 +36,14 @@ the exact platform source and runtime.
 - Add missing test cases or examples
 - Update dependencies or prerequisites
 
+### No automatic updates
+
+No skill here is updated automatically: no scheduled job, agent or refresh may write to
+a skill or open a pull request with lessons from a project. Before every change is
+merged, somebody other than its author reads it for facts that give a person, company or
+customer away: names, numbers, dates and what somebody answered. Taking the names out is
+not enough.
+
 ### 4. Report Issues
 
 Found a skill that doesn't work? [Open an issue](https://github.com/Kaidera-AI/skills/issues) with:

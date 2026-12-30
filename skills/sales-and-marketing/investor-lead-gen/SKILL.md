@@ -3,7 +3,7 @@ name: investor-lead-gen
 description: Find investors for an early-stage round, write to each person one to one, follow up once, hand replies to the people who take the meetings, and keep a reusable investor database and learning log. Use for investor lead generation and cold investor outreach by any company or brand; customer prospecting belongs to a customer lead-generation skill.
 license: Apache-2.0
 metadata:
-  version: 1.6.2
+  version: 1.6.3
   updated: 2026-12-30
   source: Kaidera-AI/skills
   posture: unvetted-source-candidate
@@ -23,7 +23,7 @@ The skill grants no authority. Sending email, writing to a CRM, paying for enric
 4. **Release.** One list per research turn to the release owner, naming every person to be written to with role, fund, figure, send day and the exact opening line they will read. Record the yes by lead id with the owner's message reference. A name the owner strikes stays out.
 5. **Send** ([outreach strategy](references/outreach-strategy.md)). One email per person, in the investor's own morning, with the deck built for that investor attached. One follow-up, then stop.
 6. **Replies.** Any reply from anyone at the fund stops every sequence there. Answer within the hour with the standard reply the owners approved, then hand the thread to them. Pitch forms, documents and terms are the owners' to decide.
-7. **Learn** ([learnings](references/learnings.md), [weekly refresh](references/weekly-refresh.md)). Every reply, pass, bounce and owner correction becomes a dated learning with its evidence and the rule it changes. Once a week rebuild the database, update the learnings, ingest both into the team's memory store and republish the generic edition of this skill.
+7. **Learn** ([learnings](references/learnings.md), [weekly refresh](references/weekly-refresh.md)). Every reply, pass, bounce and owner correction becomes a dated learning with its evidence and the rule it changes. Once a week rebuild the database, update the learnings and ingest both into the team's memory store. All of it stays inside the project.
 
 ## Stop conditions
 
@@ -38,4 +38,4 @@ Count by fund, because the fund is what answers: people and funds written to, fu
 
 ## What never leaves the instance
 
-Investor names, addresses, notes, message references, round terms and the owners' words stay in the instance's own storage. The generic edition of this skill carries methods and general lessons only; see the publishing check in [weekly refresh](references/weekly-refresh.md).
+Investor names, addresses, notes, message references, round terms and the owners' words stay in the instance's own storage. The generic edition of this skill carries methods and general lessons only, and the [weekly refresh](references/weekly-refresh.md) never writes to it.
