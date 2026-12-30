@@ -1,7 +1,7 @@
 ---
 name: jev-return-triage
-version: 0.1.2
-description: "Optional, advisory receipt-based triage of a GUARDED or unclear worker return, handback or consult by its accountable lead; a routine return needs none."
+version: 0.1.3
+description: "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Optional, advisory receipt-based triage of a GUARDED or unclear worker return, handback or consult by its accountable lead; a routine return needs none."
 kaidera:
   category: development
   trust_tier: unvetted
@@ -19,7 +19,7 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev-return-triage
-    content_sha256: 3029b0c2edd8e954ff19468d696e17842d3c214340e4adc8ef051cf6abd1ee1c
+    content_sha256: 9bd60af7374ffdf857f302ca17d20204703de941e729fa1b5f2ef86a79915859
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
@@ -40,6 +40,8 @@ safety_constraints:
 ---
 
 # Jev return triage
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 **Optional and advisory** (the skill `kaidera-sdlc` wins). Use for a GUARDED or unclear return, handback or worker consult, after reading its dispatched scope and receipts. Do **not** use it to draft a new handoff (`jev-handoff-check`), order tasks (`jev-backlog-rank`) or choose between implementation alternatives (`jev-option-decision`). A routine return needs no check. It is never a gate, a worker self-grade or automatic acceptance.
 
@@ -89,7 +91,7 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 
 | Relative file | SHA-256 |
 |---|---|
-| `CHANGELOG.md` | `3e6eb043d0028b0b492fca396983e77c405ded875929fef708b94e353e05b0a7` |
+| `CHANGELOG.md` | `0d8a9926572f9f903318080f78289b8690f1823c7255fe00663fc58fba185296` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
 | `NOTICE` | `d1b553087dc58dad641cd3cb1d132dcb61c9fc9e9e837af9d2b1ca556b0f6dd9` |
-| `SKILL.md` | `9e67046ab74830f71c0288c85f14670228bd79173a1ab1f2d69cf4890b7844f0` |
+| `SKILL.md` | `7e06e91e4e9c03ff69184f32032aa3143e9ec03404f54def02d8839699fb7ff2` |

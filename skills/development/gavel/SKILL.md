@@ -1,9 +1,9 @@
 ---
 name: gavel
-description: "Gavel - optional, advisory typed judgments for a project lead: a cheap check on a worker's return, a draft handoff, or a backlog order, with typed answers and probabilities (disposition, evidence quality, silent gaps, scope creep, irreversibility, next owner, urgency). Use it for a GUARDED return or handoff, or when you are unsure; routine work needs no check. It advises and never passes a GUARDED step. kaidera-sdlc wins. Powered by TypeSafe's System One model (Jev) through a bundled stdlib helper. Works in any project, any harness, any model."
+description: "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Gavel - optional, advisory typed judgments for a project lead: a cheap check on a worker's return, a draft handoff, or a backlog order, with typed answers and probabilities (disposition, evidence quality, silent gaps, scope creep, irreversibility, next owner, urgency). Use it for a GUARDED return or handoff, or when you are unsure; routine work needs no check. It advises and never passes a GUARDED step. kaidera-sdlc wins. Powered by TypeSafe's System One model (Jev) through a bundled stdlib helper. Works in any project, any harness, any model."
 license: Apache-2.0
 metadata:
-  version: 1.1.2
+  version: 1.1.3
   authority: "The accountable lead plans and decides; this skill advises. It works with any harness."
   sources: "typesafe-ai/skills (MIT) and docs.typesafe.ai - System One primitives Choice, Noul, Score; confidence; HTTP API v1"
   applies_to: [lead, cpo, pm, orchestrator]
@@ -13,6 +13,8 @@ metadata:
 ---
 
 # Gavel - typed judgments for the lead
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 **Optional and advisory** (the skill `kaidera-sdlc` wins). Use it for a GUARDED return or handoff, or when you are unsure. It never passes a GUARDED step and is never a gate: FAST and BUILD work needs no Gavel call.
 

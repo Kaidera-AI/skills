@@ -1,7 +1,7 @@
 ---
 name: jev
-version: 0.1.2
-description: "Reference for the shared Jev core, project-owned transfer policy, CLI, result statuses and four separate decision-moment wrappers; not an automatic moment router."
+version: 0.1.3
+description: "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Reference for the shared Jev core, project-owned transfer policy, CLI, result statuses and four separate decision-moment wrappers; not an automatic moment router."
 kaidera:
   category: development
   trust_tier: unvetted
@@ -21,7 +21,7 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev
-    content_sha256: dea2be036ad24495fe6871d8cae21aa08d4242adc054cce0aefb95433a0f51d5
+    content_sha256: cc932bf6e3d974bea3066143506d457ea6adaafe814cd4d30e2c3c5a53ac869b
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
@@ -42,6 +42,8 @@ safety_constraints:
 ---
 
 # Jev core — reference, not a moment router
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 Open this reference for configuration, troubleshooting and operator-approved installation. The four `jev-*` skills below own their invocation moments; this core does not automatically trigger alongside them. No wrapper contains another transport, sanitizer, policy reader, key lookup or question map.
 
@@ -146,10 +148,10 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 |---|---|
 | `.gitignore` | `247681cefffa8448d973f21147c92b38b63f492a98a50aca3b3c490bc97499e1` |
 | `ATTRIBUTION.md` | `ec97eef3e58b5347b9b6a4afa39bbfd331f286e1000c04e0c0dcea7794476f47` |
-| `CHANGELOG.md` | `dff2cdc2641957c3f848af6eb92bee383f7aa89c3c5f6f56cd32462d72b7bb9e` |
-| `JEV_SOURCE.json` | `2001e691bfe4aea8db2db0cb01e21fccc5a37f2148caf257d8b01265cacefe4a` |
+| `CHANGELOG.md` | `a1e05f0a92576d08e1506c80d67c8941f4534d07442e1ac7bed652aae1a40db3` |
+| `JEV_SOURCE.json` | `d277bca598514e60512cf3fcc506bed6cecd4d1d9fcadbc573f1241de586908c` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
-| `SKILL.md` | `14979d8a8625e6504aab7cb713920ee8f27b0642c36523a5e293d54214cb06f3` |
+| `SKILL.md` | `52153c20a2cd37cc4332fd9a6525fa890796c2fe45057586978c530a93d267d8` |
 | `config/deny_patterns.json` | `6f150c6b303a282cdb0a5a529a6a51f12bc871d3d285322da02241ffdf41a1a0` |
 | `config/limits.json` | `8cbfa82b417a74a23646f26662eab4c420661529a728b5e8f38738073f7bb9dd` |
 | `config/provider.json` | `0ced0dd00c6ef7f2c9ced6c592738d7d45668aaba6d93ee3b3fe035bcb349b9c` |

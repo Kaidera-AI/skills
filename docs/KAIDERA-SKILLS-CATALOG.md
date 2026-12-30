@@ -189,12 +189,12 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Development | `assert-fact-gate` | `1.1.0` | An evidence technique under kaidera-sdlc. It explains what each source or check proves | Manual-only | low / file read |
 | Development | `assumption-validation` | `2.0.0` | Evidence-gates costly or customer-visible product assumptions | Bounded candidate | medium / file read, interpreter |
 | Development | `development-workflow` | `1.0.1` | Portable AI+human SDLC, review, risk-based QA and service operations | Bounded candidate | medium / file read, file write, interpreter, web search |
-| Development | `gavel` | `1.1.2` | Optional advisory checks on returns, draft handoffs, and backlog order for a lead | Bounded candidate | medium / file read, interpreter |
-| Development | `jev-backlog-rank` | `0.1.2` | Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority. | Bounded candidate | medium / file read, interpreter |
-| Development | `jev-handoff-check` | `0.1.2` | Check a drafted worker handoff's receipt contract and blocked protocol before the accountable lead sends it. | Bounded candidate | medium / file read, interpreter |
-| Development | `jev-option-decision` | `0.1.2` | Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides. | Bounded candidate | medium / file read, interpreter |
-| Development | `jev-return-triage` | `0.1.2` | Advisory receipt-based triage of an arrived worker return, handback or consult by its accountable lead. | Bounded candidate | medium / file read, interpreter |
-| Development | `jev` | `0.1.2` | Jev core: common fail-closed policy reader, sanitizer and typed model transport. | Reference-only | medium / file read, interpreter, file write |
+| Development | `gavel` | `1.1.3` | Optional advisory checks on returns, draft handoffs, and backlog order for a lead | Bounded candidate | medium / file read, interpreter |
+| Development | `jev-backlog-rank` | `0.1.3` | Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority. | Bounded candidate | medium / file read, interpreter |
+| Development | `jev-handoff-check` | `0.1.3` | Check a drafted worker handoff's receipt contract and blocked protocol before the accountable lead sends it. | Bounded candidate | medium / file read, interpreter |
+| Development | `jev-option-decision` | `0.1.3` | Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides. | Bounded candidate | medium / file read, interpreter |
+| Development | `jev-return-triage` | `0.1.3` | Advisory receipt-based triage of an arrived worker return, handback or consult by its accountable lead. | Bounded candidate | medium / file read, interpreter |
+| Development | `jev` | `0.1.3` | Jev core: common fail-closed policy reader, sanitizer and typed model transport. | Reference-only | medium / file read, interpreter, file write |
 | Development | `kaidera-sdlc` | `3.7.0` | One page for choosing a risk lane and moving work from an ordered list to a checked result | Bounded candidate | medium / file read, file write |
 | Development | `open-code-review` | `4.0.2` | Exact-target, evidence-gated, adversarial bounded-change review | Bounded candidate | medium / file read, interpreter |
 | Development | `prompt-master` | `1.8.0` | Third-party, vendored verbatim: writes one optimized prompt for a named AI tool from a rough request | Reference-only | low / none |
@@ -464,7 +464,7 @@ entry is current-source; the development material of the earlier platform is fil
 
 ### `gavel`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"gavel","path":"skills/development/gavel.SKILL.md","posture":"bounded-candidate","review_fingerprint":"32a4915f91f3f13ce7092767abf8cacbf7aff8611df835c740dc145a1dcc18d5","risk_level":"medium","trust_tier":"unvetted","version":"1.1.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"gavel","path":"skills/development/gavel.SKILL.md","posture":"bounded-candidate","review_fingerprint":"1773194ab4a48eecec62a85f45cdd4e7c7dc2df9c237632a8e88f4736018e6a3","risk_level":"medium","trust_tier":"unvetted","version":"1.1.3"} -->
 
 - **Manifest:** [gavel.SKILL.md](../skills/development/gavel.SKILL.md)
 - **Function:** Optional advisory checks on returns, draft handoffs, and backlog order for a lead.
@@ -513,7 +513,7 @@ entry is current-source; the development material of the earlier platform is fil
 
 ### `jev-backlog-rank`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-backlog-rank","path":"skills/development/jev-backlog-rank.SKILL.md","posture":"bounded-candidate","review_fingerprint":"f6e09644a1af085547aab5809747dbb9bb17cf09489fcaf0c707a94ddf62c5ff","risk_level":"medium","trust_tier":"unvetted","version":"0.1.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-backlog-rank","path":"skills/development/jev-backlog-rank.SKILL.md","posture":"bounded-candidate","review_fingerprint":"44af61d38c871820db453456bb22d0b40e2c49d1525b32c045155c3178ad2752","risk_level":"medium","trust_tier":"unvetted","version":"0.1.3"} -->
 
 - **Manifest:** [jev-backlog-rank.SKILL.md](../skills/development/jev-backlog-rank.SKILL.md)
 - **Function:** Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority.
@@ -525,7 +525,7 @@ entry is current-source; the development material of the earlier platform is fil
 
 ### `jev-handoff-check`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-handoff-check","path":"skills/development/jev-handoff-check.SKILL.md","posture":"bounded-candidate","review_fingerprint":"cb5291222933f05f9764d613efd68537b05621f1b74db2c0fb64b6d6eb03c254","risk_level":"medium","trust_tier":"unvetted","version":"0.1.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-handoff-check","path":"skills/development/jev-handoff-check.SKILL.md","posture":"bounded-candidate","review_fingerprint":"7f074887eaaef007ebe9281b869367a92fab19b11b4ac6b95c95da780959d977","risk_level":"medium","trust_tier":"unvetted","version":"0.1.3"} -->
 
 - **Manifest:** [jev-handoff-check.SKILL.md](../skills/development/jev-handoff-check.SKILL.md)
 - **Function:** Check a drafted worker handoff's receipt contract and blocked protocol before the accountable lead sends it.
@@ -537,7 +537,7 @@ entry is current-source; the development material of the earlier platform is fil
 
 ### `jev-option-decision`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-option-decision","path":"skills/development/jev-option-decision.SKILL.md","posture":"bounded-candidate","review_fingerprint":"362976469fb07a65d7703709ce84aed7f0f2fcf2f93f4203ab50e283b80a779a","risk_level":"medium","trust_tier":"unvetted","version":"0.1.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-option-decision","path":"skills/development/jev-option-decision.SKILL.md","posture":"bounded-candidate","review_fingerprint":"a09013dd3aa0e76aba3d4b804d1c2bed5e80a7f21ce5dd102df30ce0da3eaca9","risk_level":"medium","trust_tier":"unvetted","version":"0.1.3"} -->
 
 - **Manifest:** [jev-option-decision.SKILL.md](../skills/development/jev-option-decision.SKILL.md)
 - **Function:** Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides.
@@ -549,7 +549,7 @@ entry is current-source; the development material of the earlier platform is fil
 
 ### `jev-return-triage`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-return-triage","path":"skills/development/jev-return-triage.SKILL.md","posture":"bounded-candidate","review_fingerprint":"7b9b4defa594953a4d4ae01dfb1bf985be710f2e18e9b76316027ba9b57d1f98","risk_level":"medium","trust_tier":"unvetted","version":"0.1.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-return-triage","path":"skills/development/jev-return-triage.SKILL.md","posture":"bounded-candidate","review_fingerprint":"c8159e22b36ac4bcb433306f416bae72d0df8aecae2e8254ca35e45957f2809f","risk_level":"medium","trust_tier":"unvetted","version":"0.1.3"} -->
 
 - **Manifest:** [jev-return-triage.SKILL.md](../skills/development/jev-return-triage.SKILL.md)
 - **Function:** Advisory receipt-based triage of an arrived worker return, handback or consult by its accountable lead.
@@ -561,7 +561,7 @@ entry is current-source; the development material of the earlier platform is fil
 
 ### `jev`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter","tool:file_write"],"category":"development","legacy":false,"name":"jev","path":"skills/development/jev.SKILL.md","posture":"reference-only","review_fingerprint":"f0cab03181fc921c58038fd2b6973b4664f44bdb4fe16bfe5508624a97c0d813","risk_level":"medium","trust_tier":"unvetted","version":"0.1.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter","tool:file_write"],"category":"development","legacy":false,"name":"jev","path":"skills/development/jev.SKILL.md","posture":"reference-only","review_fingerprint":"0e04dbfb14b236cf8d8ab5e48d66d9c242d1bd4bbfd190f58fa8a4b95e270334","risk_level":"medium","trust_tier":"unvetted","version":"0.1.3"} -->
 
 - **Manifest:** [jev.SKILL.md](../skills/development/jev.SKILL.md)
 - **Function:** Jev core: common fail-closed policy reader, sanitizer and typed model transport.

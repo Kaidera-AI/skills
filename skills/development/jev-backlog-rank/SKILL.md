@@ -1,15 +1,17 @@
 ---
 name: jev-backlog-rank
-description: "Use when a lead must inspect the ordering of a nonempty backlog or checklist against stated gate dependencies and delay risk."
+description: "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use when a lead must inspect the ordering of a nonempty backlog or checklist against stated gate dependencies and delay risk."
 license: Apache-2.0
 metadata:
-  version: 0.1.2
+  version: 0.1.3
   requires: "jev core at .agents/skills/jev version >=0.1.1; python3"
   applies_to: [lead, cpo, pm, orchestrator]
   authority: "Project-approved installation and role grants; rankings remain advisory to the accountable human"
 ---
 
 # Jev backlog rank
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 Use when a lead, CPO, PM or orchestrator is ordering a backlog or checklist and wants a typed check of how each item's delay affects a gate or risk. Do **not** turn one bounded implementation choice into a backlog: use `jev-option-decision`. A worker return belongs to `jev-return-triage`; a draft handoff belongs to `jev-handoff-check`.
 

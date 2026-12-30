@@ -1,15 +1,17 @@
 ---
 name: jev-return-triage
-description: "Use when a worker return, handback or consult is GUARDED or unclear and its accountable lead must adjudicate it against the dispatched receipts; a routine return needs no check. Advisory only."
+description: "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use when a worker return, handback or consult is GUARDED or unclear and its accountable lead must adjudicate it against the dispatched receipts; a routine return needs no check. Advisory only."
 license: Apache-2.0
 metadata:
-  version: 0.1.2
+  version: 0.1.3
   requires: "jev core at .agents/skills/jev version >=0.1.1; python3"
   applies_to: [lead, cpo, pm, orchestrator]
   authority: "Project-approved installation and role grants; return rulings remain with the accountable human"
 ---
 
 # Jev return triage
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 **Optional and advisory** (the skill `kaidera-sdlc` wins). Use for a GUARDED or unclear return, handback or worker consult, after reading its dispatched scope and receipts. Do **not** use it to draft a new handoff (`jev-handoff-check`), order tasks (`jev-backlog-rank`) or choose between implementation alternatives (`jev-option-decision`). A routine return needs no check. It is never a gate, a worker self-grade or automatic acceptance.
 

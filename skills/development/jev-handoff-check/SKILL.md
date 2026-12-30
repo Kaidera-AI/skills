@@ -1,15 +1,17 @@
 ---
 name: jev-handoff-check
-description: "Use before an accountable lead sends a drafted worker handoff that is GUARDED or unclear; a routine handoff needs no check. Advisory: inspects its receipt contract, gate, exclusions and blocked protocol."
+description: "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use before an accountable lead sends a drafted worker handoff that is GUARDED or unclear; a routine handoff needs no check. Advisory: inspects its receipt contract, gate, exclusions and blocked protocol."
 license: Apache-2.0
 metadata:
-  version: 0.1.2
+  version: 0.1.3
   requires: "jev core at .agents/skills/jev version >=0.1.1; python3"
   applies_to: [lead, cpo, pm, orchestrator]
   authority: "Project-approved installation and role grants; dispatch remains with the accountable human"
 ---
 
 # Jev handoff check
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 **Optional and advisory** (the skill `kaidera-sdlc` wins). Use on a GUARDED or unclear **draft** handoff before its accountable lead sends it. A routine handoff needs no check, and this is never a gate. Do not grade a worker's arrived return here (`jev-return-triage`), sort a backlog (`jev-backlog-rank`) or settle an implementation choice (`jev-option-decision`). A typed check is evidence for the lead, not permission to dispatch.
 

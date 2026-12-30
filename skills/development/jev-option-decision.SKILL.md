@@ -1,7 +1,7 @@
 ---
 name: jev-option-decision
-version: 0.1.2
-description: "Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides."
+version: 0.1.3
+description: "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides."
 kaidera:
   category: development
   trust_tier: unvetted
@@ -19,7 +19,7 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev-option-decision
-    content_sha256: 753a9a7cf29f6a8fbc287f74fa08de7f9233fb937db5aee50a87c339aa89f009
+    content_sha256: df1fbe883af385aef81e0c846606942f176be00a2c9db4d18f23648176420489
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-29
@@ -40,6 +40,8 @@ safety_constraints:
 ---
 
 # Jev option decision
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 Use for one unresolved, bounded choice with 2–6 named alternatives and facts that could change the ruling. Do **not** use it to order a backlog (`jev-backlog-rank`), adjudicate a worker return (`jev-return-triage`) or check a draft handoff (`jev-handoff-check`). Do not repeat an unchanged choice to obtain a preferred score. The accountable person decides; Jev supplies advisory evidence only.
 
@@ -91,7 +93,7 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 
 | Relative file | SHA-256 |
 |---|---|
-| `CHANGELOG.md` | `1581e5c4954bfb169185c881f8c8f02106690b377327cefbfc0f3416cb22f61a` |
+| `CHANGELOG.md` | `ef03f4ce8586509c6755bf1844c79c62103271f17735da5208433a78c6cd3f5a` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
-| `NOTICE` | `d6b54287e0480f1fb9bf2709515b971b5f353d7f34c11fa38cea03a3d0bd54f8` |
-| `SKILL.md` | `6ee90876800355603b1207fd53d0762ce8d1ae7da56034f0e999f2212795816d` |
+| `NOTICE` | `d1b553087dc58dad641cd3cb1d132dcb61c9fc9e9e837af9d2b1ca556b0f6dd9` |
+| `SKILL.md` | `4a207ad7d0d1efc974f700e1339bf26d0d3d1dae18a37a34e231cf016b68cdb9` |

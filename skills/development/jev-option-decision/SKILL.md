@@ -1,15 +1,17 @@
 ---
 name: jev-option-decision
-description: "Use for a bounded, named implementation or architecture choice whose explicit evidence, priorities and requirements could change an accountable person's ruling."
+description: "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use for a bounded, named implementation or architecture choice whose explicit evidence, priorities and requirements could change an accountable person's ruling."
 license: Apache-2.0
 metadata:
-  version: 0.1.2
+  version: 0.1.3
   requires: "jev core at .agents/skills/jev version >=0.1.1; python3"
   applies_to: [lead, cpo, pm, orchestrator, developer]
   authority: "Project-approved installation and role grants; decisions remain with the accountable human"
 ---
 
 # Jev option decision
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 Use for one unresolved, bounded choice with 2–6 named alternatives and facts that could change the ruling. Do **not** use it to order a backlog (`jev-backlog-rank`), adjudicate a worker return (`jev-return-triage`) or check a draft handoff (`jev-handoff-check`). Do not repeat an unchanged choice to obtain a preferred score. The accountable person decides; Jev supplies advisory evidence only.
 

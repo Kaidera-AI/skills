@@ -1,5 +1,6 @@
 # Changelog
 
+- 1.1.3 (2026-12-30) - the first line says that the skill sends text to an outside service, and only with the own key; no change to the helper.
 - 1.1.2 (2026-12-30) - the helper masks the same ten key shapes as the skill `jev`, also at the start of a line, and a private key as a whole, not only its first line; the lines about an installer command that does nothing any more are gone; the usage text names each command correctly.
 - 1.1.1 (2026-12-29) - the helper reads a key only from the environment or the nearest ordinary `.env` of the working project, never from above the top of its Git repository and never from folders above the helper itself; the model is fixed to `jev-1.14.0` and `JEV_MODEL` is gone; a redirect ends the call, so the text and the key go to TypeSafe only.
 - 1.1.0 (2026-12-05) - optional and advisory under kaidera-sdlc: no check on routine work, only a GUARDED or unclear return or handoff; no helper or question change.

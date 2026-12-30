@@ -1,9 +1,9 @@
 ---
 name: jev
-description: "Reference for installation and configuration of the shared Jev core, its Python API and CLI, result statuses, project transfer policy, and skill-family index. Open for setup and troubleshooting, not as an automatic decision-moment trigger."
+description: "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Reference for installation and configuration of the shared Jev core, its Python API and CLI, result statuses, project transfer policy, and skill-family index. Open for setup and troubleshooting, not as an automatic decision-moment trigger."
 license: Apache-2.0
 metadata:
-  version: 0.1.2
+  version: 0.1.3
   authority: "Project-approved installation and role grants; typed judgments are advisory and never replace human gates"
   sources: "Gavel blob 40a69aabeb61cac84203539706f3ba62d86c306f; JEV_SOURCE.json"
   requires: "python3 (stdlib core; optional certifi CA bundle), TYPESAFE_API_KEY from the process environment for provider calls"
@@ -13,6 +13,8 @@ metadata:
 ---
 
 # Jev core — reference, not a moment router
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 Open this reference for configuration, troubleshooting and operator-approved installation. The four `jev-*` skills below own their invocation moments; this core does not automatically trigger alongside them. No wrapper contains another transport, sanitizer, policy reader, key lookup or question map.
 

@@ -1,7 +1,8 @@
 ---
 name: gavel
-version: 1.1.2
+version: 1.1.3
 description: |
+  Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing.
   Gavel - optional, advisory typed judgments for a project lead. Before you rule on a guarded
   or unclear worker's
   return, send a handoff, or order a backlog, ask a fixed set of narrow questions and get
@@ -30,7 +31,7 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/gavel
-    content_sha256: 1eff0101b777deb41a87ad11cef0244d31209ed0fe33e3811a98e5bf794a1119
+    content_sha256: 803040989980ae03e58abcf44a1db191002f03685f705df37f9447c9b549d0be
 
 author: Kaidera-AI
 license: Apache-2.0
@@ -56,6 +57,8 @@ safety_constraints:
 ---
 
 # Gavel - typed judgments for the lead
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 **Optional and advisory** (the skill `kaidera-sdlc` wins). Use it for a GUARDED return or handoff, or when you are unsure. It never passes a GUARDED step and is never a gate: FAST and BUILD work needs no Gavel call.
 

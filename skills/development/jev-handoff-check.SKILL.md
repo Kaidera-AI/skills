@@ -1,7 +1,7 @@
 ---
 name: jev-handoff-check
-version: 0.1.2
-description: "Optional check of a GUARDED or unclear worker handoff's receipt contract and blocked protocol before the accountable lead sends it; a routine handoff needs none."
+version: 0.1.3
+description: "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Optional check of a GUARDED or unclear worker handoff's receipt contract and blocked protocol before the accountable lead sends it; a routine handoff needs none."
 kaidera:
   category: development
   trust_tier: unvetted
@@ -19,7 +19,7 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev-handoff-check
-    content_sha256: a73c492a3195da14b2f79019c03642fb353abe9e398807b526e982b68fca3b51
+    content_sha256: 1ee31102fbf024d01489f7dd3caa4f5501ce7cd08f8dc97e690ea8fdd3d9437f
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
@@ -40,6 +40,8 @@ safety_constraints:
 ---
 
 # Jev handoff check
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 **Optional and advisory** (the skill `kaidera-sdlc` wins). Use on a GUARDED or unclear **draft** handoff before its accountable lead sends it. A routine handoff needs no check, and this is never a gate. Do not grade a worker's arrived return here (`jev-return-triage`), sort a backlog (`jev-backlog-rank`) or settle an implementation choice (`jev-option-decision`). A typed check is evidence for the lead, not permission to dispatch.
 
@@ -81,7 +83,7 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 
 | Relative file | SHA-256 |
 |---|---|
-| `CHANGELOG.md` | `4efdd0c47ef381dac5580863721089764836eb9bdd5b25a9b590e7c1723916b7` |
+| `CHANGELOG.md` | `27fbb34c0bd8768f359fefea1b19d348168b7d1e0025e425d6e8e2fff19611af` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
 | `NOTICE` | `d1b553087dc58dad641cd3cb1d132dcb61c9fc9e9e837af9d2b1ca556b0f6dd9` |
-| `SKILL.md` | `27bc8ac6721430bfa16df4e2b3a6dcecb71a3a6f75ea1b83c7bf3ec32bd91124` |
+| `SKILL.md` | `786c2396dadb24addc180ab51583224af38f0dae5c2da0b5e712deee71c3782e` |

@@ -1,7 +1,7 @@
 ---
 name: jev-backlog-rank
-version: 0.1.2
-description: "Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority."
+version: 0.1.3
+description: "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority."
 kaidera:
   category: development
   trust_tier: unvetted
@@ -19,7 +19,7 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev-backlog-rank
-    content_sha256: a19d7ad43a6004886d33862e605e733b7eabfed32a5b79cfe847b67991cde089
+    content_sha256: 21d4a53273b69baeb68743635c0385f12947b9c451f30b0af48a0eec248986e2
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
@@ -40,6 +40,8 @@ safety_constraints:
 ---
 
 # Jev backlog rank
+
+**This skill sends text outside.** Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Use it only when a person has switched it on.
 
 Use when a lead, CPO, PM or orchestrator is ordering a backlog or checklist and wants a typed check of how each item's delay affects a gate or risk. Do **not** turn one bounded implementation choice into a backlog: use `jev-option-decision`. A worker return belongs to `jev-return-triage`; a draft handoff belongs to `jev-handoff-check`.
 
@@ -81,7 +83,7 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 
 | Relative file | SHA-256 |
 |---|---|
-| `CHANGELOG.md` | `0d9ccc699c819e148c09e50285fcfb3afeb4aa60b92071c1824f3b7960b2c307` |
+| `CHANGELOG.md` | `dfd46f59441b79c3116773027d53612deffd820205d0be77ee54e868feb9d216` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
 | `NOTICE` | `d1b553087dc58dad641cd3cb1d132dcb61c9fc9e9e837af9d2b1ca556b0f6dd9` |
-| `SKILL.md` | `b3259d9b77dd7187833dc781a27208308d909fe26fb5a25615ee71ecbeeeff7d` |
+| `SKILL.md` | `cc1b40339e8646051703771afe290e4dcf7f472f4f71117cc35bef2e0c679c4a` |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 — says first that it sends text outside (2026-12-30)
+
+- The description and the first line name the outside service TypeSafe AI and the own key. No change to the tool.
+
 ## 0.1.2 — the fixed model is the default (2026-12-30)
 
 - Every call uses the fixed model `jev-1.14.0`; until now the calls used the moving name `jev-latest`. `--latest` asks for the moving name.

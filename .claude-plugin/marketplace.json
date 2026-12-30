@@ -387,8 +387,8 @@
     },
     {
       "name": "gavel",
-      "version": "1.1.2",
-      "description": "Gavel - optional, advisory typed judgments for a project lead. Before you rule on a guarded\nor unclear worker's\nreturn, send a handoff, or order a backlog, ask a fixed set of narrow questions and get\ntyped answers with probabilities: disposition, evidence quality, silent gaps, scope creep,\nirreversibility, next owner, urgency; whether a draft handoff carries a receipt contract;\nhow gate-blocking and risky each backlog item is. Powered by TypeSafe's System One model\n(Jev) through a bundled stdlib helper. Use when triaging a return, handback or consult;\nbefore sending a guarded or unclear handoff; when prioritising a checklist. Works in any project, any\nharness, any model. Judgments are inputs, never the decision.\n",
+      "version": "1.1.3",
+      "description": "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing.\nGavel - optional, advisory typed judgments for a project lead. Before you rule on a guarded\nor unclear worker's\nreturn, send a handoff, or order a backlog, ask a fixed set of narrow questions and get\ntyped answers with probabilities: disposition, evidence quality, silent gaps, scope creep,\nirreversibility, next owner, urgency; whether a draft handoff carries a receipt contract;\nhow gate-blocking and risky each backlog item is. Powered by TypeSafe's System One model\n(Jev) through a bundled stdlib helper. Use when triaging a return, handback or consult;\nbefore sending a guarded or unclear handoff; when prioritising a checklist. Works in any project, any\nharness, any model. Judgments are inputs, never the decision.\n",
       "category": "development",
       "trust_tier": "unvetted",
       "risk_level": "medium",
@@ -433,7 +433,7 @@
         "typesafe",
         "system-one"
       ],
-      "content_hash": "c99a686b72c40f03819f213d1581ace34fa290c70188917592a1d1c607767b54",
+      "content_hash": "e168ea4ad5aa402531117e51b315d4651dc3e6c5f4469e2f3d37991f847fc87f",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
@@ -563,8 +563,8 @@
     },
     {
       "name": "jev-backlog-rank",
-      "version": "0.1.2",
-      "description": "Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority.",
+      "version": "0.1.3",
+      "description": "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority.",
       "category": "development",
       "trust_tier": "unvetted",
       "risk_level": "medium",
@@ -598,7 +598,7 @@
         "backlog",
         "prioritisation"
       ],
-      "content_hash": "40f44bf695cae4a43e21e2ec697b496ceaea1371b4b5f022c0061b3d9eb421d3",
+      "content_hash": "4ecb0fac598e4c6e6cc9da6f85c72121335dc9da14bc8906925e9de78ee64cc6",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
@@ -609,8 +609,8 @@
     },
     {
       "name": "jev-handoff-check",
-      "version": "0.1.2",
-      "description": "Optional check of a GUARDED or unclear worker handoff's receipt contract and blocked protocol before the accountable lead sends it; a routine handoff needs none.",
+      "version": "0.1.3",
+      "description": "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Optional check of a GUARDED or unclear worker handoff's receipt contract and blocked protocol before the accountable lead sends it; a routine handoff needs none.",
       "category": "development",
       "trust_tier": "unvetted",
       "risk_level": "medium",
@@ -644,7 +644,7 @@
         "handoff",
         "receipts"
       ],
-      "content_hash": "323f742274dedb8781dc46495929775c4312a48a72cad75e81ad112889726267",
+      "content_hash": "6db2654504081c29953a587002577c70fe1ec638e3408f9bd523b3a718a4ef21",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
@@ -655,8 +655,8 @@
     },
     {
       "name": "jev-option-decision",
-      "version": "0.1.2",
-      "description": "Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides.",
+      "version": "0.1.3",
+      "description": "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides.",
       "category": "development",
       "trust_tier": "unvetted",
       "risk_level": "medium",
@@ -690,7 +690,7 @@
         "architecture",
         "decision-support"
       ],
-      "content_hash": "367e8edce6932001be8d4886120ad687ab6eb6bd0a23064476c33451b2251023",
+      "content_hash": "cb1ddc8d7e34fc1e326a08766edca239cbd3b700fa437aa6b9114bef6a1ded44",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
@@ -701,8 +701,8 @@
     },
     {
       "name": "jev-return-triage",
-      "version": "0.1.2",
-      "description": "Optional, advisory receipt-based triage of a GUARDED or unclear worker return, handback or consult by its accountable lead; a routine return needs none.",
+      "version": "0.1.3",
+      "description": "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Optional, advisory receipt-based triage of a GUARDED or unclear worker return, handback or consult by its accountable lead; a routine return needs none.",
       "category": "development",
       "trust_tier": "unvetted",
       "risk_level": "medium",
@@ -736,7 +736,7 @@
         "return",
         "triage"
       ],
-      "content_hash": "8ce58c7165aadc4c49423bfab4f6681b97941b8d58227543712d165a005a3ce5",
+      "content_hash": "0384fcaff9c7fd850c8abb4b40e2e650846454bd742521d6698e5660d144d3f8",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
@@ -747,8 +747,8 @@
     },
     {
       "name": "jev",
-      "version": "0.1.2",
-      "description": "Reference for the shared Jev core, project-owned transfer policy, CLI, result statuses and four separate decision-moment wrappers; not an automatic moment router.",
+      "version": "0.1.3",
+      "description": "Sends the text you give it to TypeSafe AI, a service outside your company, and only with your own key; without a key it sends nothing. Reference for the shared Jev core, project-owned transfer policy, CLI, result statuses and four separate decision-moment wrappers; not an automatic moment router.",
       "category": "development",
       "trust_tier": "unvetted",
       "risk_level": "medium",
@@ -784,7 +784,7 @@
         "system-one",
         "decision-support"
       ],
-      "content_hash": "ded7246f853096c5b581f5928126139924160d3db211327cf2cf935b7fb7f726",
+      "content_hash": "0da4a684c21788a1f00d6fb81ef8f32b899083fa0527efb2387ef2dfdc0afa87",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
