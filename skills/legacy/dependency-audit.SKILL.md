@@ -35,6 +35,8 @@ safety_constraints:
 
 # Dependency Audit Workflow
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## When to Run
 
 - Before every PR merge to `develop`

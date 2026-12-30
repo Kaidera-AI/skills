@@ -29,6 +29,8 @@ safety_constraints:
 
 # Agent Platform Context
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## Core Components
 
 | Component | File | Purpose |

@@ -38,6 +38,8 @@ safety_constraints:
 
 # Deploy to Dev
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 Deploy via GitOps. Push to sprint branch triggers everything automatically.
 
 ## Pre-Conditions

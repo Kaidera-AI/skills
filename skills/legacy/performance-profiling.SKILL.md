@@ -36,6 +36,8 @@ safety_constraints:
 
 # Performance Profiling Workflow
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## Step 1 — Identify the Bottleneck First
 
 Before profiling: establish a baseline measurement. Never optimise without data.

@@ -28,6 +28,8 @@ safety_constraints:
 
 # Database Migration Patterns
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## File Naming Convention
 
 ```

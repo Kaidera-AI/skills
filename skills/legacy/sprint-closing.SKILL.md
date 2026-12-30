@@ -37,6 +37,8 @@ safety_constraints:
 
 # Sprint Closing
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 Mandatory 6-phase process. Phases 1–5 are ALL local. Nothing is committed
 until the release authority gives explicit approval.
 

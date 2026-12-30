@@ -78,18 +78,20 @@ function renameStatus(entry, present) {
   return 'accepted, not yet applied'
 }
 
-// Measures rather than asserts: the paragraph says that every legacy skill calls itself legacy, so
-// each description is read on every render, and one that does not say it stops the render.
+// Measures rather than asserts: the paragraph says that every legacy skill calls itself legacy, in its
+// description and right under its title, so both are read on every render, and one that does not say
+// it stops the render.
 function legacyEvidence(skills) {
   const legacy = skills.filter(skill => skill.category === 'legacy')
   const exceptions = []
   for (const skill of legacy) {
     const file = path.join(root, skill.file)
     const text = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''
-    if (!/^  Legacy, not current\. /m.test(text)) exceptions.push(skill.name)
+    if (!/^  Legacy, not current\. /m.test(text)
+      || !/^# .+\n\n> Legacy, not current\. /m.test(text)) exceptions.push(skill.name)
   }
   if (exceptions.length > 0) {
-    throw new Error(`legacy skills whose description does not begin with "Legacy, not current.": ${exceptions.join(', ')}`)
+    throw new Error(`legacy skills that do not say "Legacy, not current." in the description and right under the title: ${exceptions.join(', ')}`)
   }
   return { total: legacy.length }
 }
@@ -174,7 +176,7 @@ function render() {
   if (hasLegacyCategory) {
     const ev = legacyEvidence(skills)
     w(`Legacy entries: **${ev.total}** of ${skills.length} are filed under \`legacy/\`. `
-      + 'They describe an earlier platform, and each description begins with "Legacy, not current."')
+      + 'They describe an earlier platform, and each says "Legacy, not current." in its description and under its title.')
     w('')
     w(`None of the ${ev.total} declares any capability, yet several bodies describe installs,`)
     w('live production diagnostics, database and cluster access, Git mutation or deployment.')

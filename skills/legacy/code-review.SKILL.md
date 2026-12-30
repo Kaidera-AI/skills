@@ -31,6 +31,8 @@ safety_constraints:
 
 # Code Review
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 Two-stage review gate. Stage 2 cannot begin until Stage 1 passes.
 
 Use this only for an explicitly requested lightweight spec-first checklist.

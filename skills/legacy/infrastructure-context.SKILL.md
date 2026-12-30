@@ -37,6 +37,8 @@ safety_constraints:
 
 # Infrastructure Context
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## Platform Architecture
 
 ```

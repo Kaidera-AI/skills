@@ -35,6 +35,8 @@ safety_constraints:
 
 # Kubernetes Deployment Patterns
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## GitOps Flow (ArgoCD)
 
 ```

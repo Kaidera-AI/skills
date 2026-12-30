@@ -29,9 +29,11 @@ safety_constraints:
 
 # Security Context
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## The Lethal Trifecta
 
-Kaidera agents operate in a uniquely high-risk context because ALL THREE of these conditions are simultaneously true:
+Agents of the earlier platform operated in a high-risk context, because all three of these conditions were true at once:
 
 1. **Private org data access** — agents query databases containing confidential company data
 2. **Untrusted skill content** — skills are third-party authored and injected into the system prompt

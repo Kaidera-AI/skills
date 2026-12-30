@@ -28,6 +28,8 @@ safety_constraints:
 
 # API Testing Patterns
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## Test File Organisation
 
 ```

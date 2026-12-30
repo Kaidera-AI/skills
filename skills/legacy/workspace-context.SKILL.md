@@ -36,11 +36,12 @@ safety_constraints:
 
 # Kaidera Workspace Context
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## Project Identity
 
 **Project:** Kaidera (AI-Native Software Development Orchestration Platform)
 **Tagline:** "The Machine That Builds Machines"
-**Domain:** kaidera.ai
 **CTO/Chief Architect:** (name redacted)
 **CPO:** (name redacted)
 
@@ -88,15 +89,8 @@ Platform/
 | Provider = Kaidera platform | — |
 | Company Admin = customer's admin | — |
 | Provider Admin = Kaidera staff admin | — |
-| Starter / Pro / Enterprise | basic, premium, free |
 | USD / $ | £, €, GBP |
 | Kaidera Skills Marketplace | ClawHub, OpenClaw, OpenHub |
-
-## Plan Tiers
-
-- **Starter** $149/mo — entry tier
-- **Pro** $269/mo — mid tier
-- **Enterprise** — Contact Us
 
 ## Development Principles
 

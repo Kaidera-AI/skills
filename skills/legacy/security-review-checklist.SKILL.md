@@ -30,7 +30,9 @@ safety_constraints:
 
 # Security Review Checklist
 
-Use this as supporting context for an explicitly requested Kaidera security
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
+Use this as supporting context for an explicitly requested legacy security
 review. For a workspace, commit, range, or PR diff, `open-code-review` owns the
 target receipt, evidence, refutation, and verdict. Checklist matches are not
 findings until verified against the frozen change.
@@ -90,7 +92,7 @@ findings until verified against the frozen change.
 - [ ] No user-controlled URLs passed to `httpx.get()` without validation
 - [ ] Internal metadata endpoints (169.254.169.254) blocked at NetworkPolicy level
 
-## Kaidera-Specific Checks
+## Checks Specific to the Earlier Platform
 
 ### Skill Security
 - [ ] New skill endpoints validate `trust_tier` before injection

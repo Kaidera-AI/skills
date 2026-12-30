@@ -36,6 +36,8 @@ safety_constraints:
 
 # Incident Response Runbook
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## Severity Classification
 
 | Level | Criteria | Response Time | Owner |

@@ -36,6 +36,8 @@ safety_constraints:
 
 # Sprint Context
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## 3-File Pattern
 
 Every sprint uses exactly 3 working files:

@@ -43,7 +43,7 @@ the manifest wins and this file is stale — fix it in the same commit.
 | Manual-only | 16 |
 | Rework before use | 10 |
 
-Legacy entries: **21** of 64 are filed under `legacy/`. They describe an earlier platform, and each description begins with "Legacy, not current."
+Legacy entries: **21** of 64 are filed under `legacy/`. They describe an earlier platform, and each says "Legacy, not current." in its description and under its title.
 
 None of the 21 declares any capability, yet several bodies describe installs,
 live production diagnostics, database and cluster access, Git mutation or deployment.

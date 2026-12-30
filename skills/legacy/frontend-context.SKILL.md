@@ -36,6 +36,8 @@ safety_constraints:
 
 # Frontend Context
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## App Structure
 
 ```

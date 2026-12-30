@@ -34,6 +34,8 @@ safety_constraints:
 
 # Git Workflow
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 ## Branch Strategy
 
 ```

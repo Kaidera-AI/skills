@@ -29,6 +29,8 @@ safety_constraints:
 
 # TDD Workflow
 
+> Legacy, not current. This describes an earlier platform, not the Kaidera of today.
+
 Write failing tests first, then implement code to make them pass, then refactor.
 Never claim "done" without verification evidence.
 
