@@ -203,7 +203,7 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | DevOps | `cloud-agnostic-policy` | `1.0.0` | Reviews infrastructure choices for portability and prevents an architecture | Manual-only | low / file read |
 | DevOps | `deploy-gate` | `2.0.0` | Check authorisation, recovery, and evidence for a GUARDED release or deployment | Manual-only | medium / file read |
 | DevOps | `infra-naming-gate` | `1.1.0` | A reusable lowercase, hyphen-separated naming rule for infrastructure | Manual-only | low / file read |
-| Documentation | `clear-english` | `1.0.0` | Write or check technical English that someone acts on or relies on | Reference-only | low / none |
+| Documentation | `clear-english` | `1.1.0` | Write or check technical English that someone acts on or relies on | Reference-only | low / none |
 | Documentation | `human-voice` | `1.0.3` | Rewrite, audit, or draft public-facing prose so it uses checkable specifics | Reference-only | low / none |
 | Legacy | `agent-platform-context` | `1.0.2` | Legacy agent executor, team, mailbox, Redis memory, and lifecycle reference | Reference-only, legacy | low / none |
 | Legacy | `api-design` | `1.0.2` | Legacy FastAPI URL, schema, auth, error, pagination, and OpenAPI patterns | Reference-only, legacy | low / none |
@@ -791,7 +791,7 @@ first. The deployment runbooks and patterns of the earlier platform are filed un
 Writing and documentation guidance. Reference-only unless a manifest says otherwise.
 ### `clear-english`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"clear-english","path":"skills/documentation/clear-english.SKILL.md","posture":"reference-only","review_fingerprint":"7da010f535ffe773aa881364785c58250e15aceb5594ee50c99f6eacccde674e","risk_level":"low","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"clear-english","path":"skills/documentation/clear-english.SKILL.md","posture":"reference-only","review_fingerprint":"e3c37f68fd2902b26058ca521963364a4380f062016c1dc643c4b8f83c4c0b8c","risk_level":"low","trust_tier":"unvetted","version":"1.1.0"} -->
 
 - **Manifest:** [clear-english.SKILL.md](../skills/documentation/clear-english.SKILL.md)
 - **Function:** Rules and text types for technical English: orders, questions, handovers, reports, decisions, warnings, steps, product messages and release notes.

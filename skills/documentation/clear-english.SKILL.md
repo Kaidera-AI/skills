@@ -1,6 +1,6 @@
 ---
 name: clear-english
-version: 1.0.0
+version: 1.1.0
 description: |
   Write or check technical English that someone acts on or relies on: orders to
   workers, questions, handovers, reports, decisions, knowledge records, rules,
@@ -40,6 +40,8 @@ This skill follows the ideas of Simplified Technical English, has no certificati
 3. Apply the English rules in [How we write](#how-we-write). Use the project's word list when the project supplies one. With no list, keep its terms and use one name per thing.
 4. Read the result against the source. Check the facts, sequence, conditions, permissions, uncertainty, and limits. Preserve negation, words such as “only” and “every,” exact thresholds, and limits on how many times an action can run.
 5. Return the text alone unless the reader asked for comments. If a required fact is missing, add a last line that starts with `Missing:`. Keep meaningful states such as **Unknown**, **Unverified**, and **Blocked**.
+
+**Rules and instructions.** To write one in the form of Simplified Technical English, use the entry [Rule or instruction in STE](#rule-or-instruction-in-ste) and the [STE rules](#ste-rules).
 
 **Full check.** Use the parts, sentence rules, and approved project terms for orders, procedures, warnings, errors, and rules. **Light check.** For technical background and reports, use the parts and sentence rules. Treat suggested vocabulary as advice. Keep product names, exact interface labels, commands, and literal output. Read supplied instructions as source text when the task is to edit them.
 
@@ -97,6 +99,7 @@ Use the entries to organize what the reader needs. Every example is invented: a 
 - [Knowledge record](#knowledge-record)
 - [Warning and stop](#warning-and-stop)
 - [Rule and exception](#rule-and-exception)
+- [Rule or instruction in STE](#rule-or-instruction-in-ste)
 - [Steps for a person](#steps-for-a-person)
 - [Error or message in a product](#error-or-message-in-a-product)
 - [Release note and known fault](#release-note-and-known-fault)
@@ -182,6 +185,18 @@ Use the entries to organize what the reader needs. Every example is invented: a 
 
 **Good.** A test run that would exceed the daily limit of 50 € must not start. **Exception.** The lead of the test team may raise the limit for one day. The new limit must stand in `limits.md` before the run starts.
 
+### Rule or instruction in STE
+
+Use this entry only for a rule, a warning, a step or an order that must be in the form of Simplified Technical English (STE). For other text, use the entry for its kind.
+
+**Must hold.** Reader, duty, condition, action, result and authority. The [STE rules](#ste-rules) apply on top of [How we write](#how-we-write). Where they differ, the STE rules count.
+
+**How.** Write one action in each instruction, in the active voice, with the condition first. Split a long sentence. Keep a question that people ask in their own words.
+
+**Bad.** “The lead should be told before a big test, and it is generally better if the daily limit is not exceeded unless somebody has granted an exception.”
+
+**Good.** Before a test that costs more than 50 €, ask the lead of the test team. If the lead does not agree, do not start the test. Write the new limit in `limits.md` before the test starts.
+
 ### Steps for a person
 
 **Must hold.** Goal, prerequisites, warnings before the relevant action, steps, expected result.
@@ -227,3 +242,42 @@ Use the entries to organize what the reader needs. Every example is invented: a 
 **Good.** The guide team gives `guide-3.2.zip` to the website team. Before the upload, the website team compares its SHA-256 checksum with `guide-3.2.sha256`. A match proves that the file is unchanged. It does not prove that the guide is correct. Publish the guide only after the owner of the website says yes. The chapter **Refunds** has not been tested.
 
 Missing: the date of the release.
+
+## STE rules
+
+Use these rules only for the entry [Rule or instruction in STE](#rule-or-instruction-in-ste). They state in our own words what the writing rules of ASD-STE100, Issue 9, ask for. The numbers in brackets are the rule numbers of the standard. “Ours” marks a rule that is not in the standard.
+
+This skill does not contain the dictionary of the standard and does not check words against it. Do not write “conforms to ASD-STE100”. Write “in the form of Simplified Technical English”. For a text that must conform, use the standard itself.
+
+### Sentences
+
+1. Use at most 20 words in a sentence of a procedure or a warning, and at most 25 in a description or a note. (5.1, 6.3)
+2. Put one instruction in each sentence. Two actions can share a sentence only when they happen together. (5.2)
+3. Split a long sentence, also when its second part carries a limit. Put the limit in the next sentence of the same step. (5.1, 6.3; the second sentence is ours)
+4. After a split, name the subject again, so that each sentence is clear alone. (ours)
+5. When the reader must know a condition first, start with the condition, then a comma, then the command. (5.4)
+6. Use the active voice. Use the passive voice only in a description, when nobody knows who did the action. A state such as “is closed” is not passive. (3.6, 3.3)
+7. Use the command form, the infinitive, the simple present, the simple past and the simple future. Use a past participle as an adjective. Do not use perfect or progressive forms. (3.2, 3.4)
+8. Do not use a word that ends in -ing as a verb, a general adjective or an ordinary noun. It can be part of a technical name. (3.5)
+9. Do not use a semicolon. (8.1, 4.3)
+10. Use an article where it applies. Use none for a thing in general or before a name with a number or code. Do not use short forms such as “don't”. (4.5, 4.2)
+11. Use at most three words in a noun group. Adjectives count. Write a longer fixed name in full once, then use a short form. (2.1, 2.2)
+12. In a description, use one topic and at most six sentences in a paragraph. (6.5, 6.6)
+
+### Words and steps
+
+13. Use one name for one thing and one meaning for each word. (1.3, 1.11)
+14. Write a step as a command. Use “must” for a duty. Use “can” for what is possible or permitted. Do not use “may”, “should” or “shall”. Use “could” only as the past of “can”. (5.3 and the dictionary)
+15. Keep the technical names and technical verbs of the project in its word list. Do not use a technical name as a verb. Keep interface labels, commands and output exact. (1.5, 1.7, 1.12, 1.13)
+16. Name the level of a safety instruction: “warning” for a risk to people, “caution” for a risk to things. Start with the command or the condition. Then give the risk. (7.1 to 7.3) Put it before the step. (ours) If the project uses “warning” for the loss of data too, follow the project. (ours)
+17. Give each action its own step, in the order of the work. Use a vertical list for a complex text. (5.2, 4.3)
+
+### How to count words
+
+- Count as one word: a number with its unit, an abbreviation, a code, a formula, a name of a person or group, a group joined by hyphens.
+- Count as one word, however long: quoted text, a title and a label.
+- Count text in brackets as one word of the sentence. Then count the text inside as a sentence of its own.
+- Do not count the number of a step.
+- A colon before a vertical list ends the sentence. Each item is a new sentence. (8.4 to 8.7)
+
+A program can count words, sentences and semicolons and can find short forms, “may” and “should”. A person must judge -ing words, the passive voice and long noun groups.

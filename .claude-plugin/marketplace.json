@@ -1433,7 +1433,7 @@
     },
     {
       "name": "clear-english",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Write or check technical English that someone acts on or relies on: orders to\nworkers, questions, handovers, reports, decisions, knowledge records, rules,\nwarnings, steps, product messages and release notes. Do not use it for\nmarketing, personal messages or quoted words.\n",
       "category": "documentation",
       "trust_tier": "unvetted",
@@ -1459,7 +1459,7 @@
         "documentation",
         "plain-language"
       ],
-      "content_hash": "84c54cbc1f713a8b620904e34d26ea9ed447baac33b74c8565788d144e027d30",
+      "content_hash": "f1f34fc64873b8fec03c105971c36be45c4bc3f2258f8d6dd28aace739db28ae",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
