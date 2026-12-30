@@ -3,8 +3,8 @@ name: investor-lead-gen
 description: Find investors for an early-stage round, write to each person one to one, follow up once, hand replies to the people who take the meetings, and keep a reusable investor database and learning log. Use for investor lead generation and cold investor outreach by any company or brand; customer prospecting belongs to a customer lead-generation skill.
 license: Apache-2.0
 metadata:
-  version: 1.6.1
-  updated: 2026-11-30
+  version: 1.6.2
+  updated: 2026-12-30
   source: Kaidera-AI/skills
   posture: unvetted-source-candidate
 ---
@@ -38,4 +38,4 @@ Count by fund, because the fund is what answers: people and funds written to, fu
 
 ## What never leaves the instance
 
-Investor names, addresses, notes, message references, round terms and the owners' words stay in the instance's own storage. The generic edition of this skill carries methods and anonymised lessons only; see the publishing check in [weekly refresh](references/weekly-refresh.md).
+Investor names, addresses, notes, message references, round terms and the owners' words stay in the instance's own storage. The generic edition of this skill carries methods and general lessons only; see the publishing check in [weekly refresh](references/weekly-refresh.md).

@@ -64,7 +64,7 @@ const manifest = {
   },
   author: 'Kaidera-AI', license: config.license, updated,
   tags: ['sales', 'marketing', 'fundraising', 'investors', 'lead-generation', 'outreach', 'crm', 'learning-loop'],
-  attribution_notes: 'Independently authored from a live pre-seed raise run by an AI marketing agent with human owners. Lessons are anonymised; no investor, person, address or round term is included.',
+  attribution_notes: 'Independently authored for investor outreach by an AI marketing agent with human owners. Lessons are general; no investor, person, address or round term is included.',
   parameters: {
     instance: {
       type: 'object',

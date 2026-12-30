@@ -4,6 +4,8 @@ Before/after rewrites for the `human-voice` skill. Each example gives the origin
 
 Read these alongside `SKILL.md`. The steps there tell you what to do; these show what it looks like when it is done.
 
+Every person, company, customer, story and figure in these examples is invented, including revenue and hiring figures. In your own copy, use only real facts you can check.
+
 ---
 
 ## 1. Company announcement post
@@ -36,9 +38,9 @@ Read these alongside `SKILL.md`. The steps there tell you what to do; these show
 
 > Agents forget everything between sessions. Ours don't, as of this morning.
 >
-> The problem was mundane and expensive. One customer's engineers re-explained the same service architecture 40 times a week, because every session started cold. Nobody logged it as a cost. It just showed up as slow.
+> The problem was mundane and expensive. Engineers at Examplia Ferries re-explained the same service architecture 25 times a week, because every session started cold. Nobody logged it as a cost. It just showed up as slow.
 >
-> The memory layer stores what each agent decided and why, and hands it to the next one. It survives restarts. It's scoped per tenant, so one customer's context never reaches another's, that was the part that took four months, not the storage.
+> The memory layer stores what each agent decided and why, and hands it to the next one. It survives restarts. It's scoped per tenant, so one customer's context never reaches another's, that was the part that took ten weeks, not the storage.
 >
 > It's live for existing customers today. Two known gaps: no cross-region replication yet, and the retention policy is still a single global setting rather than per-project. Both are on the list for Q4.
 
@@ -76,7 +78,7 @@ Word count fell by a third. Every paragraph now contains something a reader coul
 >
 > You said on the Infra Weekly panel in June that your team spent most of Q1 building an audit trail for your internal agents rather than shipping features. That's the exact problem we built for.
 >
-> We give you a per-tenant audit log and a memory layer out of the box, so agent decisions are traceable without your team writing the plumbing. A logistics firm of roughly your size cut that build from two quarters to three weeks.
+> We give you a per-tenant audit log and a memory layer out of the box, so agent decisions are traceable without your team writing the plumbing. Examplia Parcels, a firm of roughly your size, cut that build from five months to one.
 >
 > I don't know whether your constraint is the audit trail or the approval process behind it. If it's the second, we're probably not much help.
 >
@@ -88,26 +90,28 @@ The rewrite works because of one researched fact in the first line. Without a re
 
 ## 3. Executive bio
 
+"Example Person" and everything said about her are invented.
+
 ### Before
 
-> Amad Malik is a visionary technology leader and recognised thought leader in enterprise AI. With a distinguished career spanning aerospace and digital transformation, he has consistently demonstrated a commitment to innovation and excellence.
+> Example Person is a visionary culinary leader and recognised thought leader in artisan baking. With a distinguished career spanning bread and pastry, she has consistently demonstrated a commitment to innovation and excellence.
 >
-> As a pivotal figure in the industry, Amad has been featured in numerous publications and maintains an active presence across the technology community, underscoring his influence in the evolving AI landscape.
+> As a pivotal figure in the industry, Example has been featured in numerous publications and maintains an active presence across the food community, underscoring her influence in the evolving baking landscape.
 
 ### What is wrong
 
 - *thought leader*, *visionary*, *distinguished*, *pivotal*, buzzspeak and puffery.
 - *"featured in numerous publications"*, *"maintains an active presence"*, the credibility-padding family, almost word-for-word from the documented list.
-- *"underscoring his influence"*, participial significance tail.
+- *"underscoring her influence"*, participial significance tail.
 - The subject becomes less specific as the praise increases. There is no company, no role, no date, no artefact.
 
 ### After
 
-> Amad Malik runs aerospace technology at Atos and is building Kaidera, an agent platform for enterprises. He is a pilot, which is why half his engineering analogies are about certification evidence and the other half about what happens when a checklist gets skipped.
+> Example Person runs the night shift at Examplia Bakery in Norway and teaches a Saturday class on rye bread. She is a bell-ringer, which is why half her advice about ovens is about keeping time and the other half about what happens when one person misses a turn.
 >
-> He started Kaidera after watching a client's AI programme stall for four months on a governance question nobody could answer.
+> She started the class after a neighbour threw away nine loaves in a row and could not say what had gone wrong.
 
-Note the third human signal from step 10 in play: a definite claim ("runs aerospace technology at Atos") instead of a hedge, and a detail ("he is a pilot") that a machine would not have volunteered because it does not obviously serve the argument.
+Note the third human signal from step 10 in play: a definite claim ("runs the night shift at Examplia Bakery") instead of a hedge, and a detail ("she is a bell-ringer") that a machine would not have volunteered because it does not obviously serve the argument.
 
 ---
 
@@ -128,11 +132,13 @@ Note the third human signal from step 10 in play: a definite claim ("runs aerosp
 
 ### After
 
-> Q3: revenue £312k, up from £198k. Two new logos, both mid-market logistics, both sourced from the same conference.
+> Q3: revenue £140k, up from £100k. Two new logos, both garden-centre chains, both sourced from the same trade fair.
 >
-> We missed the hiring plan. We wanted three engineers and hired one, because we were slow to make offers and lost two candidates to counter-offers. That's on me, and it pushed the audit-trail feature from September to November.
+> We missed the hiring plan. We wanted five engineers and hired two, because we were slow to make offers and lost three candidates to counter-offers. That's on me, and it pushed the stock-count feature from August to October.
 >
-> The thing I'm least sure about: whether logistics is a real wedge or two coincidences. I'll know by the end of Q4, when the next four deals close or don't.
+> The thing I'm least sure about: whether garden centres are a real wedge or two coincidences. I'll know by the end of Q4, when the next three deals close or don't.
+
+(The figures for revenue and hiring are invented.)
 
 Admitting the miss and naming the uncertainty are both human signals from step 10, and both make the confident parts more credible rather than less.
 
@@ -172,7 +178,7 @@ One bold-free block, sentence-case heading, and a specific claim about setup tim
 
 ### Before
 
-> The client, a leading player in the logistics sector, faced significant challenges in scaling their AI operations. Through our comprehensive engagement, we were able to deliver a robust solution that not only addressed their immediate needs but also positioned them for long-term success, underscoring the transformative potential of well-governed AI.
+> The client, a leading player in the ceramics sector, faced significant challenges in scaling their AI operations. Through our comprehensive engagement, we were able to deliver a robust solution that not only addressed their immediate needs but also positioned them for long-term success, underscoring the transformative potential of well-governed AI.
 
 ### What is wrong
 
@@ -183,9 +189,9 @@ One bold-free block, sentence-case heading, and a specific claim about setup tim
 
 ### After
 
-> A freight forwarder with 400 staff had eleven agent prototypes and none in production, because their risk committee would not sign off without a per-decision audit trail.
+> Examplia Tiles, a manufacturer with 250 staff, had seven agent prototypes and none in production, because their risk committee would not sign off without a per-decision audit trail.
 >
-> We gave them one. Nine of the eleven prototypes went live over six weeks. The other two were quietly dropped, which the client says was the more useful outcome.
+> We gave them one. Five of the seven prototypes went live over two months. The other two were quietly dropped, which the client says was the more useful outcome.
 
 The dropped prototypes are the part a generated version would never include, and they are the part that makes the rest believable.
 
@@ -224,23 +230,23 @@ Prose instead of decorated bullets, and the last clause does the work that "Insi
 
 The skill's step 11 is the part most often skipped. Here is the same factual content written in two different real voices, to show that de-slopping alone does not produce a voice, it only clears the ground for one.
 
-**The facts:** the company shipped per-tenant memory isolation; it took four months; the delay was caused by a compliance review, not engineering; two customers were waiting.
+**The facts:** the company shipped per-tenant memory isolation; it took five months; the delay was caused by a compliance review, not engineering; two customers were waiting.
 
 ### Neutral (de-slopped, but voiceless)
 
-> Per-tenant memory isolation shipped this week. It took four months. Most of that was a compliance review rather than engineering work. Two customers were waiting for it.
+> Per-tenant memory isolation shipped this week. It took five months. Most of that was a compliance review rather than engineering work. Two customers were waiting for it.
 
 Correct, clean, and could have been written by anyone. This is the trap: it passes every check in step 12 and still has nobody behind it.
 
 ### Voice A, builder thinking out loud
 
-Fingerprint: first person, short punch then expansion, one-word sentences, aviation metaphors, admits errors, never uses *we* for corporate cover.
+Fingerprint: first person, short punch then expansion, one-word sentences, bridge-building metaphors, admits errors, never uses *we* for corporate cover.
 
 > Per-tenant memory isolation is live.
 >
-> Four months. For a feature I originally scoped at three weeks.
+> Five months. For a feature I originally scoped at four weeks.
 >
-> The engineering was the easy part, the isolation model was done by week three. The rest was a compliance review, and I resented every day of it until I read their findings. They were right about two of the four objections. In aviation you don't get to argue with the certification body about whether the evidence is convenient.
+> The engineering was the easy part, the isolation model was done by week four. The rest was a compliance review, and I resented every day of it until I read their findings. They were right about three of the five objections. When you build a bridge you don't get to argue with the inspector about whether the load test is convenient.
 >
 > Two customers waited the whole time. Neither complained, which worries me more than if they had.
 
@@ -250,9 +256,9 @@ Fingerprint: warm, second person, short paragraphs, names people, ends on an off
 
 > Good news, the per-tenant isolation work is finally finished.
 >
-> Frankly it took longer than any of us wanted. Four months, most of it with the compliance people rather than the engineers. Not glamorous, but it's the bit your risk team will ask about first.
+> Frankly it took longer than any of us wanted. Five months, most of it with the compliance people rather than the engineers. Not glamorous, but it's the bit your risk team will ask about first.
 >
-> Marco and Priya have both been waiting patiently for this, and I owe them a call today. If you'd like the same walkthrough, say the word and I'll put half an hour in the diary this week.
+> Tobias and Wilhelmina have both been waiting patiently for this, and I owe them a call today. If you'd like the same walkthrough, say the word and I'll put half an hour in the diary this week.
 
 Same four facts. Neither version contains a single item from the overuse list. The difference between them is entirely the fingerprint, rhythm, person, what each writer chooses to admit, and what each one thinks the reader cares about.
 

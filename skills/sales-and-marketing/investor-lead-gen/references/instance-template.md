@@ -5,13 +5,13 @@ Copy this into the company's own workspace and fill it in. The skill reads it be
 ```yaml
 company:
   legal_entity: ""            # name, number, registered office for the footer
-  based_in: ""                # the line email 1 states, for example "a London-based company"
+  based_in: ""                # the line email 1 states, for example "a company based in <city>"
   products: []                # full names; never only an acronym
 round:
   instrument: ""              # pre-seed, seed
   range: ""                   # the published range
   ceiling: ""                 # a figure above this needs the founder
-  figure_tiers: []            # for example [250000, 750000, 2000000]
+  figure_tiers: []            # invented example: [100000, 200000, 300000]
   base_currency: ""
   currency_by_region: {}      # for example {Europe: EUR, default: USD}
   fx_reference: ""            # named reference rate used on research dates

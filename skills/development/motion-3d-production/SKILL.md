@@ -3,15 +3,15 @@ name: motion-3d-production
 description: "Plan, build and inspect deterministic motion graphics, 3D renders and product explainers using the project-selected local stack. Use for animation, Blender/3D scene production, reusable motion assets or video QA; retain an existing Remotion or HyperFrames project."
 license: CC-BY-4.0
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   risk_level: "medium"
   capabilities_required: ["tool:file_read", "tool:file_write", "tool:code_interpreter"]
   allowed_domains: ["github.com"]
-  updated: "2026-10-18"
-  tags: ["design", "production", "gem"]
+  updated: "2026-12-30"
+  tags: ["design", "production"]
   attribution_author: "Kaidera-AI"
   attribution_url: "https://github.com/Kaidera-AI/skills"
-  attribution_notes: "Original portable Kaidera instructions. Design methods distilled from internal Marlow workflows; presentation craft informed by draft PR20 at 34186d4f8fd2fcd8969bf417d6fd9cbd30d8027c. No customer assets, upstream executable or third-party skill body bundled."
+  attribution_notes: "Original portable Kaidera instructions. Design methods distilled from internal design work. No customer assets, upstream executable or third-party skill body bundled."
   safety_constraints: ["Use only task-authorized tools and data; preserve approved assets and configured brand.", "Source publication does not grant runtime trust, installation, signing, provider spend or external distribution.", "Keep credentials and private customer material out of shared skills and exported artifacts."]
 ---
 

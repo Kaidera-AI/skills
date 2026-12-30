@@ -1,6 +1,6 @@
 ---
 name: presentation-design
-version: 1.0.0
+version: 1.0.1
 description: Design, build or restyle presentation decks using the configured brand and approved
   copy; preserve hand edits, produce editable sources and inspect PPTX/PDF exports. Use for slide or
   pitch-deck craft and visual QA, with the installed document workflow.
@@ -21,20 +21,17 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/presentation-design
-    content_sha256: a25bb2fffec34d65bfa66b89bb143851f661df80f80e4d0843f898798f5bd95d
+    content_sha256: 87e5c15684d87bb5c66ad4917ae08fb0426ed84c2c81e2f56c36ece6e2502808
 author: Kaidera-AI
 license: CC-BY-4.0
-updated: 2026-10-18
+updated: 2026-12-30
 tags:
   - design
   - production
-  - gem
 attribution_author: Kaidera-AI
 attribution_url: https://github.com/Kaidera-AI/skills
 attribution_notes: Original portable Kaidera instructions. Design methods distilled from internal
-  Marlow workflows; presentation craft informed by draft PR20 at
-  34186d4f8fd2fcd8969bf417d6fd9cbd30d8027c. No customer assets, upstream executable or third-party
-  skill body bundled.
+  design work. No customer assets, upstream executable or third-party skill body bundled.
 safety_constraints:
   - Use only task-authorized tools and data; preserve approved assets and configured brand.
   - Source publication does not grant runtime trust, installation, signing, provider spend or

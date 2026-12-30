@@ -1,6 +1,6 @@
 ---
 name: motion-3d-production
-version: 1.0.0
+version: 1.0.1
 description: Plan, build and inspect deterministic motion graphics, 3D renders and product
   explainers using the project-selected local stack. Use for animation, Blender/3D scene production,
   reusable motion assets or video QA; retain an existing Remotion or HyperFrames project.
@@ -21,20 +21,17 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/motion-3d-production
-    content_sha256: b9b275bb3cc0c1778c62f0fa73bef59a08da119fbbae38a158da282c0a91637d
+    content_sha256: 3e5b2087971eceb8bbc801af62bc8b5611b35b3e986698fe21f3883c3098dc3a
 author: Kaidera-AI
 license: CC-BY-4.0
-updated: 2026-10-18
+updated: 2026-12-30
 tags:
   - design
   - production
-  - gem
 attribution_author: Kaidera-AI
 attribution_url: https://github.com/Kaidera-AI/skills
 attribution_notes: Original portable Kaidera instructions. Design methods distilled from internal
-  Marlow workflows; presentation craft informed by draft PR20 at
-  34186d4f8fd2fcd8969bf417d6fd9cbd30d8027c. No customer assets, upstream executable or third-party
-  skill body bundled.
+  design work. No customer assets, upstream executable or third-party skill body bundled.
 safety_constraints:
   - Use only task-authorized tools and data; preserve approved assets and configured brand.
   - Source publication does not grant runtime trust, installation, signing, provider spend or

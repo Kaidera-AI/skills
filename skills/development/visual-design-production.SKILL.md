@@ -1,6 +1,6 @@
 ---
 name: visual-design-production
-version: 1.0.0
+version: 1.0.1
 description: Design and inspect branded or editorial graphics, posters, social assets and campaign
   compositions. Use for static visual production, brand-template composition or final visual QA; use
   the configured brand and approved brief.
@@ -14,27 +14,24 @@ kaidera:
     - tool:code_interpreter
   allowed_domains:
     - github.com
-  content_hash: 6c31ec6579d1bfbb592df85847c36a9ce1e1276a40457f6e37b5d68c27184ad9
+  content_hash: 6379ea19b3f341a2ba46e95ec6f9ff2ef5e27da37b6186349b2de3a453520743
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/development/visual-design-production
-    content_sha256: d7b1e7ba37ec768c8d45cc370e7812ff5baad585bd8172e0e304f1c716bbb676
+    content_sha256: 12b90aa38d2939a9ef89050a86195c2fc1901872c9d1b56dea9cf3bd14111186
 author: Kaidera-AI
 license: CC-BY-4.0
-updated: 2026-10-18
+updated: 2026-12-30
 tags:
   - design
   - production
-  - gem
 attribution_author: Kaidera-AI
 attribution_url: https://github.com/Kaidera-AI/skills
 attribution_notes: Original portable Kaidera instructions. Design methods distilled from internal
-  Marlow workflows; presentation craft informed by draft PR20 at
-  34186d4f8fd2fcd8969bf417d6fd9cbd30d8027c. No customer assets, upstream executable or third-party
-  skill body bundled.
+  design work. No customer assets, upstream executable or third-party skill body bundled.
 safety_constraints:
   - Use only task-authorized tools and data; preserve approved assets and configured brand.
   - Source publication does not grant runtime trust, installation, signing, provider spend or
@@ -75,4 +72,4 @@ For a deck use `presentation-design`; for motion/3D use `motion-3d-production`; 
 
 Open the exported file with an available viewer. Check dimensions, format, transparency/color handling, crop, exact copy/numbers, logo integrity, visual hierarchy and legibility at the intended display size. Compare against the brief and approved source. Check every requested variant; a source-canvas screenshot does not prove export correctness. Record tools/checks that could not run.
 
-Return the editable source and actual export paths, SHA-256 hashes, dimensions, asset/font provenance and rights basis, brief/version, inspected proof and remaining issues. Distinguish produced, inspected, creative-approved and authorized-for-publication. Gem produces; the configured creative owner reviews; distribution remains a separate action.
+Return the editable source and actual export paths, SHA-256 hashes, dimensions, asset/font provenance and rights basis, brief/version, inspected proof and remaining issues. Distinguish produced, inspected, creative-approved and authorized-for-publication. The designer produces; the configured creative owner reviews; distribution remains a separate action.

@@ -39,7 +39,7 @@ Hold one copy version for a set number of sends (about 40) and read it after the
 
 - Each deck states a round figure matched to the investor: the lowest of the instance's tiers (for example low, mid and high) that covers the fund's minimum.
 - State it in the investor's currency where the instance says so (for example euros for European funds). Compare the minimum in that currency as published, not through a rate.
-- Use round figures only. A converted figure such as 1.15M reads as a mistake.
+- Use round figures only. A converted figure with odd digits reads as a mistake.
 - Pin the figure on the fund's record when the first email goes, so a follow-up never changes it mid-thread.
 - A minimum above the top tier holds the lead for the owners. A figure above the round ceiling needs the founder.
 - Text-check every built PDF: the figure is present wherever the deck states the raise, and no other figure remains.
@@ -69,10 +69,10 @@ After any copy-version or gate change, dry-run the follow-up step and count the 
 - Stop every sequence at that fund. Colleagues not yet written to are held.
 - Within the hour, send the standard answer the owners approved: introduce the people who take meetings, propose a call and give the booking link. Once per thread, never to an opt-out, a decline or an automatic reply, and not after an owner has answered.
 - Follow the thread until a call is on the calendar: one reminder seven business days after the standard answer, never before the investor's own stated timeline.
-- A question about whether the company or round qualifies for a tax-relief scheme is a company fact only the founder can state. Stop the fund's sequences, send no standard answer and say nothing about eligibility; ask the founder once and record the open gate on the round register.
+- A question about whether the company or round is eligible for an investor scheme is a company fact only the founder can state. Stop the fund's sequences, send no standard answer and say nothing about eligibility; ask the founder once and record the open gate on the round register.
 - A decline can arrive outside your thread, from a form system to a founder's own address. Close it by hand when it is forwarded; automation will not see it.
 - Count replies from the sequence record, not from mailbox search: a reply moved to trash disappears from search.
-- A fund that names a condition (a first paid pilot, live deployments) gets that condition recorded as a re-entry trigger, not a follow-up date. Customer news that meets it goes to the founder the same day.
+- A fund that names a condition gets that condition recorded as a re-entry trigger, not a follow-up date. News that meets it goes to the founder the same day.
 - When the founder takes a fund over after a meeting, stop the sequence for every person there between scheduled runs, then read the stops back after the next run. A scheduled job that rewrites the sequence file can undo a hand edit.
 
 ## 8. Two decks

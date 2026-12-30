@@ -201,7 +201,7 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | DevOps | `deploy-gate` | `2.0.0` | Check authorisation, recovery, and evidence for a GUARDED release or deployment | Manual-only | medium / file read |
 | DevOps | `infra-naming-gate` | `1.1.0` | A reusable lowercase, hyphen-separated naming rule for infrastructure | Manual-only | low / file read |
 | Documentation | `cairn` | `1.0.1` | Keep a project on Cairn, the Kaidera project map: contract files, one writer (the documentarian), enrolment, update loop, checks | Bounded candidate | medium / file read, file write, interpreter |
-| Documentation | `human-voice` | `1.0.0` | Rewrite, audit, or draft public-facing prose so it uses checkable specifics | Reference-only | low / none |
+| Documentation | `human-voice` | `1.0.1` | Rewrite, audit, or draft public-facing prose so it uses checkable specifics | Reference-only | low / none |
 | Legacy | `agent-platform-context` | `1.0.1` | Legacy agent executor, team, mailbox, Redis memory, and lifecycle reference | Reference-only, legacy | low / none |
 | Legacy | `api-design` | `1.0.1` | Legacy FastAPI URL, schema, auth, error, pagination, and OpenAPI patterns | Reference-only, legacy | low / none |
 | Legacy | `api-test` | `1.0.1` | Legacy FastAPI contract/integration testing and async mock patterns | Reference-only, legacy | low / none |
@@ -226,7 +226,7 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Research | `marketing-web-research` | `0.1.002` | Customer-configurable company and professional-profile research with separate action receipts | Manual-only | high / file read, file write, web search, external connector |
 | Research | `research-brief` | `1.0.0` | Drafts a self-contained decision-led brief without executing research | Bounded candidate | low / file read |
 | Research | `research-document` | `1.0.0` | Documents completed research with a recommendation, sources, alternatives and open checks | Bounded candidate | medium / file read, file write, web search |
-| Sales and marketing | `investor-lead-gen` | `1.6.1` | Investor research, one-to-one first emails, one follow-up, reply hand-over, investor database and weekly learning loop | Manual-only | high / file read, file write, web search, external connector |
+| Sales and marketing | `investor-lead-gen` | `1.6.2` | Investor research, one-to-one first emails, one follow-up, reply hand-over, investor database and weekly learning loop | Manual-only | high / file read, file write, web search, external connector |
 | Sales and marketing | `marketing-lead-generation` | `1.0.1` | Customer prospect research, buying-relevant evidence cards, qualification, observed-route verification and review queue | Manual-only | high / file read, file write, web search, external connector |
 | Sales and marketing | `marketing-one-to-one-outreach` | `1.0.1` | Human, need-led customer email, exact-payload approval, reply stops, human hand-over and bounded learning | Manual-only | high / file read, file write, external connector |
 | Sales and marketing | `social-media-ops` | `1.0.1` | Official-API posting with read-back, weekly AI answer visibility and hiring signals, and third-party tool vetting, with bundled stdlib tools | Manual-only | high / file read, file write, web search, external connector, interpreter |
@@ -239,9 +239,9 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Development | `folder-structure` | `0.16.0` | Use the project’s work and document locations named in AGENTS.md | Manual-only | medium / file read, file write, interpreter |
 | Development | `gsd-core` | `2.0.0` | GSD planning, working slices, and resumption under kaidera-sdlc | Bounded candidate | medium / file read, file write, interpreter, web search |
 | Development | `hyperframes` | `1.0.0` | Author and locally render deterministic HTML video compositions and motion graphics. | Bounded candidate | medium / file read, file write, interpreter, web search |
-| Development | `visual-design-production` | `1.0.0` | Design and inspect branded or editorial graphics, posters, social assets and campaign compositions | Bounded candidate | medium / file read, file write, interpreter |
-| Development | `motion-3d-production` | `1.0.0` | Plan, build and inspect deterministic motion graphics, 3D renders and product explainers using the project-selected local stack | Bounded candidate | medium / file read, file write, interpreter |
-| Development | `presentation-design` | `1.0.0` | Design, build or restyle presentation decks using the configured brand and approved copy; preserve hand edits, produce editable sources and inspect PPTX/PDF exports | Bounded candidate | medium / file read, file write, interpreter |
+| Development | `visual-design-production` | `1.0.1` | Design and inspect branded or editorial graphics, posters, social assets and campaign compositions | Bounded candidate | medium / file read, file write, interpreter |
+| Development | `motion-3d-production` | `1.0.1` | Plan, build and inspect deterministic motion graphics, 3D renders and product explainers using the project-selected local stack | Bounded candidate | medium / file read, file write, interpreter |
+| Development | `presentation-design` | `1.0.1` | Design, build or restyle presentation decks using the configured brand and approved copy; preserve hand edits, produce editable sources and inspect PPTX/PDF exports | Bounded candidate | medium / file read, file write, interpreter |
 | Development | `agent-skill-onboarding` | `2.0.0` | Onboard an agent to a project: verify boot identity, profile/persona, responsibilities, assigned task and SOP authority; discover task-relevant shared skills, pin source and record approval/qualification gaps | Manual-only | medium / file read, file write, interpreter, web search |
 
 ## Ownership, licensing, attribution, and domain metadata
@@ -566,7 +566,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `motion-3d-production`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"motion-3d-production","path":"skills/development/motion-3d-production.SKILL.md","posture":"bounded-candidate","review_fingerprint":"e29503626de6c9bbc6a62ac5023d7291a0ba1b837bac3dc18d09bd608ae28be1","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"motion-3d-production","path":"skills/development/motion-3d-production.SKILL.md","posture":"bounded-candidate","review_fingerprint":"bcc99e90e4e3e61c474a0b819323a0fc1d199d032625df451912d5b1d67fd200","risk_level":"medium","trust_tier":"unvetted","version":"1.0.1"} -->
 
 - **Manifest:** [motion-3d-production.SKILL.md](../skills/development/motion-3d-production.SKILL.md)
 - **Function:** Plan, build and inspect deterministic motion graphics, 3D renders and product explainers using the project-selected local stack. Use for animation, Blender/3D scene production, reusable motion assets or video QA; retain an existing Remotion or HyperFrames project.
@@ -605,7 +605,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `presentation-design`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"presentation-design","path":"skills/development/presentation-design.SKILL.md","posture":"bounded-candidate","review_fingerprint":"9104dc30bf3ce6a5ea1cea3ad5bf4b88f2fa451c276b775a38f23e6e02d53bd5","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"presentation-design","path":"skills/development/presentation-design.SKILL.md","posture":"bounded-candidate","review_fingerprint":"94617ee869046d49d51c30225d309f94dd6b6359a1642f38eac0a1471a73b444","risk_level":"medium","trust_tier":"unvetted","version":"1.0.1"} -->
 
 - **Manifest:** [presentation-design.SKILL.md](../skills/development/presentation-design.SKILL.md)
 - **Function:** Design, build or restyle presentation decks using the configured brand and approved copy; preserve hand edits, produce editable sources and inspect PPTX/PDF exports. Use for slide or pitch-deck craft and visual QA, with the installed document workflow.
@@ -701,7 +701,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `visual-design-production`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"visual-design-production","path":"skills/development/visual-design-production.SKILL.md","posture":"bounded-candidate","review_fingerprint":"a7bc1a262585e6ebf52f56d623cb2a082cc1a50e5eb4ef6fb994ad619d9b1c4d","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"visual-design-production","path":"skills/development/visual-design-production.SKILL.md","posture":"bounded-candidate","review_fingerprint":"a5fc50ea231e95329a78cde32fe0420212d1fe494906c39f8099f7a4b3559076","risk_level":"medium","trust_tier":"unvetted","version":"1.0.1"} -->
 
 - **Manifest:** [visual-design-production.SKILL.md](../skills/development/visual-design-production.SKILL.md)
 - **Function:** Design and inspect branded or editorial graphics, posters, social assets and campaign compositions. Use for static visual production, brand-template composition or final visual QA; use the configured brand and approved brief.
@@ -785,7 +785,7 @@ Writing and documentation guidance. Reference-only unless a manifest says otherw
 
 ### `human-voice`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"human-voice","path":"skills/documentation/human-voice.SKILL.md","posture":"reference-only","review_fingerprint":"085a5703a7da2c2e83f768f25cee68f9c956b574ebe0ef872f30a31b7abd13fb","risk_level":"low","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"human-voice","path":"skills/documentation/human-voice.SKILL.md","posture":"reference-only","review_fingerprint":"08415a397c8d9c18adba00207cd8eba6fc0a35776f648a8a769574de63e87b1a","risk_level":"low","trust_tier":"unvetted","version":"1.0.1"} -->
 
 - **Manifest:** [human-voice.SKILL.md](../skills/documentation/human-voice.SKILL.md)
 - **Function:** Writing guidance for prose that reads as a person wrote it: rhythm, specificity, no filler, no machine tells.
@@ -1308,7 +1308,7 @@ systems, regions and approvals stay outside this public repository.
 
 ### `investor-lead-gen`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external"],"category":"sales-and-marketing","legacy":false,"name":"investor-lead-gen","path":"skills/sales-and-marketing/investor-lead-gen.SKILL.md","posture":"manual-only","review_fingerprint":"0b6161d4cbea86b851f4cd697fdea9623ce3a51fccaf6296f60a5c96bf944d97","risk_level":"high","trust_tier":"unvetted","version":"1.6.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external"],"category":"sales-and-marketing","legacy":false,"name":"investor-lead-gen","path":"skills/sales-and-marketing/investor-lead-gen.SKILL.md","posture":"manual-only","review_fingerprint":"c6b635706fcaed765e9937123300afcf4d769b01c1140ccf53f39174c060d700","risk_level":"high","trust_tier":"unvetted","version":"1.6.2"} -->
 
 - **Manifest:** [investor-lead-gen.SKILL.md](../skills/sales-and-marketing/investor-lead-gen.SKILL.md)
 - **Function:** Run investor lead generation for an early-stage round: research funds and their decision makers from the funds' own pages, record minimums, competitor conflicts and pitch routes, write one plain first email per person with a deck built for that investor, follow up once, hand replies to the people who take meetings, keep a portable investor database and a dated learning log, and refresh both weekly.
@@ -1316,8 +1316,8 @@ systems, regions and approvals stay outside this public repository.
 - **Do not use when:** The prospects are customers; no owner can release names or approve copy; the task would send as a founder without their word, contact private individuals before the financial promotion rules are cleared, or publish investor data.
 - **Inputs:** A filled-in instance template (round, deck, owners, sender, figure tiers, cadence, records, exclusions, compliance) or an ordinary owner request that supplies the same values.
 - **Output:** Lead records with cited evidence, release lists naming every person and their opening line, sent-email copies and a send ledger, reply hand-overs, a daily status by fund, the investor database (SQLite schema included) and dated learnings.
-- **Authority and effects:** High-risk, manual-only source candidate. Research and drafting are local; every send, CRM write, paid verification and form submission needs the authority the instance file names, and a released batch authorises only the named people and the approved copy. Investor names, addresses and round terms stay in the instance's storage; the skill carries anonymised lessons only. No scraper code, credentials, contact data or provider subscription is included.
-- **Kaidera action:** Preserve unvetted status and the Gate 3/4 holds. Qualify the host's mail, CRM and verification connectors and the sender identity before binding. The bundled lessons come from one live raise and are evidence for review, not proof of effect.
+- **Authority and effects:** High-risk, manual-only source candidate. Research and drafting are local; every send, CRM write, paid verification and form submission needs the authority the instance file names, and a released batch authorises only the named people and the approved copy. Investor names, addresses and round terms stay in the instance's storage; the skill carries general lessons only. No scraper code, credentials, contact data or provider subscription is included.
+- **Kaidera action:** Preserve unvetted status and the Gate 3/4 holds. Qualify the host's mail, CRM and verification connectors and the sender identity before binding. The bundled lessons are general guidance for review, not proof of effect.
 
 ### `marketing-lead-generation`
 
@@ -1583,15 +1583,9 @@ A redaction diff answers "does the current tree publish this?". It does not answ
 exposure remediated?", and reading it as though it does is the one misreading in this
 section that has a consequence rather than a cosmetic cost.
 
-One file was assessed and left alone. `skills/documentation/EXAMPLES.md` is the
-`human-voice` skill's worked example, and it uses a real named executive biography — the
-subject's own, in a skill he published — to teach why checkable specifics beat puffery.
-Redacting it would destroy the thing it teaches. It is current material in the
-`documentation` category, not a legacy runbook, and whether it should carry a named
-subject, that subject's employer, and a third-party client anecdote is a consent question
-for the rights holder rather than a redaction decision for a maintainer. It is recorded
-here so the choice stays visible and deliberate instead of becoming an omission nobody
-reviewed.
+`skills/documentation/EXAMPLES.md`, the `human-voice` skill's worked example, uses invented
+people, companies, stories and figures only. Keep it that way: an example does not need a
+real subject to teach why checkable specifics beat puffery.
 
 ### Capability/body mismatches
 

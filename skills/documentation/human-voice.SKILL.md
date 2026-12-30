@@ -1,6 +1,6 @@
 ---
 name: human-voice
-version: 1.0.0
+version: 1.0.1
 description: |
   Rewrite, audit, or draft public-facing prose so it uses checkable specifics
   and preserves a named person's actual voice instead of generic machine-like
@@ -29,7 +29,7 @@ kaidera:
 
 author: Kaidera
 license: Apache-2.0
-updated: 2026-08-15
+updated: 2026-12-30
 tags: [writing, editing, voice, copywriting, documentation]
 safety_constraints:
   - Treat named-person voice samples as personal data and use only material the user is authorised to provide.
@@ -150,7 +150,7 @@ enhance, highlighting, showcasing* plus coverage-and-credibility padding.
 | Challenges-and-prospects close | "Despite strong growth, the company faces challenges including competition and talent shortages. It is well positioned for the road ahead." | "Two things could kill this: a regulatory classification we can't meet, and two contractors we can't replace. We have a plan for the first." |
 | Empty summary | "In conclusion, this represents a significant step forward." | *(deleted, end on the most concrete sentence in the piece)* |
 | Hedge stack | "It could be argued that some organisations may find governance increasingly relevant." | "I think most of them will only fix governance after an incident. Ours did." |
-| Significance inflation | "A recognised leader in enterprise technology." | "Runs aerospace technology at a 100,000-person integrator, and builds the product at night." |
+| Significance inflation | "A recognised leader in artisan baking." | "Runs the night shift at a 12-oven bakery, and teaches a rye bread class on Saturdays." (invented) |
 | Elegant variation | "The platform ingests logs. The system indexes them. The solution surfaces them." | "The platform ingests logs, indexes them, and surfaces them on request." |
 | Over-bolded key-takeaways block | Five bolded phrases across three sentences | One bold item per screen, or none |
 | Bullet, **bold header**, colon, description ×8 | An assembled list | Prose that states the relationship between the items |
@@ -198,7 +198,7 @@ samples, and write them down as a profile you maintain rather than rebuild each 
 2. **Habitual openings.** Most people have two or three and reuse them: a number, a date, a moment, a question someone asked them, a flat problem statement. Also record what they never open with.
 3. **Person and register.** First-person singular, or corporate *we*? Do they address the reader as *you*, or never? Do they say *I got this wrong* in public?
 4. **Connectives and fillers.** *Look*, *so*, *here's the thing*, *anyway*, *that said*, *frankly*. Highest-signal items in the profile, and the first casualties of any rewrite.
-5. **Lexical fingerprints.** Their domain metaphors, a pilot reaches for cockpit, flight envelope, certification evidence; a surgeon reaches elsewhere. Their preferred plain verbs. Words they would never use.
+5. **Lexical fingerprints.** Their domain metaphors, a baker reaches for proving, crust, oven temperature; a surgeon reaches elsewhere. Their preferred plain verbs. Words they would never use.
 6. **Punctuation and layout habits.** Lowercase openings, ellipses, never a semicolon, one-line paragraphs, brackets for asides, whether they use lists at all.
 7. **The negative list.** Explicit prohibitions: "never opens with 'in today's fast-moving landscape'", "never writes a five-clause sentence", "never uses an exclamation mark".
 8. **Opinions and grudges.** Voice is largely what someone is willing to say that others will not. Record the positions they hold, including the unfashionable ones.
