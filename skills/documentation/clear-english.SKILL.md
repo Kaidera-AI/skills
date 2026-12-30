@@ -195,7 +195,7 @@ Use this entry only for a rule, a warning, a step or an order that must be in th
 
 **Bad.** “The lead should be told before a big test, and it is generally better if the daily limit is not exceeded unless somebody has granted an exception.”
 
-**Good.** Before a test that costs more than 50 €, ask the lead of the test team. If the lead does not agree, do not start the test. Write the new limit in `limits.md` before the test starts.
+**Good.** Before a test that costs more than 50 €, ask the lead of the test team. If the lead does not agree, do not start the test. If the lead agrees to a higher limit, write it in `limits.md` before the test starts.
 
 ### Steps for a person
 
@@ -252,13 +252,13 @@ This skill does not contain the dictionary of the standard and does not check wo
 ### Sentences
 
 1. Use at most 20 words in a sentence of a procedure or a warning, and at most 25 in a description or a note. (5.1, 6.3)
-2. Put one instruction in each sentence. Two actions can share a sentence only when they happen together. (5.2)
+2. Put one instruction in each sentence. A sentence can hold two actions only when they happen together. (5.2)
 3. Split a long sentence, also when its second part carries a limit. Put the limit in the next sentence of the same step. (5.1, 6.3; the second sentence is ours)
 4. After a split, name the subject again, so that each sentence is clear alone. (ours)
 5. When the reader must know a condition first, start with the condition, then a comma, then the command. (5.4)
 6. Use the active voice. Use the passive voice only in a description, when nobody knows who did the action. A state such as “is closed” is not passive. (3.6, 3.3)
-7. Use the command form, the infinitive, the simple present, the simple past and the simple future. Use a past participle as an adjective. Do not use perfect or progressive forms. (3.2, 3.4)
-8. Do not use a word that ends in -ing as a verb, a general adjective or an ordinary noun. It can be part of a technical name. (3.5)
+7. Use the command form, the infinitive, the simple present, the simple past and the simple future. Use a past participle as an adjective. Do not use perfect or progressive forms. Do not put “can be”, “must be” or “will be” before a passive verb. (3.2, 3.4)
+8. Do not use a word that ends in -ing as a verb, a general adjective or an ordinary noun. It can be part of a technical name. The dictionary of the standard also approves a few such words. (3.5)
 9. Do not use a semicolon. (8.1, 4.3)
 10. Use an article where it applies. Use none for a thing in general or before a name with a number or code. Do not use short forms such as “don't”. (4.5, 4.2)
 11. Use at most three words in a noun group. Adjectives count. Write a longer fixed name in full once, then use a short form. (2.1, 2.2)
@@ -267,10 +267,10 @@ This skill does not contain the dictionary of the standard and does not check wo
 ### Words and steps
 
 13. Use one name for one thing and one meaning for each word. (1.3, 1.11)
-14. Write a step as a command. Use “must” for a duty. Use “can” for what is possible or permitted. Do not use “may”, “should” or “shall”. Use “could” only as the past of “can”. (5.3 and the dictionary)
+14. Write a step as a command. Use “must” for a duty. In a step, use it only for safety or an important condition. Use “can” for what is possible or permitted. Do not use “may”, “should” or “shall”. Use “could” only as the past of “can”. (5.3 and the dictionary)
 15. Keep the technical names and technical verbs of the project in its word list. Do not use a technical name as a verb. Keep interface labels, commands and output exact. (1.5, 1.7, 1.12, 1.13)
 16. Name the level of a safety instruction: “warning” for a risk to people, “caution” for a risk to things. Start with the command or the condition. Then give the risk. (7.1 to 7.3) Put it before the step. (ours) If the project uses “warning” for the loss of data too, follow the project. (ours)
-17. Give each action its own step, in the order of the work. Use a vertical list for a complex text. (5.2, 4.3)
+17. Give each action its own step, in the order of the work. A step can hold more than one sentence when actions happen together or a result comes at once. Use a vertical list for a complex text. (5.2, 4.3)
 
 ### How to count words
 
