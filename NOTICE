@@ -1,8 +1,10 @@
-EnGenAI Skills Marketplace
-Copyright 2026 EnGenAI (https://engenai.app)
+Kaidera Skills Marketplace
+Copyright 2026 Kaidera (https://kaidera.ai)
 
 This repository is licensed under the Creative Commons Attribution 4.0
-International License (CC-BY-4.0). See LICENSE for the full text.
+International License (CC-BY-4.0). See LICENSE for the full text. Where a
+skill names its own licence, that licence counts for the skill; the licence
+of the repository counts only where a skill names none.
 
 Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 
@@ -38,4 +40,4 @@ Sales workflow research donor added 2026-10-14:
 Jev family source attribution (projected 2026-09-28):
 - TypeSafe AI skills, Copyright (c) 2026 TypeSafe AI (MIT).
 - Joey Kudish, jkudish/jev-mcp and jkudish/jev-agent-tools, Copyright (c) 2026 Joey Kudish (MIT).
-- Each Jev directory carries its Apache-2.0 LICENSE; the core ATTRIBUTION.md preserves the upstream MIT permissions and warranty notice. Root/per-skill CC-BY/Apache precedence remains unratified.
+- Each Jev directory carries its Apache-2.0 LICENSE; the core ATTRIBUTION.md preserves the upstream MIT permissions and warranty notice. For these skills that Apache-2.0 licence counts.

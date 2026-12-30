@@ -317,8 +317,7 @@ function render() {
       + external.map(p => `\`${p.name}\``).join(', ') + '.')
     w('')
   }
-  w('Three consequences, and they are the reason the rename register above withdraws one')
-  w('proposal:')
+  w('Three consequences:')
   w('')
   w('1. **A projection is renamed at its source, not here.** Editing the name in this')
   w('   repository is overwritten at the next render and desynchronises the skill from the')

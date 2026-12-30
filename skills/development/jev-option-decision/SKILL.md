@@ -3,7 +3,7 @@ name: jev-option-decision
 description: "Use for a bounded, named implementation or architecture choice whose explicit evidence, priorities and requirements could change an accountable person's ruling."
 license: Apache-2.0
 metadata:
-  version: 0.1.1
+  version: 0.1.2
   requires: "jev core at .agents/skills/jev version >=0.1.1; python3"
   applies_to: [lead, cpo, pm, orchestrator, developer]
   authority: "Project-approved installation and role grants; decisions remain with the accountable human"

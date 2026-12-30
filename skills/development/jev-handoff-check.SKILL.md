@@ -19,14 +19,14 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev-handoff-check
-    content_sha256: c77d6f3966bae3491f8b1902df5c37a151fd4d970ee444dc63a1e15ff2103fc4
+    content_sha256: a73c492a3195da14b2f79019c03642fb353abe9e398807b526e982b68fca3b51
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
 tags: ["jev", "gavel", "handoff", "receipts"]
 attribution_author: TypeSafe AI and Joey Kudish
 attribution_url: https://github.com/jkudish/jev-mcp
-attribution_notes: "Retain the core ATTRIBUTION.md MIT donor notices and this skill Apache-2.0 LICENSE; root CC-BY-4.0 precedence remains unratified."
+attribution_notes: "Retain the core ATTRIBUTION.md MIT donor notices and this skill Apache-2.0 LICENSE; it counts for this skill, not the CC-BY-4.0 licence of the repository."
 parameters:
   input:
     type: string
@@ -83,5 +83,5 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 |---|---|
 | `CHANGELOG.md` | `4efdd0c47ef381dac5580863721089764836eb9bdd5b25a9b590e7c1723916b7` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
-| `NOTICE` | `d6b54287e0480f1fb9bf2709515b971b5f353d7f34c11fa38cea03a3d0bd54f8` |
+| `NOTICE` | `d1b553087dc58dad641cd3cb1d132dcb61c9fc9e9e837af9d2b1ca556b0f6dd9` |
 | `SKILL.md` | `27bc8ac6721430bfa16df4e2b3a6dcecb71a3a6f75ea1b83c7bf3ec32bd91124` |

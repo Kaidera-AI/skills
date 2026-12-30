@@ -21,14 +21,14 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev
-    content_sha256: 3cf56ff4fd17801c78fc49296752c2ba9cbaf90eb267710cf1910e6e3254f2b9
+    content_sha256: dea2be036ad24495fe6871d8cae21aa08d4242adc054cce0aefb95433a0f51d5
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
 tags: ["jev", "typesafe", "system-one", "decision-support"]
 attribution_author: TypeSafe AI and Joey Kudish
 attribution_url: https://github.com/jkudish/jev-mcp
-attribution_notes: "Retain the core ATTRIBUTION.md MIT donor notices and this skill Apache-2.0 LICENSE; root CC-BY-4.0 precedence remains unratified."
+attribution_notes: "Retain the core ATTRIBUTION.md MIT donor notices and this skill Apache-2.0 LICENSE; it counts for this skill, not the CC-BY-4.0 licence of the repository."
 parameters:
   input:
     type: string
@@ -136,7 +136,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-In the `Kaidera-AI/skills` marketplace, retain its separate repository-level CC-BY-4.0 notice, Copyright (c) 2026 EnGenAI (engenai.app), alongside this skill-level Apache-2.0 and the upstream MIT notices.
+In the `Kaidera-AI/skills` marketplace, retain its separate repository-level CC-BY-4.0 notice, Copyright (c) 2026 Kaidera (kaidera.ai), alongside this skill-level Apache-2.0 and the upstream MIT notices.
 
 ## Files
 
@@ -145,7 +145,7 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 | Relative file | SHA-256 |
 |---|---|
 | `.gitignore` | `247681cefffa8448d973f21147c92b38b63f492a98a50aca3b3c490bc97499e1` |
-| `ATTRIBUTION.md` | `d32b6a805ee14ec202c288535d66ad138b263a9e8168c0eb5e2b904f249b5a7a` |
+| `ATTRIBUTION.md` | `ec97eef3e58b5347b9b6a4afa39bbfd331f286e1000c04e0c0dcea7794476f47` |
 | `CHANGELOG.md` | `dff2cdc2641957c3f848af6eb92bee383f7aa89c3c5f6f56cd32462d72b7bb9e` |
 | `JEV_SOURCE.json` | `2001e691bfe4aea8db2db0cb01e21fccc5a37f2148caf257d8b01265cacefe4a` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |

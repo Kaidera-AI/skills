@@ -19,14 +19,14 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev-return-triage
-    content_sha256: 52298a265aef26a1013a29d2e2631b35b56fab80c03c4ce532066e45c14a9b3c
+    content_sha256: 3029b0c2edd8e954ff19468d696e17842d3c214340e4adc8ef051cf6abd1ee1c
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
 tags: ["jev", "gavel", "return", "triage"]
 attribution_author: TypeSafe AI and Joey Kudish
 attribution_url: https://github.com/jkudish/jev-mcp
-attribution_notes: "Retain the core ATTRIBUTION.md MIT donor notices and this skill Apache-2.0 LICENSE; root CC-BY-4.0 precedence remains unratified."
+attribution_notes: "Retain the core ATTRIBUTION.md MIT donor notices and this skill Apache-2.0 LICENSE; it counts for this skill, not the CC-BY-4.0 licence of the repository."
 parameters:
   input:
     type: string
@@ -91,5 +91,5 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 |---|---|
 | `CHANGELOG.md` | `3e6eb043d0028b0b492fca396983e77c405ded875929fef708b94e353e05b0a7` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
-| `NOTICE` | `d6b54287e0480f1fb9bf2709515b971b5f353d7f34c11fa38cea03a3d0bd54f8` |
+| `NOTICE` | `d1b553087dc58dad641cd3cb1d132dcb61c9fc9e9e837af9d2b1ca556b0f6dd9` |
 | `SKILL.md` | `9e67046ab74830f71c0288c85f14670228bd79173a1ab1f2d69cf4890b7844f0` |

@@ -130,15 +130,13 @@ trusted runtime use until those independent approvals exist.
 ## Licensing
 
 The repository root currently carries **CC-BY-4.0**, while skill frontmatter may
-declare a per-skill licence. The repository does not yet define a ratified
-precedence rule for disagreement between them. Maintainers must resolve that
-licensing hold before externally redistributing a disputed entry.
+declare a per-skill licence. The licence of the skill counts; the one of the
+repository counts only where a skill names none (decided 30 December 2026).
 
 For material governed by a licence that permits reuse, contributors retain
 their required credit and downstream users must follow its attribution and
-other terms. Kaidera policy holds external redistribution of this source
-candidate until root/per-skill licence and donor-provenance precedence is
-ratified; a source merge is not release approval.
+other terms, including the notices of the donors a skill names. A source merge
+is not release approval.
 
 ## Code of Conduct
 

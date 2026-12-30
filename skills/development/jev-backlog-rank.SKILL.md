@@ -19,14 +19,14 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev-backlog-rank
-    content_sha256: f38794ef4634c8bcf10b2241b2800bcfc8f97d2933111ee58644829c31633117
+    content_sha256: a19d7ad43a6004886d33862e605e733b7eabfed32a5b79cfe847b67991cde089
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
 tags: ["jev", "gavel", "backlog", "prioritisation"]
 attribution_author: TypeSafe AI and Joey Kudish
 attribution_url: https://github.com/jkudish/jev-mcp
-attribution_notes: "Retain the core ATTRIBUTION.md MIT donor notices and this skill Apache-2.0 LICENSE; root CC-BY-4.0 precedence remains unratified."
+attribution_notes: "Retain the core ATTRIBUTION.md MIT donor notices and this skill Apache-2.0 LICENSE; it counts for this skill, not the CC-BY-4.0 licence of the repository."
 parameters:
   input:
     type: string
@@ -83,5 +83,5 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 |---|---|
 | `CHANGELOG.md` | `0d9ccc699c819e148c09e50285fcfb3afeb4aa60b92071c1824f3b7960b2c307` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
-| `NOTICE` | `d6b54287e0480f1fb9bf2709515b971b5f353d7f34c11fa38cea03a3d0bd54f8` |
+| `NOTICE` | `d1b553087dc58dad641cd3cb1d132dcb61c9fc9e9e837af9d2b1ca556b0f6dd9` |
 | `SKILL.md` | `b3259d9b77dd7187833dc781a27208308d909fe26fb5a25615ee71ecbeeeff7d` |

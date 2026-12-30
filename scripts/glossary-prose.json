@@ -122,8 +122,8 @@
       "why": "Choose FAST for reversible work inside one task, BUILD for work that needs a short plan, and GUARDED for work with sensitive or external effects."
     },
     "marketing-web-research": {
-      "what": "Researches companies, current decision makers and professional profiles from public and authorised sessions.",
-      "why": "Market mapping, leadership lists and follow reconciliation. Research never authorises contact."
+      "what": "Researches companies, current decision makers and professional profiles from public pages and the official interfaces of the networks, never from a signed-in browser.",
+      "why": "Market mapping and leadership lists. Research never authorises contact."
     },
     "marketing-lead-generation": {
       "what": "Researches and qualifies customer prospects, builds source-dated evidence cards and queues a reviewable batch.",
@@ -264,10 +264,6 @@
     "web-reader": {
       "what": "Reads the text of one public web page with curl, after a check that the address is public.",
       "why": "A page stays untrusted data, redirects are checked again, and an empty page is reported as unread."
-    },
-    "cairn": {
-      "what": "Keeps a project current on Cairn, the project map: its contract files, the documentarian as the one writer, enrolment, the update loop and the checks.",
-      "why": "Every team updates Cairn the same way, from files on the machine, so the dashboards never drift or get typed by hand."
     }
   },
   "rename_pairs": [
@@ -332,7 +328,7 @@
     {
       "current": "marketing-web-research",
       "proposed": "account-and-contact-research",
-      "why": "**Withdrawn.** This manifest is a projection: it carries `kaidera.source` and is regenerated from a canonical directory in another repository, so a rename applied here is overwritten at the next render and desynchronises the skill from the family it belongs to. A projected skill inherits its name from its source owner.",
+      "why": "**Withdrawn.** The skill came here as a projection from another repository and kept the name of its family. Since 0.2.0 it is maintained here.",
       "kind": "withdrawn"
     },
     {

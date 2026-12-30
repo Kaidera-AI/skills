@@ -111,5 +111,5 @@ carry a byte-identical directory with a source revision and digest outside it.
 Change the canonical directory first, regenerate, review, then update the pin.
 
 The directory declares Apache-2.0, following the development-framework convention.
-The repository's root/per-skill licensing-precedence hold and runtime Gate 3/4 holds
-still apply. Source merge does not lift those holds or make an entry trusted.
+That licence counts for this skill. The runtime Gate 3/4 holds still apply: a source
+merge does not lift them or make an entry trusted.

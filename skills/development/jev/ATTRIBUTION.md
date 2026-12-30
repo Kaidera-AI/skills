@@ -18,4 +18,4 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-In the `Kaidera-AI/skills` marketplace, retain its separate repository-level CC-BY-4.0 notice, Copyright (c) 2026 EnGenAI (engenai.app), alongside this skill-level Apache-2.0 and the upstream MIT notices.
+In the `Kaidera-AI/skills` marketplace, retain its separate repository-level CC-BY-4.0 notice, Copyright (c) 2026 Kaidera (kaidera.ai), alongside this skill-level Apache-2.0 and the upstream MIT notices.

@@ -30,7 +30,7 @@ Start with [Kaidera SDLC](docs/KAIDERA-SKILLS-CATALOG.md#kaidera-sdlc) to choose
 | `context/` | Project and workspace awareness | 2 |
 | `development/` | Code writing, review, testing | 27 |
 | `devops/` | Deployment, infrastructure, CI/CD | 3 |
-| `documentation/` | Specs, docs, changelogs, writing voice | 3 |
+| `documentation/` | Specs, docs, changelogs, writing voice | 2 |
 | `legacy/` | Retired EnGenAI-era material, kept as reference | 21 |
 | `research/` | Research briefs, company research and evidence | 4 |
 | `sales-and-marketing/` | Lead generation, outreach, social publishing and market listening | 4 |
@@ -44,4 +44,4 @@ The catalogue lists skills as **unvetted**. The repository validates manifest fi
 
 Follow the [contributor guide](CONTRIBUTING.md). It explains the manifest format, review steps, and checks for a proposed change.
 
-The repository root uses [CC BY 4.0](LICENSE). Each skill declares its licence and attribution. See the catalogue and contributor guide for the relationship between the root licence and per-skill terms.
+The repository root uses [CC BY 4.0](LICENSE). Where a skill names its own licence, that one counts for the skill; the root licence counts only where a skill names none.

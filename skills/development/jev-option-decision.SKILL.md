@@ -1,6 +1,6 @@
 ---
 name: jev-option-decision
-version: 0.1.1
+version: 0.1.2
 description: "Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides."
 kaidera:
   category: development
@@ -26,7 +26,7 @@ updated: 2026-12-29
 tags: ["jev", "options", "architecture", "decision-support"]
 attribution_author: TypeSafe AI and Joey Kudish
 attribution_url: https://github.com/jkudish/jev-mcp
-attribution_notes: "Retain the core ATTRIBUTION.md MIT donor notices and this skill Apache-2.0 LICENSE; root CC-BY-4.0 precedence remains unratified."
+attribution_notes: "Retain the core ATTRIBUTION.md MIT donor notices and this skill Apache-2.0 LICENSE; it counts for this skill, not the CC-BY-4.0 licence of the repository."
 parameters:
   input:
     type: string

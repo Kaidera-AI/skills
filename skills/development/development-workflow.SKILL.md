@@ -20,14 +20,14 @@ kaidera:
     - csrc.nist.gov
     - google.github.io
     - www.peoplecert.org
-  content_hash: 75e6d4a6ff66f0584beda7df6aa6fc7511a143df89fd28e09f4d46fa28b556df
+  content_hash: 1245efaf877416a3fccf56017d24c48e0df6124c93e9cdd74a8c5d9c82ab2fc1
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/development/development-workflow
-    content_sha256: a52222f8c25c9d6bc25f596e29fedcfc2a0f1e8befcd19fb9f32b4efe97d3405
+    content_sha256: 5f5c6e12afbb9a14a72b6fe32e090a39adb32fea92d004a42576e38fbfe87557
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
@@ -154,8 +154,8 @@ carry a byte-identical directory with a source revision and digest outside it.
 Change the canonical directory first, regenerate, review, then update the pin.
 
 The directory declares Apache-2.0, following the development-framework convention.
-The repository's root/per-skill licensing-precedence hold and runtime Gate 3/4 holds
-still apply. Source merge does not lift those holds or make an entry trusted.
+That licence counts for this skill. The runtime Gate 3/4 holds still apply: a source
+merge does not lift them or make an entry trusted.
 
 <a id="file-references-11-handoff-anatomy-md"></a>
 

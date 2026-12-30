@@ -2,7 +2,7 @@
 
 Status: **human-facing index; the manifests and the catalogue remain authoritative**
 
-Published skills covered: **65**
+Published skills covered: **64**
 
 Rendered by `scripts/render-glossary.js` from the built marketplace, the catalogue
 markers and the authored prose in `scripts/glossary-prose.json`. Skill names, categories
@@ -29,21 +29,21 @@ the manifest wins and this file is stale — fix it in the same commit.
 | `context/` | 2 |
 | `development/` | 27 |
 | `devops/` | 3 |
-| `documentation/` | 3 |
+| `documentation/` | 2 |
 | `legacy/` | 21 |
 | `research/` | 4 |
 | `security/` | 1 |
 | `sales-and-marketing/` | 4 |
-| **Total** | **65** |
+| **Total** | **64** |
 
 | Posture | Published |
 |---|---:|
-| Bounded candidate | 22 |
+| Bounded candidate | 21 |
 | Reference-only | 17 |
 | Manual-only | 16 |
 | Rework before use | 10 |
 
-Legacy entries: **21** of 65 are filed under `legacy/`. 19 of them still name the retired product or its domains outright; the other 2 (`code-review` and `deploy-to-dev`) do not, and are legacy for stale escalation, kill-switch, organisation-scope and sprint-log controls, or because redaction removed their only product reference.
+Legacy entries: **21** of 64 are filed under `legacy/`. 19 of them still name the retired product or its domains outright; the other 2 (`code-review` and `deploy-to-dev`) do not, and are legacy for stale escalation, kill-switch, organisation-scope and sprint-log controls, or because redaction removed their only product reference.
 
 None of the 21 declares any capability, yet several bodies describe installs,
 live production diagnostics, database and cluster access, Git mutation or deployment.
@@ -108,7 +108,7 @@ accepted. Historical review records and protocol identifiers keep their original
 | `ultrareview` | `codebase-audit` | A branded superlative says nothing about scope. The new name states whole-repository scope and separates it from bounded-change review. | carried by #23 |
 | `unlazy` | `completion-evidence` | A personality label. The new name states the outcome the skill produces. | carried by #23 |
 | `cloud-agnostic-policy` | `cloud-portability-gate` | **Withdrawn after execution.** Two facts the owner did not have when approving it: the mandate this gate enforces is itself named “Cloud-Agnostic, Fully-Portable, Upstream-OSS-Only”, so the new name drops the word the mandate leads with; and four prose cross-references in the consuming agent tree cite the old name. The rename would manufacture a third identity for one control rather than resolve the two that already exist. The sibling-`-gate` consistency argument is real, and weaker than both. | withdrawn |
-| `marketing-web-research` | `account-and-contact-research` | **Withdrawn.** This manifest is a projection: it carries `kaidera.source` and is regenerated from a canonical directory in another repository, so a rename applied here is overwritten at the next render and desynchronises the skill from the family it belongs to. A projected skill inherits its name from its source owner. | withdrawn |
+| `marketing-web-research` | `account-and-contact-research` | **Withdrawn.** The skill came here as a projection from another repository and kept the name of its family. Since 0.2.0 it is maintained here. | withdrawn |
 | `code-review` | `retire, or fold into evidence-code-review` | Retirement declined by the owner on 2026-10-07. The name stays; the skill is now filed under `legacy/`, which is what stops a router from preferring it over the evidence-gated reviewer. | declined 2026-10-07 |
 | `deploy-to-dev` | `retire with the legacy set` | Retirement declined by the owner on 2026-10-07. The name stays; the skill is now filed under `legacy/`. | declined 2026-10-07 |
 | `gated-deck-web-page` | `deck-landing-page` | “Gated” describes the form, not the artifact. A landing page is what it builds. | advisory, unmerged candidate (#20) |
@@ -143,7 +143,6 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`assert-fact-gate`](../skills/development/assert-fact-gate.SKILL.md) | `development` | An evidence technique under kaidera-sdlc. It explains what each source or check proves. | Use before reporting a fact about a command, commit, build, deployment, or result. | Manual-only |
 | [`assumption-validation`](../skills/development/assumption-validation.SKILL.md) | `development` | Separates “the code is correct” from “this costly, customer-visible assumption is supported”. | Run before ranking, pricing, quota, default or migration changes that tests cannot judge. | Bounded candidate |
 | [`backend-context`](../skills/legacy/backend-context.SKILL.md) | `legacy` | Legacy FastAPI service-layer, async DB access, authentication, middleware and security conventions. | Orientation inside old backend code; resolve every fact against the owning repository. | Reference-only, legacy |
-| [`cairn`](../skills/documentation/cairn.SKILL.md) | `documentation` | Keeps a project current on Cairn, the project map: its contract files, the documentarian as the one writer, enrolment, the update loop and the checks. | Every team updates Cairn the same way, from files on the machine, so the dashboards never drift or get typed by hand. | Bounded candidate |
 | [`clear-english`](../skills/documentation/clear-english.SKILL.md) | `documentation` | Rules and invented before-and-after examples for technical English that someone acts on. | Orders, warnings, steps, reports and product messages say one thing and keep every condition. | Reference-only |
 | [`cloud-agnostic-policy`](../skills/devops/cloud-agnostic-policy.SKILL.md) | `devops` | Reviews infrastructure choices for portability and blocks undeclared provider-specific managed primitives. | Apply before architecture locks in; enforces portable, upstream-OSS-only infrastructure. | Manual-only |
 | [`code-review`](../skills/legacy/code-review.SKILL.md) | `legacy` | Legacy two-stage checklist: specification compliance, then code quality, ending in a verdict. | Historical reference only; its merge and log postconditions exceed its no-tool contract. | Rework before use, legacy |
@@ -176,7 +175,7 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`kaidera-sdlc`](../skills/development/kaidera-sdlc.SKILL.md) | `development` | One page for choosing a risk lane and moving work from an ordered list to a checked result. | Choose FAST for reversible work inside one task, BUILD for work that needs a short plan, and GUARDED for work with sensitive or external effects. | Bounded candidate |
 | [`marketing-lead-generation`](../skills/sales-and-marketing/marketing-lead-generation.SKILL.md) | `sales-and-marketing` | Researches and qualifies customer prospects, builds source-dated evidence cards and queues a reviewable batch. | Customer prospecting before outreach, with observed contact routes and separate qualification, policy and approval gates. | Manual-only |
 | [`marketing-one-to-one-outreach`](../skills/sales-and-marketing/marketing-one-to-one-outreach.SKILL.md) | `sales-and-marketing` | Writes, sends and measures short evidence-led customer emails with exact-payload approval and reply stops. | One-to-one sales outreach after qualification, with suppression checks, human hand-off and bounded learning. | Manual-only |
-| [`marketing-web-research`](../skills/research/marketing-web-research.SKILL.md) | `research` | Researches companies, current decision makers and professional profiles from public and authorised sessions. | Market mapping, leadership lists and follow reconciliation. Research never authorises contact. | Manual-only |
+| [`marketing-web-research`](../skills/research/marketing-web-research.SKILL.md) | `research` | Researches companies, current decision makers and professional profiles from public pages and the official interfaces of the networks, never from a signed-in browser. | Market mapping and leadership lists. Research never authorises contact. | Manual-only |
 | [`motion-3d-production`](../skills/development/motion-3d-production.SKILL.md) | `development` | Deterministic motion and 3D scene craft with actual encoded-export inspection. | Preserves the selected local renderer and reusable source; no tool installation or generation spend. | Bounded candidate |
 | [`open-code-review`](../skills/development/open-code-review.SKILL.md) | `development` | Diff-first, evidence-gated review of a bounded change: exact receipt, diagnostics, impact, challenge, coverage. | The portfolio’s change-review contract. Strictly read-only. Collides by name with Alibaba’s distinct skill. | Bounded candidate |
 | [`performance-profiling`](../skills/legacy/performance-profiling.SKILL.md) | `legacy` | Legacy Python async, PostgreSQL, Kubernetes and Redis profiling for latency-regression diagnosis. | Runs live production diagnostics while declaring no tools; rework before use. | Rework before use, legacy |
@@ -227,17 +226,14 @@ category labels in `scripts/test-skills-catalog.js`; that pull request adds both
 
 ## Projections
 
-**23** published skills are generated rather than authored here: they carry
+**22** published skills are generated rather than authored here: they carry
 `kaidera.source` or a generation marker, and are re-rendered from a canonical source
 instead of being edited in place.
 
 22 of them keep their canonical directory inside this repository (`agent-skill-onboarding`, `design-selection`, `development-workflow`, `flow-of-work`, `folder-structure`, `gavel`, `gsd-core`, `hyperframes`, `investor-lead-gen`, `jev`, `jev-backlog-rank`, `jev-handoff-check`, `jev-option-decision`, `jev-return-triage`, `kaidera-sdlc`, `motion-3d-production`, `presentation-design`, `social-media-ops`, `ui-design-engineering`, `ui-ux-review`, `visual-design-production`, `web-interface-guidelines`): the flat manifest is generated from
 the directory of the same name, and `npm test` fails if the two drift.
 
-The other 1 are projected from a canonical directory in `Kaidera-AI/kaideraos`: `marketing-web-research`.
-
-Three consequences, and they are the reason the rename register above withdraws one
-proposal:
+Three consequences:
 
 1. **A projection is renamed at its source, not here.** Editing the name in this
    repository is overwritten at the next render and desynchronises the skill from the
