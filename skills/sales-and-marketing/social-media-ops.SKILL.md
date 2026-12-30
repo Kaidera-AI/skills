@@ -17,14 +17,14 @@ kaidera:
     - tool:mcp_external
     - tool:code_interpreter
   allowed_domains: []
-  content_hash: a388603efee4985566e6a201868331392ce5fd033656dacf4d1c32db070e6169
+  content_hash: c64733b327cc4c19a2cce610ef2248a9e472f0c6799c77acdd628ef9efaf3cd0
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/sales-and-marketing/social-media-ops
-    content_sha256: 038268e98f1ac2c545bae96351032c8604b9688fa33af89f5bcd2f205b74da9c
+    content_sha256: 3e4b8551504ac28b362ff9cc8f3fa1872f60ba19adad88566ab92a8bac1ba6b0
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
@@ -401,10 +401,10 @@ Install the directory form to get them. Read them before running them.
 | `tools/social_ops/bluesky.py` | `f4ac21e76777570a010f1538bd0d607378dbcea3105e1299bc21084166564b8c` |
 | `tools/social_ops/cli.py` | `829e084de09292ee52254a8318bb159c2055636ad27619a16a2753691022282f` |
 | `tools/social_ops/hiring.py` | `6666e1d668f69404d080bf9aa66a8b1499b1ab0b3c0d2a2dba1d3434c154b270` |
-| `tools/social_ops/http.py` | `07f5017311081baae99d4d6add5b2ae4b56f91adb85216f94eac6c1e0db3512f` |
+| `tools/social_ops/http.py` | `f730173c1140517a2ac248b55d4318f75645769b91307312b8e5756d1ed47f76` |
 | `tools/social_ops/linkedin.py` | `52d42dd7312417c610c2d8d77d8f482fb39ae554855b87c6f50ea2ba43885667` |
 | `tools/social_ops/meta.py` | `e03002b418b4f8f63ffc24b213a0e3ee5c975473ac2c78ca4d3d138358cf00ed` |
-| `tools/social_ops/redirect_checks.py` | `d7c60e2c58b2a58c4fa7fad4d50a47509aba7ddb358408d825676ad3e29349d9` |
+| `tools/social_ops/redirect_checks.py` | `71aaa5ef95a847ddf3e342e2e24185b78569b0c910d42155525a9a2402ce4331` |
 | `tools/social_ops/robots.py` | `f89cd92b2ee6a52f257079f6a2a9e186a9c457a4fe17ff67ed8a704c3f924ad1` |
 | `tools/social_ops/vetting.py` | `7a02dede8aaa8b5160bf8522ef35abaf7f01f91717b29cf5612f1dabb7d39be4` |
 | `tools/social_ops/x_api.py` | `345ee4022b2e6cabd35a171e3da6721d932b9b1ceaa56211f9cc52e69b5619f6` |

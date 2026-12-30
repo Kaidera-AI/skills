@@ -1347,7 +1347,7 @@ systems, regions and approvals stay outside this public repository.
 
 ### `social-media-ops`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external","tool:code_interpreter"],"category":"sales-and-marketing","legacy":false,"name":"social-media-ops","path":"skills/sales-and-marketing/social-media-ops.SKILL.md","posture":"manual-only","review_fingerprint":"36f08b1d3c2dbccbf57584b2bef560e7eebf0e2b2910efce10c8994c2e658ab2","risk_level":"high","trust_tier":"unvetted","version":"1.0.3"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external","tool:code_interpreter"],"category":"sales-and-marketing","legacy":false,"name":"social-media-ops","path":"skills/sales-and-marketing/social-media-ops.SKILL.md","posture":"manual-only","review_fingerprint":"d930e7f0615c192a8973ca1b17655069693a0eb052a35c827be336553156b059","risk_level":"high","trust_tier":"unvetted","version":"1.0.3"} -->
 
 - **Manifest:** [social-media-ops.SKILL.md](../skills/sales-and-marketing/social-media-ops.SKILL.md)
 - **Function:** Run a brand's social channels and market listening on official routes only: publish approved posts to LinkedIn, X, Instagram, Threads and Bluesky through their APIs with the approved picture and alt text and a read-back before anything counts as published; ask fixed buyer questions of web-grounded AI answer engines weekly and record who is named and cited; read prospects' own job boards weekly for AI, data and digital roles; and vet third-party scrapers, extensions and auto-posters without running them.

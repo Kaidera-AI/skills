@@ -8,8 +8,9 @@ Error bodies are kept (trimmed), because the platforms explain refusals there.
 URLs are never echoed into an exception message: Meta's Graph API carries the
 access token in the query string.
 
-A redirect to another host carries no sign-in header, cookie or body, and a
-redirect from https to anything else is refused.
+A redirect to another host or port carries only User-Agent and Accept: no sign-in
+header, cookie or body. That includes the step from http to https. A redirect
+from https to anything else is refused.
 """
 from __future__ import annotations
 
@@ -63,17 +64,15 @@ def _context() -> ssl.SSLContext:
     return ctx
 
 
-# All that another host may see. Everything else, known sign-in header or not, stays behind.
-_CROSS_HOST_HEADERS = {"user-agent", "accept", "accept-language"}
+# All that another host or port may see. Everything else, known sign-in header or not, stays behind.
+_CROSS_HOST_HEADERS = {"user-agent", "accept"}
 
 
 def _same_host(old: str, new: str) -> bool:
-    """Same name and port; the plain http to https upgrade of one host counts as the same."""
+    """Same scheme, name and port. The step from http to https changes the port, so it does not count as the same."""
     a, b = urllib.parse.urlsplit(old), urllib.parse.urlsplit(new)
     ports = {"http": 80, "https": 443}
-    port_a, port_b = a.port or ports.get(a.scheme), b.port or ports.get(b.scheme)
-    upgrade = (a.scheme, port_a, b.scheme, port_b) == ("http", 80, "https", 443)
-    return a.hostname == b.hostname and ((a.scheme, port_a) == (b.scheme, port_b) or upgrade)
+    return (a.scheme, a.hostname, a.port or ports.get(a.scheme)) == (b.scheme, b.hostname, b.port or ports.get(b.scheme))
 
 
 class _SafeRedirect(urllib.request.HTTPRedirectHandler):
@@ -84,7 +83,10 @@ class _SafeRedirect(urllib.request.HTTPRedirectHandler):
         # The standard library never forwards a body: it follows with GET or HEAD, or not at all.
         new = super().redirect_request(req, fp, code, msg, headers, newurl)
         if new is not None and not _same_host(req.full_url, newurl):
-            new.headers = {k: v for k, v in new.headers.items() if k.lower() in _CROSS_HOST_HEADERS}
+            # A fresh request, so nothing is left over in either header store and there is no body.
+            new = urllib.request.Request(
+                new.full_url, headers={k: v for k, v in new.headers.items() if k.lower() in _CROSS_HOST_HEADERS},
+                origin_req_host=new.origin_req_host, unverifiable=True, method=new.get_method())
         return new
 
 
