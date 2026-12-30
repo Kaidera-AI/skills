@@ -32,7 +32,7 @@ One message, in this order. A packet missing any part goes back to the lead.
 - **No, or not yet**: with the reason.
 - **Question**: one at a time, answered with evidence.
 
-Silence is not a go. An agent never infers one.
+Silence is not a go. An agent never infers one. The one other form is a test the owner named beforehand as the go (page, section 1): its clean result on the same commit, written down like a go.
 
 ## 4. Expectations
 

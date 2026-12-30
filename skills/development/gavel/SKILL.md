@@ -3,7 +3,7 @@ name: gavel
 description: "Gavel - optional, advisory typed judgments for a project lead: a cheap check on a worker's return, a draft handoff, or a backlog order, with typed answers and probabilities (disposition, evidence quality, silent gaps, scope creep, irreversibility, next owner, urgency). Use it for a GUARDED return or handoff, or when you are unsure; routine work needs no check. It advises and never passes a GUARDED step. kaidera-sdlc wins. Powered by TypeSafe's System One model (Jev) through a bundled stdlib helper. Works in any project, any harness, any model."
 license: Apache-2.0
 metadata:
-  version: 1.1.1
+  version: 1.1.2
   authority: "The accountable lead plans and decides; this skill advises. It works with any harness."
   sources: "typesafe-ai/skills (MIT) and docs.typesafe.ai - System One primitives Choice, Noul, Score; confidence; HTTP API v1"
   applies_to: [lead, cpo, pm, orchestrator]
@@ -79,7 +79,6 @@ Not a code reviewer, not a gate, not a replacement for reading the receipt, and 
 ## Make it available to a lead
 
 - **Any harness, any model:** the skill is plain files. Read the files of one commit, then copy the `gavel/` directory into `.agents/skills/`. If you use an installer for plain files, name its exact version.
-- **KOS / Cortex projects:** `cortex-skill install .agents/skills/gavel --scope global` once per Cortex, then in each project `cortex-skill bind gavel --to lead --kind role`. The generated pointer (`AGENTS.md`) names it so a fresh session knows it exists.
 
 ## Files
 

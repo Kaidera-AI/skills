@@ -3,7 +3,7 @@ name: jev
 description: "Reference for installation and configuration of the shared Jev core, its Python API and CLI, result statuses, project transfer policy, and skill-family index. Open for setup and troubleshooting, not as an automatic decision-moment trigger."
 license: Apache-2.0
 metadata:
-  version: 0.1.1
+  version: 0.1.2
   authority: "Project-approved installation and role grants; typed judgments are advisory and never replace human gates"
   sources: "Gavel blob 40a69aabeb61cac84203539706f3ba62d86c306f; JEV_SOURCE.json"
   requires: "python3 (stdlib core; optional certifi CA bundle), TYPESAFE_API_KEY from the process environment for provider calls"
@@ -35,7 +35,7 @@ Only classify and send minimum summaries in categories the project's policy gran
 
 The deny scan guards an honest agent against accidentally pasting restricted material; it is **not adversarial data-loss prevention**, because a local caller who holds the key could call the endpoint directly. Overblocking ordinary policy-granted lead packets, an unsanitized outbound channel, key disclosure, and path/symlink confinement failures are blockers. Credential-shape signatures cover named common token families and are **non-exhaustive**; other content-recognition gaps and deliberate obfuscation remain residual risks. Human classification is required: a passing scan is not clearance. When in doubt, HOLD instead of sending.
 
-Known recognition residual (P4-B2): unfenced multi-line source, including Python or Go statements, and full diffs prefixed as Markdown blockquotes or bullets can pass the signature scan. Classify that material yourself and **HOLD rather than send**, even if the scan passes. Deadline residual (M3): a provider response read without a discoverable socket, or a single read that stays blocked, can outlast the configured total deadline before `error_provider` returns. If a hard elapsed-time cap is required, **HOLD rather than send**; never treat a late response as trusted evidence.
+Known recognition residual: unfenced multi-line source, including Python or Go statements, and full diffs prefixed as Markdown blockquotes or bullets can pass the signature scan. Classify that material yourself and **HOLD rather than send**, even if the scan passes. Deadline residual: a provider response read without a discoverable socket, or a single read that stays blocked, can outlast the configured total deadline before `error_provider` returns. If a hard elapsed-time cap is required, **HOLD rather than send**; never treat a late response as trusted evidence.
 
 ## TypeSafe AI binding conditions
 
@@ -48,13 +48,13 @@ When the TypeSafe AI skill is available in your project, apply these binding-spe
 
 ## CLI, input and output
 
-All commands run from the project root with `PYTHONDONTWRITEBYTECODE=1` if a clean skill tree matters. `-` reads stdin; a path reads a UTF-8 file. Structured JSON is always printed, and `--json` remains accepted. For allowed calls, interactive model selection is `jev-latest`; the official TypeSafe models page currently lists `jev-1.14.0` as the latest stable model, and this core sets it as `model_pin`. Recheck that page before changing the pin. Every actual reply records its returned `model` id; wrappers defer model selection to this shared core. Thresholds in `config/thresholds.json` are **uncalibrated advisory annotation points** and never gates.
+All commands run from the project root with `PYTHONDONTWRITEBYTECODE=1` if a clean skill tree matters. `-` reads stdin; a path reads a UTF-8 file. Structured JSON is always printed, and `--json` remains accepted. Every call uses the fixed model `model_pin` in `config/provider.json` (`jev-1.14.0`), so that cost and behaviour do not change by themselves; a new version of this skill changes it. `--latest` (in the Python API `pinned=False`) uses the moving name `jev-latest` for that one call instead. Every actual reply records its returned `model` id; wrappers defer model selection to this shared core. Thresholds in `config/thresholds.json` are **uncalibrated advisory annotation points** and never gates.
 
 | Command | Sanitized input | Caller |
 |---|---|---|
 | `lead triage <packet.json|-> --role <bound-role> --json` | Plain return text or JSON `{"dispatch":"...","return_text":"..."}` | `jev-return-triage` |
 | `lead dispatch <handoff.txt|-> --role <bound-role> --json` | Draft handoff text | `jev-handoff-check` |
-| `lead rank <items.json|-> --role <bound-role> --json` | JSON `{"context":"...","items":["nonempty item", "..."]}` | `jev-backlog-rank` |
+| `lead rank <items.json|-> --role <bound-role> --json` | JSON `{"context":"...","items":["nonempty item", "..."]}`; `context` is required and not empty | `jev-backlog-rank` |
 | `decide <request.json|-> --role <bound-role> --json` | JSON `decision`, `evidence`, `priorities`, `candidates:{id:description}`, `requirements:{id:description}`; optional `categories` and `escape_hatches` | `jev-option-decision` |
 | `verify <request.json|-> --role <bound-role> --json` | JSON `claims:["..."], evidence:"..."` (or evidence items), **explicit** `categories:{"claims":"process_receipt_summaries","evidence":"process_receipt_summaries"}` | Optional *second* call from return triage, never an added Gavel question |
 | `screen <request.json|-> --role <bound-role> --json` | JSON `{"text":"..."}`, optional `purpose` | No live wrapper/grant today |
@@ -77,8 +77,8 @@ No call writes a receipt by default. `--receipt` explicitly opts into sanitized 
 |---|---|---|
 | Bounded implementation/architecture choice | `jev-option-decision` | Admitted; lead/cpo/pm/orchestrator/developer |
 | Backlog or checklist ordering | `jev-backlog-rank` | Admitted; lead/cpo/pm/orchestrator |
-| Worker return, handback or consult | `jev-return-triage` | Admitted; lead/cpo/pm/orchestrator; receipt `verify` is an optional second step |
-| Draft handoff before sending | `jev-handoff-check` | Admitted; lead/cpo/pm/orchestrator |
+| GUARDED or unclear worker return, handback or consult | `jev-return-triage` | Admitted; lead/cpo/pm/orchestrator; receipt `verify` is an optional second step |
+| GUARDED or unclear draft handoff before sending | `jev-handoff-check` | Admitted; lead/cpo/pm/orchestrator |
 | Untrusted-content screening | — | Deferred; no public-content grant |
 | Review finding / merge readiness | — | Deferred |
 | Plan readiness | — | Deferred |

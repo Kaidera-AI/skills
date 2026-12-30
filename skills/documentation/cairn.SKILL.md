@@ -1,6 +1,6 @@
 ---
 name: cairn
-version: 1.0.1
+version: 1.0.2
 description: |
   How a project shows up on Cairn, the Kaidera project map, and stays current. Covers the files
   the project keeps, the one worker who updates them (the documentarian), enrolment, the update
@@ -26,7 +26,7 @@ kaidera:
 
 author: Kaidera
 license: Apache-2.0
-updated: 2026-11-15
+updated: 2026-12-30
 tags:
   - cairn
   - documentation
@@ -96,17 +96,19 @@ roadmap/                   the release order, if the project keeps one
 README.md                  what the project is, in a few paragraphs
 ```
 
+The examples describe an invented project, `bakery`. Every worker id is written in full, `name@project`; `cairn lint` refuses a short one.
+
 `.kaidera/board.yaml`:
 
 ```yaml
 schema: kaidera.board/v1
-project_id: portals            # stable id, lower case, never the display name
-project_name: Portals
-product: portals
+project_id: bakery             # stable id, lower case, never the display name
+project_name: Bakery
+product: bakery
 repo_kind: docs                # docs | code; a code project also keeps modules.yaml
-lead: <lead worker id>
-team: [<worker id>, <worker id>]
-reviewers: [<worker id>]
+lead: planner@bakery
+team: [builder@bakery, writer@bakery]
+reviewers: [reviewer@bakery]
 visibility: internal           # internal | customer
 ```
 
@@ -119,9 +121,9 @@ slices:
   - id: p1
     title: Workspace, CI and cluster
     status: planned            # planned | in_progress | in_review | done | blocked
-    owner: <worker id>
+    owner: builder@bakery
     plan: plans/p1/PLAN.md
-    modules: [edge-api]
+    modules: [order-api]
     started: 2026-11-12
     done: null                 # a date exactly when status is done, otherwise null
     evidence: []               # links to commits, merged changes, test runs, gate records
@@ -132,13 +134,13 @@ slices:
 ```yaml
 schema: kaidera.modules/v1
 modules:
-  - id: edge-api
-    purpose: the licence API and the payment webhook inbox
-    owner: <worker id>
-    paths: [apps/edge-api]
+  - id: order-api
+    purpose: the order API and the payment webhook inbox
+    owner: builder@bakery
+    paths: [apps/order-api]
     interfaces: [https:api.example/api/v1]
-    depends_on: [licensing, billing]
-    designs: [docs/design/portals/DETAILED-DESIGN.md]
+    depends_on: []             # ids of other modules in this file
+    designs: [docs/design/orders/DETAILED-DESIGN.md]   # a file that exists
     status: planned            # planned | in_progress | in_review | done | blocked (the same words as slices)
 ```
 
@@ -146,13 +148,13 @@ Every design, plan and decision file starts with front matter:
 
 ```yaml
 ---
-id: portals-detailed-design     # stable
-title: Portals detailed design
+id: orders-detailed-design      # stable
+title: Orders detailed design
 kind: design                    # intent | spec | design | plan | decision | research | guide
 status: draft                   # draft | review | accepted | superseded
-owner: <worker id>
+owner: builder@bakery
 updated: 2026-11-14
-links: { modules: [edge-api], decisions: [D-0007], supersedes: null }
+links: { modules: [order-api], decisions: [D-0007], supersedes: null }
 ---
 ```
 

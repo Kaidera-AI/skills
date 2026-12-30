@@ -34,6 +34,7 @@ CODE_SUFFIXES = {".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".json", "
 SKIP_DIRS = {".git", "node_modules", "dist", "build", "vendor", "__pycache__", ".venv", "venv"}
 SKIP_FILES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "Pipfile.lock"}
 MAX_FILE_BYTES = 1_000_000
+MAX_LINE_CHARS = 2000
 
 # (flag, question it answers, pattern). Patterns are deliberately specific: a
 # flag must point at code that does the thing, not at a README that mentions it.
@@ -81,17 +82,29 @@ class Finding:
     text: str
 
 
-def _files(root: Path) -> list[Path]:
-    out = []
-    for p in root.rglob("*"):
-        if any(part in SKIP_DIRS for part in p.relative_to(root).parts):
+def _files(root: Path) -> tuple[list[Path], dict[str, list[str]]]:
+    """The files to read, and by reason everything that is left out, so no gap is silent."""
+    out: list[Path] = []
+    not_read: dict[str, list[str]] = {"folders": [], "lock files": [], "large files": [], "long lines": [],
+                                      "links": [], "other file types": []}
+    for p in sorted(root.rglob("*")):
+        rel = p.relative_to(root)
+        if any(part in SKIP_DIRS for part in rel.parts[:-1]) or p.name == ".git":
             continue
-        if p.name in SKIP_FILES:
-            continue
-        if p.is_file() and not p.is_symlink() and (p.suffix.lower() in CODE_SUFFIXES or p.name.startswith(".env")):
-            if p.stat().st_size <= MAX_FILE_BYTES:
-                out.append(p)
-    return sorted(out)
+        if p.is_symlink():
+            not_read["links"].append(str(rel))
+        elif p.is_dir():
+            if p.name in SKIP_DIRS:
+                not_read["folders"].append(str(rel))
+        elif p.name in SKIP_FILES:
+            not_read["lock files"].append(str(rel))
+        elif not p.is_file() or not (p.suffix.lower() in CODE_SUFFIXES or p.name.startswith(".env")):
+            not_read["other file types"].append(str(rel))
+        elif p.stat().st_size > MAX_FILE_BYTES:
+            not_read["large files"].append(str(rel))
+        else:
+            out.append(p)
+    return out, not_read
 
 
 def _licence(root: Path) -> str:
@@ -129,11 +142,12 @@ def _git_facts(root: Path) -> dict[str, Any]:
 def scan(root: Path) -> dict[str, Any]:
     root = root.resolve()
     findings: list[Finding] = []
-    files = _files(root)
+    files, not_read = _files(root)
     for f in files:
         rel = str(f.relative_to(root))
         for n, line in enumerate(f.read_text(errors="replace").splitlines(), 1):
-            if len(line) > 2000:
+            if len(line) > MAX_LINE_CHARS:
+                not_read["long lines"].append(f"{rel}:{n}")
                 continue
             for flag, q, rx in FLAGS:
                 if rx.search(line):
@@ -147,6 +161,7 @@ def scan(root: Path) -> dict[str, Any]:
         "files_scanned": len(files), "licence": _licence(root), **_git_facts(root),
         "questions": {QUESTIONS[q]: flags for q, flags in sorted(by_q.items())},
         "findings": [asdict(f) for f in findings],
+        "not_read": not_read,
     }
 
 
@@ -162,4 +177,8 @@ def summary_lines(report: dict[str, Any], max_per_flag: int = 2) -> list[str]:
         if shown.get(f["flag"], 0) < max_per_flag:
             shown[f["flag"]] = shown.get(f["flag"], 0) + 1
             lines.append(f"    {f['file']}:{f['line']}  [{f['flag']}]  {f['text']}")
+    for reason, names in report["not_read"].items():
+        if names:
+            more = f" and {len(names) - 5} more (--json lists all)" if len(names) > 5 else ""
+            lines.append(f"Not read: {len(names)} {reason}: {', '.join(names[:5])}{more}")
     return lines

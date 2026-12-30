@@ -1,6 +1,7 @@
-# Development lead rule — version 1.0.0
+# Development lead rule — version 1.0.1
 
-Load only when the resolved project type is development. Use development-workflow
+Load only when the resolved project type is development and the project has chosen
+this heavier profile; kaidera-sdlc wins where the two differ. Use development-workflow
 as the selected lifecycle owner. Read the explicit repository capability before
 tools; repository-off means ordinary workspace/artifact evidence and no Git probes.
 Require an accepted plan, one named bounded task, observable proof, independent code

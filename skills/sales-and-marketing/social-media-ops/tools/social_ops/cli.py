@@ -20,12 +20,16 @@ Credentials come from the environment only, never from arguments:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
+import io
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 from . import ai_visibility, bluesky, hiring, http, linkedin, meta, redirect_checks, vetting, x_api
 
@@ -98,6 +102,10 @@ def cmd_publish(args: argparse.Namespace) -> int:
     _print(result)
     if not live:
         print("DRY RUN: nothing was posted. Add --live once the copy and picture are approved.", file=sys.stderr)
+    if result.get("truncated"):
+        print(f"ERROR: the post is live but cut off, its end is missing: {result.get('url')}. Do not post it again.",
+              file=sys.stderr)
+        return 1
     return 0
 
 
@@ -139,6 +147,8 @@ def cmd_hiring(args: argparse.Namespace) -> int:
     if args.action == "discover":
         _print([hiring.discover(u) for u in args.urls])
         return 0
+    if not args.config:
+        raise SystemExit("hiring run needs --config: a JSON file with the accounts to read")
     cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
     result = hiring.collect(cfg["accounts"], patterns=cfg.get("role_patterns") or None,
                             exclude=cfg.get("exclude") or hiring.DEFAULT_EXCLUDE)
@@ -164,18 +174,46 @@ def cmd_vet(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cut_off_post_exit(live_text: str) -> int:
+    """Exit code of a live LinkedIn publish whose read-back is live_text. Nothing is sent."""
+    env = {"LINKEDIN_ACCESS_TOKEN": "invented", "LINKEDIN_AUTHOR_URN": "urn:li:person:invented"}
+    with mock.patch.dict(os.environ, env), \
+            mock.patch.object(linkedin, "create_post", return_value="urn:li:share:1"), \
+            mock.patch.object(linkedin, "get_post", return_value={"commentary": live_text}), \
+            contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        return main(["publish", "linkedin", "--text", "the start and the end", "--live"])
+
+
+def _vet_names_unread() -> bool:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "dist").mkdir()
+        (root / "dist" / "a.js").write_text("x")
+        (root / "yarn.lock").write_text("x")
+        (root / "big.js").write_text("x\n" * vetting.MAX_FILE_BYTES)
+        (root / "min.js").write_text("ok\n" + "x" * (vetting.MAX_LINE_CHARS + 1))
+        (root / "tool.exe").write_text("x")
+        report = vetting.scan(root)
+    return report["not_read"] == {"folders": ["dist"], "lock files": ["yarn.lock"], "large files": ["big.js"],
+                                  "long lines": ["min.js:2"], "links": [], "other file types": ["tool.exe"]} and \
+        any(line.startswith("Not read:") for line in vetting.summary_lines(report))
+
+
 def cmd_selftest(_: argparse.Namespace) -> int:
     checks = {
         "linkedin escape keeps the tail": linkedin.escape_commentary("a (b) | c @d #e") == "a \\(b\\) \\| c \\@d #e",
         "bluesky link facet uses byte offsets": bluesky.link_facets("é https://a.example/x")[0]["index"] ==
         {"byteStart": 3, "byteEnd": 22},
         "threads counts emoji as bytes": meta.threads_length("ab\U0001F600") == 6,
-        "role match is word bounded": hiring.labels_for("Transport planner", "", hiring.compile_patterns()) == [] and
+        "role match is word bounded": hiring.labels_for("HTML template editor", "", hiring.compile_patterns()) == [] and
         hiring.labels_for("Senior Data Engineer", "", hiring.compile_patterns()) == ["data"],
         "AI answer names and ranks": ai_visibility.analyse(
             "Try Acme or Brandly.", ["https://www.brandly.io/a"], {"name": "Brandly", "domains": ["brandly.io"]},
             [{"name": "Acme"}])["brand_rank"] == 2,
         "x scope check": x_api.has_scope("tweet.write media.write") and not x_api.has_scope("tweet.write"),
+        "cut-off LinkedIn post ends with an error": _cut_off_post_exit("the start only") == 1 and
+        _cut_off_post_exit("the start and the end") == 0,
+        "vet names what it did not read": _vet_names_unread(),
         **redirect_checks.run(),
     }
     for name, ok in checks.items():

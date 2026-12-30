@@ -28,11 +28,11 @@ Start with [Kaidera SDLC](docs/KAIDERA-SKILLS-CATALOG.md#kaidera-sdlc) to choose
 | Category | Description | Count |
 | --- | --- | --- |
 | `context/` | Project and workspace awareness | 2 |
-| `development/` | Code writing, review, testing | 26 |
+| `development/` | Code writing, review, testing | 27 |
 | `devops/` | Deployment, infrastructure, CI/CD | 3 |
-| `documentation/` | Specs, docs, changelogs, writing voice | 2 |
+| `documentation/` | Specs, docs, changelogs, writing voice | 3 |
 | `legacy/` | Retired EnGenAI-era material, kept as reference | 21 |
-| `research/` | Research briefs, company research and evidence | 3 |
+| `research/` | Research briefs, company research and evidence | 4 |
 | `sales-and-marketing/` | Lead generation, outreach, social publishing and market listening | 4 |
 | `security/` | Auditing, scanning, incident response | 1 |
 

@@ -1,9 +1,9 @@
 ---
 name: scope-work-gate
-version: 2.0.0
+version: 2.0.1
 description: |
-  Pointer only. Scope and ownership are covered by the lanes in kaidera-sdlc
-  3.0.0; this is not a step to run before routine work.
+  Pointer only. Scope and ownership are covered by the lanes in kaidera-sdlc;
+  this is not a step to run before routine work.
 
 kaidera:
   category: context
@@ -19,7 +19,7 @@ kaidera:
 
 author: Kaidera
 license: Apache-2.0
-updated: 2026-12-05
+updated: 2026-12-30
 tags: [scope, ownership, roles, orchestration, delivery]
 
 parameters:

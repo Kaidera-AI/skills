@@ -1,6 +1,6 @@
 # Jev question catalogue and rationale
 
-The Gavel section below is carried verbatim from `.agents/skills/gavel/references/questions.md` at `origin/main` commit `9ccc6cc27e4448a551d533a938bfef962cf34a4f`. Its request-building helper is Git blob `40a69aabeb61cac84203539706f3ba62d86c306f` (`gavel.py` SHA-256 `b13177b3ad90fb67f445d6126861b66b79244cd5496ad496a06c0a51ffc06cc8`). `config/questions/lead.json` preserves TRIAGE/DISPATCH/RANK wording and key order; `tests/parity/` checks the actual request bytes. The original Gavel source is unchanged.
+The Gavel section below is carried verbatim from `skills/development/gavel/references/questions.md` in `Kaidera-AI/skills` at commit `973d5add6104d94448234eb0b4712ea1abadc4a7` (gavel 1.0.0). Its request-building helper is Git blob `40a69aabeb61cac84203539706f3ba62d86c306f` (`gavel.py` SHA-256 `b13177b3ad90fb67f445d6126861b66b79244cd5496ad496a06c0a51ffc06cc8`). `config/questions/lead.json` preserves TRIAGE/DISPATCH/RANK wording and key order.
 
 ## Gavel catalogue (unchanged)
 
@@ -26,7 +26,7 @@ Two Scores per item, `gate_blocking` and `risk_if_delayed`; the composite is the
 ## Wording history
 - 0.1.0: first set. A pre-release probe with the phrasing "claims success while its own evidence shows the deliverable is missing" scored only 0.23 on a silent-failure case; the shipped `silent_gap` wording ("presents the work as complete while one dispatched step was skipped, deferred, or left unproven without saying so plainly") scored 0.62 on the same case. Phrase gaps as omissions, not as contradictions.
 
-## New core primitives (W1/W2; no calibration claims)
+## New core primitives (no calibration claims)
 
 - `VERIFY` asks one Choice per claim: does the supplied evidence support, contradict or say nothing about it? With multiple evidence items, a separate source Choice identifies the cited item or `none`. This is an **optional second** call after Gavel triage if a receipt claim needs testing, never another TRIAGE question. The `confident_at` starting point (0.8) is informed by `jkudish/jev-mcp@108d61ec0442aef3d212dcc6a18a5f3cf3ce4fda` (`src/index.ts:153-158`, `jev_verify`). Its label does not accept a claim.
 - `SCREEN` asks independent Noul questions about instructions aimed at an AI agent and readable substance, with task relevance only when a purpose is supplied. `block_at` 0.75 and `review_at` 0.25 are informed by that pinned `jev-mcp` source (`src/index.ts:273-274`, `jev_screen`). These are annotations only, never a filter action or a statement that text is safe. `public_external_content` requires an explicit project grant; the local no-key heuristic can only flag review.

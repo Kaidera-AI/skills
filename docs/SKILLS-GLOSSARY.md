@@ -2,7 +2,7 @@
 
 Status: **human-facing index; the manifests and the catalogue remain authoritative**
 
-Published skills covered: **62**
+Published skills covered: **65**
 
 Rendered by `scripts/render-glossary.js` from the built marketplace, the catalogue
 markers and the authored prose in `scripts/glossary-prose.json`. Skill names, categories
@@ -27,23 +27,23 @@ the manifest wins and this file is stale — fix it in the same commit.
 | Category | Published |
 |---|---:|
 | `context/` | 2 |
-| `development/` | 26 |
+| `development/` | 27 |
 | `devops/` | 3 |
-| `documentation/` | 2 |
+| `documentation/` | 3 |
 | `legacy/` | 21 |
-| `research/` | 3 |
+| `research/` | 4 |
 | `security/` | 1 |
 | `sales-and-marketing/` | 4 |
-| **Total** | **62** |
+| **Total** | **65** |
 
 | Posture | Published |
 |---|---:|
-| Bounded candidate | 20 |
-| Reference-only | 16 |
+| Bounded candidate | 22 |
+| Reference-only | 17 |
 | Manual-only | 16 |
 | Rework before use | 10 |
 
-Legacy entries: **21** of 62 are filed under `legacy/`. 19 of them still name the retired product or its domains outright; the other 2 (`code-review` and `deploy-to-dev`) do not, and are legacy for stale escalation, kill-switch, organisation-scope and sprint-log controls, or because redaction removed their only product reference.
+Legacy entries: **21** of 65 are filed under `legacy/`. 19 of them still name the retired product or its domains outright; the other 2 (`code-review` and `deploy-to-dev`) do not, and are legacy for stale escalation, kill-switch, organisation-scope and sprint-log controls, or because redaction removed their only product reference.
 
 None of the 21 declares any capability, yet several bodies describe installs,
 live production diagnostics, database and cluster access, Git mutation or deployment.
@@ -144,6 +144,7 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`assumption-validation`](../skills/development/assumption-validation.SKILL.md) | `development` | Separates “the code is correct” from “this costly, customer-visible assumption is supported”. | Run before ranking, pricing, quota, default or migration changes that tests cannot judge. | Bounded candidate |
 | [`backend-context`](../skills/legacy/backend-context.SKILL.md) | `legacy` | Legacy FastAPI service-layer, async DB access, authentication, middleware and security conventions. | Orientation inside old backend code; resolve every fact against the owning repository. | Reference-only, legacy |
 | [`cairn`](../skills/documentation/cairn.SKILL.md) | `documentation` | Keeps a project current on Cairn, the project map: its contract files, the documentarian as the one writer, enrolment, the update loop and the checks. | Every team updates Cairn the same way, from files on the machine, so the dashboards never drift or get typed by hand. | Bounded candidate |
+| [`clear-english`](../skills/documentation/clear-english.SKILL.md) | `documentation` | Rules and invented before-and-after examples for technical English that someone acts on. | Orders, warnings, steps, reports and product messages say one thing and keep every condition. | Reference-only |
 | [`cloud-agnostic-policy`](../skills/devops/cloud-agnostic-policy.SKILL.md) | `devops` | Reviews infrastructure choices for portability and blocks undeclared provider-specific managed primitives. | Apply before architecture locks in; enforces portable, upstream-OSS-only infrastructure. | Manual-only |
 | [`code-review`](../skills/legacy/code-review.SKILL.md) | `legacy` | Legacy two-stage checklist: specification compliance, then code quality, ending in a verdict. | Historical reference only; its merge and log postconditions exceed its no-tool contract. | Rework before use, legacy |
 | [`container-build`](../skills/legacy/container-build.SKILL.md) | `legacy` | Legacy multi-stage image builds, non-root UID, hardening, CI build pipeline and registry push. | Hardening ideas; note it disagrees with `k8s-deploy` on region and service names. | Reference-only, legacy |
@@ -159,6 +160,7 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`gavel`](../skills/development/gavel.SKILL.md) | `development` | Optional advisory checks on returns, draft handoffs, and backlog order for a lead. | Use for a GUARDED return or handoff, or when a lead wants an extra opinion. | Bounded candidate |
 | [`git-workflow`](../skills/legacy/git-workflow.SKILL.md) | `legacy` | Legacy conventional commits, branch strategy, sprint branching, pull-request process and merge rules. | Describes Git mutation under a no-tool manifest; rework before use. | Rework before use, legacy |
 | [`gsd-core`](../skills/development/gsd-core.SKILL.md) | `development` | GSD planning, working slices, and resumption under kaidera-sdlc. | Use the GSD method when work needs a plan or when you resume an interrupted slice. | Bounded candidate |
+| [`hotspot-first-rust`](../skills/development/hotspot-first-rust.SKILL.md) | `development` | Plans and carries out an approved conversion to Rust slice by slice, from the measured hotspots on. | Use when the conversion is decided; every slice is compared with the original before the next one. | Bounded candidate |
 | [`human-voice`](../skills/documentation/human-voice.SKILL.md) | `documentation` | Drafts, rewrites or audits public prose so it carries checkable specifics and a named person’s voice. | Removes machine-generic copy from posts, articles, email, decks, newsletters and web pages. | Reference-only |
 | [`hyperframes`](../skills/development/hyperframes.SKILL.md) | `development` | Author and locally render deterministic HTML video compositions and motion graphics. | An exported film, motion graphic or operation on an existing HyperFrames composition. | Bounded candidate |
 | [`incident-response`](../skills/legacy/incident-response.SKILL.md) | `legacy` | Legacy incident runbook: classification, blast-radius containment, kill switch, evidence, post-incident review. | Its containment-before-preservation ordering is unsafe; rebuild human-gated before any use. | Rework before use, legacy |
@@ -197,6 +199,7 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`unlazy`](../skills/development/unlazy.SKILL.md) | `development` | An optional completion technique for long or multi-part BUILD work. | Use when a substantial task can return with unchecked or missing parts. | Bounded candidate |
 | [`visual-design-production`](../skills/development/visual-design-production.SKILL.md) | `development` | Static visual craft: hierarchy, grid, exact text/marks, brand composition and inspected export. | Makes Gem’s still-production methods reusable without copying a customer brand. | Bounded candidate |
 | [`web-interface-guidelines`](../skills/development/web-interface-guidelines.SKILL.md) | `development` | Review named web UI files against the pinned local Vercel guideline snapshot. | Apply repeatable web implementation guidance with stack and product context, without a live fetch. | Reference-only |
+| [`web-reader`](../skills/research/web-reader.SKILL.md) | `research` | Reads the text of one public web page with curl, after a check that the address is public. | A page stays untrusted data, redirects are checked again, and an empty page is reported as unread. | Bounded candidate |
 | [`workspace-context`](../skills/legacy/workspace-context.SKILL.md) | `legacy` | Legacy workspace identity, tech stack, team structure, terminology and development principles. | Orientation only; it names a retired organisation and product. | Reference-only, legacy |
 
 ---

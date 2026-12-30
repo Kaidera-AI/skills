@@ -8,7 +8,7 @@ Models write code faster than people can read it. Without a method, that speed g
 
 ## 2. The way, in one paragraph
 
-Every task takes one of three lanes. FAST is the default: do it, look at the result, report one line. BUILD (more than one sitting, or shared interfaces): five lines of plan, slices that run, tests and CI as the review. GUARDED (live customer data, deletes, credentials or keys, money, anything public or external): one backup or rollback, one reviewer, one pass, and your go for a release. Agents pull the top item they can do and start. Every idea you mention goes into the idea list the same turn, in your words, and only you close it.
+Every task takes one of three lanes. FAST is the default: do it, look at the result, end with a short receipt. BUILD (more than one sitting, or shared interfaces): five lines of plan, slices that run, tests, and one reading by somebody else. GUARDED (live customer data, deletes, credentials or keys, money, anything public or external): one backup or rollback, one reviewer, one pass, and your go for a release. Agents pull the top item they can do and start. Every idea you mention goes into the idea list the same turn, in your words, and only you close it.
 
 ## 3. What is expected
 

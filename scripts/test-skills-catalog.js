@@ -53,6 +53,8 @@ const posturePolicy = new Map([
     'jev-option-decision',
     'jev-return-triage',
     'cairn',
+    'hotspot-first-rust',
+    'web-reader',
 ])],
   ['reference-only', new Set([
     'web-interface-guidelines',
@@ -70,6 +72,7 @@ const posturePolicy = new Map([
     'security-context',
     'workspace-context',
       'human-voice',
+      'clear-english',
       'prompt-master',
 ])],
   ['manual-only', new Set([
@@ -157,6 +160,9 @@ const currentSourceSkills = new Set([
     'cloud-agnostic-policy',
     'deploy-gate',
     'human-voice',
+    'clear-english',
+    'hotspot-first-rust',
+    'web-reader',
     'cairn',
     'infra-naming-gate',
     'gavel',

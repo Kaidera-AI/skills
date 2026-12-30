@@ -1,6 +1,6 @@
 ---
 name: ultrareview
-version: 1.1.1
+version: 1.1.2
 description: |
   Comprehensive, evidence-cited, read-only whole-codebase or module health audit. Fans the codebase
   across independent review dimensions (correctness, security, change-risk,
@@ -17,9 +17,14 @@ description: |
 kaidera:
   category: development
   trust_tier: unvetted
-  risk_level: low
-  capabilities_required: []
-  allowed_domains: []
+  risk_level: medium
+  capabilities_required:
+    - tool:file_read
+    - tool:code_interpreter
+    - tool:file_write
+  allowed_domains:
+    - github.com
+    - code.claude.com
   content_hash: ""
   signed_by: ""
   last_reviewed: ""
@@ -27,14 +32,14 @@ kaidera:
 
 author: Kaidera
 license: Apache-2.0
-updated: 2026-08-24
+updated: 2026-12-30
 tags: [code-review, quality, security, change-risk, blast-radius, adversarial-verify, read-only]
 
 parameters:
   repo_path:
     type: string
     required: true
-    description: Absolute path (or URL) of the codebase / module to review.
+    description: Absolute local path of the codebase / module to review.
   scope:
     type: string
     required: false
@@ -53,6 +58,7 @@ parameters:
     description: If true, apply minimal fixes for confirmed findings and re-verify. Default false (read-only).
 
 safety_constraints:
+  - tool:code_interpreter runs read-only Git and search commands in review mode; tool:file_write is for fix_mode only.
   - Read-only by default. Never modify, commit, push, merge, tag, or deploy unless fix_mode is explicitly enabled AND the user has confirmed.
   - Every finding must cite evidence from a fresh read in THIS run (file_path:line). No recalling from memory or prior turns.
   - Never fabricate findings, line numbers, SHAs, or test results. If a claim cannot be verified this run, mark it "unverified" — do not state it as fact.
@@ -95,7 +101,7 @@ HIGH/CRITICAL finding so only real, evidence-backed issues survive.
 
 | Param | Required | Default | Meaning |
 |-------|----------|---------|---------|
-| `repo_path` | yes | — | Codebase path/URL to review |
+| `repo_path` | yes | — | Local codebase path to review |
 | `scope` | no | whole repo | Sub-path, glob, or file list |
 | `focus` | no | — | Extra-depth area (dimensions still all run) |
 | `depth` | no | `standard` | `quick` / `standard` / `deep` |
@@ -107,7 +113,8 @@ HIGH/CRITICAL finding so only real, evidence-backed issues survive.
 
 Establish ground truth before reviewing.
 
-1. Resolve `repo_path` and `scope`. Enumerate the in-scope file set (e.g.
+1. Resolve `repo_path` and `scope`. Only a local path is accepted; for a URL, ask
+   the user for a local checkout and fetch nothing. Enumerate the in-scope file set (e.g.
    `git ls-files`, `rg --files`, or `find`). Record the count.
 2. Read the module's README / AGENTS.md / contributing docs for stated
    conventions and contracts.
@@ -323,11 +330,13 @@ confirms. In Fix Mode:
 
 This skill merges two sources:
 
-1. The structured ultra-review workflow used in Claude Code code review —
+1. The structured ultra-review workflow used in Claude Code code review
+   ([documentation](https://code.claude.com/docs/en/ultrareview)) —
    sequential/parallel dimension review with adversarial verification of each
    finding before it is reported as real.
 2. Review dimensions and honest-degradation discipline derived from the
-   repowise codebase-intelligence model (JIT change-risk from git diff-shape,
+   [repowise](https://github.com/repowise-dev/repowise) codebase-intelligence
+   model (JIT change-risk from git diff-shape,
    code-health biomarkers, dead-code, blast-radius, git hotspots/prior-defects,
    output-budget-aware omission, `no_data`/`approximate`/`partial` tiers).
 

@@ -1,6 +1,6 @@
 ---
 name: human-voice
-version: 1.0.2
+version: 1.0.3
 description: |
   Rewrite, audit, or draft public-facing prose so it uses checkable specifics
   and preserves a named person's actual voice instead of generic machine-like
@@ -79,7 +79,7 @@ Do **not** invoke this skill when:
 
 2. **Run the vocabulary pass.** Search the documented overuse list below. Density is the tell, these words travel in packs, so one hit usually means five. Delete each one and write the fact that the adjective was standing in for. → verify: the regular expression in §Search returns fewer than two hits per thousand words, and every hit that survives is deliberate.
 
-3. **Run the structure pass.** Remove negative parallelism, unearned triplets, copula avoidance, participial significance-tails, the challenges-and-future-prospects close, and the closing summary paragraph. → verify: zero matches for `not just|not only|it'?s not .*, it'?s`; every trailing `-ing` clause deleted without loss of meaning; the final paragraph says something the piece has not already said.
+3. **Run the structure pass.** Remove negative parallelism, unearned triplets, copula avoidance, participial significance-tails, the challenges-and-future-prospects close, and the closing summary paragraph. → verify: zero matches for `not just|n['’]t just|not only|it'?s not .*, it'?s`; every trailing `-ing` clause deleted without loss of meaning; the final paragraph says something the piece has not already said.
 
 4. **Run the specificity pass.** Every paragraph carries at least one checkable item, number, date, name, quotation, place, error message. At least one claim in the piece must be arguable. Something must be admitted, conceded or left open. → verify: read the opening line in isolation; if it could head a thousand other pieces, it fails.
 
@@ -161,7 +161,7 @@ Longer worked rewrites, including a same-content-two-voices comparison: `./EXAMP
 ### Search
 
 ```
-additionally|align(s|ed)? with|boasts|bolstered|crucial|deep dive|delv(e|es|ing)|emphasi[sz]ing|enduring|enhanc(e|es|ing|ement)|foster(s|ing)|garner(s|ed)?|highlight(s|ing)?|interplay|intricate|intricacies|landscape|meticulous(ly)?|pivotal|robust|showcas(e|es|ing)|tapestry|testament|underscor(e|es|ing)|valuable|vibrant|seamless(ly)?|comprehensive|navigat(e|ing)|leverag(e|ing)|realm|not just|not only|it'?s important to note|worth noting|in conclusion|in summary|experts (say|argue|believe)|faces (several )?challenges|commitment to|groundbreaking|renowned|nestled
+additionally|align(s|ed)? with|boasts|bolstered|crucial|deep dive|delv(e|es|ing)|emphasi[sz]ing|enduring|enhanc(e|es|ing|ement)|foster(s|ing)|garner(s|ed)?|highlight(s|ing)?|interplay|intricate|intricacies|landscape|meticulous(ly)?|pivotal|robust|showcas(e|es|ing)|tapestry|testament|underscor(e|es|ing)|valuable|vibrant|seamless(ly)?|comprehensive|navigat(e|ing)|leverag(e|ing)|realm|not just|n['’]t just|not only|it'?s important to note|worth noting|in conclusion|in summary|experts (say|argue|believe)|faces (several )?challenges|commitment to|groundbreaking|renowned|nestled
 ```
 
 ### What human writing actually looks like

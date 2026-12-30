@@ -29,7 +29,9 @@ def rank(text, *, role="lead", **kwargs):
     payload = json.loads(text)
     if not isinstance(payload, dict) or not isinstance(payload.get("items"), list) or not payload["items"] or not all(isinstance(item, str) and item.strip() for item in payload["items"]):
         return JevResult("error_validation", reason="Gavel rank requires nonempty items")
-    context = payload.get("context", "")
+    context = payload.get("context")
+    if not isinstance(context, str) or not context.strip():
+        return JevResult("error_validation", reason="Gavel rank requires a nonempty context: state the dependencies, or that there are none")
     results = []
     usage = {"input_tokens": 0, "output_tokens": 0}
     for item in payload["items"]:

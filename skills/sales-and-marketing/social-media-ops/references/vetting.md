@@ -6,7 +6,7 @@ Owners and colleagues send repositories that promise reach: "post everywhere fro
 python3 tools/social-ops.py vet path/to/clone
 ```
 
-The scan reads the code and reports red flags with file and line, plus the licence and last commit. It is triage, not a verdict. Read the flagged lines, then answer four questions:
+The scan reads the code and reports red flags with file and line, plus the licence and last commit. It does not read dependency and build folders, lock files, files over 1 MB, lines over 2,000 characters, links or file types it does not know; the report names them under "Not read". A shipped `dist/` or a minified file is where bad code hides best, so look there yourself. It is triage, not a verdict. Read the flagged lines, then answer four questions:
 
 1. **Does it get past a site's blocks?** Stealth or fingerprint plugins, proxy pools or paid unblockers, user-agent rotation, CAPTCHA solving, robots.txt switched off. If yes, it is out, whatever it costs and however good the data is. Its value is the evasion.
 2. **Does it drive a real account?** A stored account password, a login form filled by script, saved session cookies, a web composer filled and submitted. If yes, the account is what is at risk, and for a founder that is their personal profile.

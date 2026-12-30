@@ -4,6 +4,7 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sys
@@ -11,7 +12,7 @@ import tempfile
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from jevkit.client import JevResult
+from jevkit.client import JevResult, ask
 from jevkit import primitives, sanitize, validate
 from jevkit.playbooks import lead
 from jevkit.primitives import jev_verify, jev_screen, jev_decide
@@ -35,6 +36,7 @@ def _parser():
         action.add_argument("source", help="UTF-8 input file or - for stdin")
         action.add_argument("--role", default="lead", help="Declared policy-role selector, not authentication or proof of caller identity")
         action.add_argument("--project", help="Project key for its project-owned transfer policy")
+        action.add_argument("--latest", action="store_true", help="Use the moving model name instead of the fixed model")
         action.add_argument("--receipt", action="store_true", help="Opt in to a git-ignored, retention-bounded local receipt")
         action.add_argument("--json", action="store_true", help="Structured result (the default; retained for Gavel compatibility)")
     for name in ("verify", "screen", "decide"):
@@ -42,6 +44,7 @@ def _parser():
         action.add_argument("source", help="UTF-8 JSON file or - for stdin")
         action.add_argument("--role", required=True, help="Required declared policy-role selector, not authentication or proof of caller identity")
         action.add_argument("--project", help="Project key for its project-owned transfer policy")
+        action.add_argument("--latest", action="store_true", help="Use the moving model name instead of the fixed model")
         action.add_argument("--receipt", action="store_true", help="Opt in to a git-ignored, retention-bounded local receipt")
         action.add_argument("--json", action="store_true", help="Structured result (the default)")
     return parser
@@ -59,7 +62,7 @@ def _check_max_envelopes(limits, provider):
         assert validate.questions_valid(questions, limits)
         state_bytes = len(json.dumps(state).encode())
         longest_question = max(len(json.dumps(question).encode()) for question in questions.values())
-        body = json.dumps({"state": state, "model": max((provider["model_default"], provider["model_pin"]), key=len), "questions": questions}).encode()
+        body = json.dumps({"state": state, "model": max((provider["model_latest"], provider["model_pin"]), key=len), "questions": questions}).encode()
         assert (state_bytes + longest_question) * 10 <= limits["max_context_token_bound"] * 9
         assert len(body) * 10 <= limits["max_request_token_bound"] * 9
         sizes["decide" if "decision" in state else "verify"] = (state_bytes, longest_question, len(body))
@@ -83,7 +86,7 @@ def _selftest():
     receipts = sanitize.config("receipts.json")
     maps = sanitize.config("questions/lead.json")
     assert provider["credential_env"] == "TYPESAFE_API_KEY" and provider["legacy_credential_env"] == "JEV_API_KEY"
-    assert provider["endpoint"].startswith("https://") and all(isinstance(provider[key], str) and provider[key] for key in ("model_default", "model_pin"))
+    assert provider["endpoint"].startswith("https://") and all(isinstance(provider[key], str) and provider[key] for key in ("model_latest", "model_pin"))
     assert provider["request_timeout_s"] > 0 and provider["total_deadline_s"] > 0 and provider["max_retries"] >= 0
     assert provider["backoff_initial_s"] >= 0 and provider["backoff_max_s"] >= provider["backoff_initial_s"] and 0 <= provider["backoff_jitter"] <= 1
     assert provider["total_deadline_s"] >= provider["request_timeout_s"] + provider["backoff_initial_s"] * (1 + provider["backoff_jitter"])
@@ -117,6 +120,15 @@ def _selftest():
             assert status == "abstained_policy"
             status, _, _ = sanitize.check({"summary": "/Users/example/private"}, category, role="lead", project="fixture")
             assert status == "abstained_deny_pattern"
+            models = []
+
+            def refuse(req, timeout):
+                models.append(json.loads(req.data)["model"])
+                return 400, b""
+            with patch.dict(os.environ, {"TYPESAFE_API_KEY": "0" * 40}):
+                for options in ({}, {"pinned": False}):
+                    assert ask({"summary": "Synthetic process receipt"}, maps["TRIAGE"], role="lead", categories=category, project="fixture", transport=refuse, **options).status == "error_provider"
+            assert models == [provider["model_pin"], provider["model_latest"]]
     return f"selftest ok: {len(maps['TRIAGE'])} triage, {len(maps['DISPATCH'])} dispatch, {len(maps['RANK'])} rank questions; config, redactor and three-layer sanitizer validated offline; max envelopes (state + longest question = context, full request): decide {envelopes['decide']}, verify {envelopes['verify']}"
 
 class PacketFieldError(ValueError):
@@ -189,7 +201,7 @@ def _run(arguments, transport):
         print(_selftest())
         return 0
     text = sys.stdin.read() if arguments.source == "-" else Path(arguments.source).read_text()
-    opts = {"role": arguments.role, "project": arguments.project, "receipt": arguments.receipt, "transport": transport}
+    opts = {"role": arguments.role, "project": arguments.project, "receipt": arguments.receipt, "pinned": not arguments.latest, "transport": transport}
     if arguments.command == "lead":
         result = getattr(lead, arguments.moment)(text, **opts)
     else:

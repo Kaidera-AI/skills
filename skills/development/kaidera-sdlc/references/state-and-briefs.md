@@ -1,4 +1,4 @@
-# State file and sub-agent brief (kaidera-sdlc 3.6.0, section 6)
+# State file and sub-agent brief (kaidera-sdlc 3.7.0, section 6)
 
 The page says when to use each. These are the formats.
 

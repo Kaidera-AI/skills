@@ -1,6 +1,6 @@
 ---
 name: jev-backlog-rank
-version: 0.1.1
+version: 0.1.2
 description: "Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority."
 kaidera:
   category: development
@@ -19,10 +19,10 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev-backlog-rank
-    content_sha256: cc4cc7bd10be0736d47030a12c34dc77a0b4bb40080ac5b67abb98647d21be6b
+    content_sha256: f38794ef4634c8bcf10b2241b2800bcfc8f97d2933111ee58644829c31633117
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-12-29
+updated: 2026-12-30
 tags: ["jev", "gavel", "backlog", "prioritisation"]
 attribution_author: TypeSafe AI and Joey Kudish
 attribution_url: https://github.com/jkudish/jev-mcp
@@ -49,7 +49,7 @@ Model selection belongs to the shared core configuration; this wrapper does not 
 
 From the project root run `python3 .agents/skills/jev/tools/jev.py --version` **before** loading items. If it fails or reports below `jev 0.1.1`, STOP and report that the jev core is missing or incompatible; never install, copy or fetch it during a task. Installation at project scope is an operator action through the project's approved skill-install process; a global core cannot find the project policy and abstains. No second client, key reader or local policy may be invented; `requires` metadata does not install the core.
 
-Put only sanitized summaries in a JSON file (or pass `-` for stdin). Name dependencies explicitly in `context`, preferably as facts, not an implied prose graph:
+Put only sanitized summaries in a JSON file (or pass `-` for stdin). `context` is required and must not be empty: a list without it is refused. Name dependencies explicitly in it, preferably as facts, not an implied prose graph; if there are none, say so:
 
 ```json
 {"context":"Synthetic item A blocks gate G; item B needs A first.","items":["A: collect a SHA-256 receipt","B: summarize the later check"]}
@@ -81,7 +81,7 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 
 | Relative file | SHA-256 |
 |---|---|
-| `CHANGELOG.md` | `1581e5c4954bfb169185c881f8c8f02106690b377327cefbfc0f3416cb22f61a` |
+| `CHANGELOG.md` | `0d9ccc699c819e148c09e50285fcfb3afeb4aa60b92071c1824f3b7960b2c307` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
 | `NOTICE` | `d6b54287e0480f1fb9bf2709515b971b5f353d7f34c11fa38cea03a3d0bd54f8` |
-| `SKILL.md` | `1ba3f063d6fcfa610efe674dd647cce7c0ca272b96605b171efad9442dcdf105` |
+| `SKILL.md` | `b3259d9b77dd7187833dc781a27208308d909fe26fb5a25615ee71ecbeeeff7d` |

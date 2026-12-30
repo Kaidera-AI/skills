@@ -2,7 +2,8 @@
 
 Every code change receives both an independent AI review and an independent human
 review before integration/release. For all other AI-created or materially changed
-files, the human file-review record is still mandatory. QA tests behavior; it is not
+files, the human file-review record is still mandatory. This is a rule of this heavier
+profile; kaidera-sdlc does not ask for it and wins where the two differ. QA tests behavior; it is not
 another name for code review.
 
 ## Inputs and independence
@@ -13,8 +14,8 @@ context, acceptance criteria, tool/test evidence, risk and security notes, and k
 limitations. If files, generated output, policy, or material configuration changes,
 the relevant reviews and evidence must be repeated.
 
-The author cannot issue the independent AI or human verdict. the independent code reviewer cannot review her
-own generated work. The named human reviewer must authenticate and record their own
+The author cannot issue the independent AI or human verdict. The independent code reviewer cannot review
+their own generated work. The named human reviewer must authenticate and record their own
 decision. For conflicts, route to another qualified reviewer. High-risk domain
 changes may require a second domain approver; specify this at planning.
 

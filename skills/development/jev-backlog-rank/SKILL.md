@@ -3,7 +3,7 @@ name: jev-backlog-rank
 description: "Use when a lead must inspect the ordering of a nonempty backlog or checklist against stated gate dependencies and delay risk."
 license: Apache-2.0
 metadata:
-  version: 0.1.1
+  version: 0.1.2
   requires: "jev core at .agents/skills/jev version >=0.1.1; python3"
   applies_to: [lead, cpo, pm, orchestrator]
   authority: "Project-approved installation and role grants; rankings remain advisory to the accountable human"
@@ -19,7 +19,7 @@ Model selection belongs to the shared core configuration; this wrapper does not 
 
 From the project root run `python3 .agents/skills/jev/tools/jev.py --version` **before** loading items. If it fails or reports below `jev 0.1.1`, STOP and report that the jev core is missing or incompatible; never install, copy or fetch it during a task. Installation at project scope is an operator action through the project's approved skill-install process; a global core cannot find the project policy and abstains. No second client, key reader or local policy may be invented; `requires` metadata does not install the core.
 
-Put only sanitized summaries in a JSON file (or pass `-` for stdin). Name dependencies explicitly in `context`, preferably as facts, not an implied prose graph:
+Put only sanitized summaries in a JSON file (or pass `-` for stdin). `context` is required and must not be empty: a list without it is refused. Name dependencies explicitly in it, preferably as facts, not an implied prose graph; if there are none, say so:
 
 ```json
 {"context":"Synthetic item A blocks gate G; item B needs A first.","items":["A: collect a SHA-256 receipt","B: summarize the later check"]}

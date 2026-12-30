@@ -3,7 +3,9 @@ name: folder-structure
 description: Where every file of a project goes - code, worktrees, builds, caches, temporary files, documents, the ideas list, old versions and keys - and how a project is cleaned up or moved. Use before you create a file or folder, make a worktree, clean up, or move an existing project.
 license: CC-BY-4.0
 metadata:
-  version: "0.16.0"
+  version: "0.16.1"
+  author: Kaidera-AI
+  source: Kaidera-AI/skills
   authority: The folder rules of your project. On a server that Kaidera set up, that is the page Folders of its guide; where the two differ, the page counts.
   replaces: [folder-organisation, documentation-organisation]
   risk_level: medium
@@ -24,6 +26,8 @@ Read **Folders** in the project's `AGENTS.md` first. The work and documents plac
 - **On a server that Kaidera set up:** work is in `/srv/devvault/<project>`, documents are in `/srv/docvault/<project>`.
 
 Never make up a folder outside these places. The map needs no approval.
+
+Before you write, name, index or move a document, read [Documents](references/documents.md).
 
 ## The map
 

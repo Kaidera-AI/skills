@@ -2,7 +2,7 @@
   "endpoint": "https://api.typesafe.ai/v1/systemone",
   "credential_env": "TYPESAFE_API_KEY",
   "legacy_credential_env": "JEV_API_KEY",
-  "model_default": "jev-latest",
+  "model_latest": "jev-latest",
   "model_pin": "jev-1.14.0",
   "request_timeout_s": 60,
   "max_retries": 2,

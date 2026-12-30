@@ -228,7 +228,7 @@ Prose instead of decorated bullets, and the last clause does the work that "Insi
 
 ## 8. Same content, two voices
 
-Preserving a named person's voice (steps 1 and 6 of the skill) is the part most often skipped. Here is the same factual content written in two different real voices, to show that de-slopping alone does not produce a voice, it only clears the ground for one.
+Preserving a named person's voice (steps 1 and 6 of the skill) is the part most often skipped. Here is the same factual content written in two different voices, to show that de-slopping alone does not produce a voice, it only clears the ground for one.
 
 **The facts:** the company shipped per-tenant memory isolation; it took five months; the delay was caused by a compliance review, not engineering; two customers were waiting.
 

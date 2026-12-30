@@ -139,7 +139,7 @@ def _receipt(state, questions, result, directory, key):
         os.close(folder_fd)
 
 
-def ask(state, questions, *, role, categories, project=None, policy_path=None, config_dir=None, transport=None, sleep=time.sleep, pinned=False, receipt=None):
+def ask(state, questions, *, role, categories, project=None, policy_path=None, config_dir=None, transport=None, sleep=time.sleep, pinned=True, receipt=None):
     """Return a typed result; transport is injectable for offline callers/tests."""
     secret = os.environ.get("TYPESAFE_API_KEY")
     status, reason, approved = sanitize.check(state, categories, role=role, project=project, policy_path=policy_path, config_dir=config_dir)
@@ -157,7 +157,7 @@ def ask(state, questions, *, role, categories, project=None, policy_path=None, c
         if not secret:
             message = ("`TYPESAFE_API_KEY` is not set; rename `JEV_API_KEY` to `TYPESAFE_API_KEY`" if "JEV_API_KEY" in os.environ else "`TYPESAFE_API_KEY` is not set")
             return JevResult("abstained_no_key", reason=message)
-        model = provider["model_pin" if pinned else "model_default"]
+        model = provider["model_pin" if pinned else "model_latest"]
         outbound = {"state": approved, "model": model, "questions": questions}
         body = json.dumps(outbound).encode()
         boundary, reason = sanitize.inspect_content(outbound, key=secret, config_dir=config_dir)

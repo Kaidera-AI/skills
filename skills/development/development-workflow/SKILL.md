@@ -1,18 +1,21 @@
 ---
 name: development-workflow
-description: Plan and deliver software with AI and human workers, using bounded tasks, independent code review, risk-based QA, and recorded human decisions. Use for development projects and their service operations; do not bind to non-development projects.
+description: Plan and deliver software with AI and human workers, using bounded tasks, independent code review, risk-based QA, and recorded human decisions. A separate, heavier profile with nine stages; kaidera-sdlc wins where they differ. Use for development projects and their service operations; do not bind to non-development projects.
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   source: Kaidera-AI/skills
   posture: unvetted-source-candidate
 ---
 
 # AI+Human Development Workflow
 
-Use the same lifecycle as the existing kaidera-sdlc framework:
+This is a separate, heavier profile with nine stages:
 INTENT → GRILL → SPEC → PLAN → BUILD ↔ VERIFY → REVIEW → SHIP → MAINTAIN.
-This is its portable development profile. Select one lifecycle owner per project;
+It is not the lifecycle of the skill `kaidera-sdlc`, which works in three lanes. Where the
+two differ, kaidera-sdlc wins. Use this profile only in a project that has chosen it, for
+example because every AI-made file needs a recorded human review; kaidera-sdlc does not
+ask for that review. Select one lifecycle owner per project;
 do not load it alongside contradictory estate-specific lifecycle instructions.
 
 This skill guides already authorized work. It grants no tools, credentials,
@@ -84,8 +87,8 @@ fallbacks, budgets, tools, repository host and permissions are project data.
    work, and resume only after an explicit answer or amended task. Timeouts and
    silence do not answer a consult.
 5. Review code independently, and record human review of every AI-created or
-   materially changed file. Batch the file review at the frozen change; it is not an
-   extra approval of every routine worker handback. QA is additional only when the
+   materially changed file; this is a duty of this profile, not of kaidera-sdlc.
+   Batch the file review at the frozen change; it is not an extra approval of every routine worker handback. QA is additional only when the
    accepted risk/acceptance policy requires it.
 6. Bind each reserved action to the human's existing scoped authorization and the
    candidate and target it covers. A new scope or target requires the applicable
@@ -98,7 +101,7 @@ release/publication, human acceptance and runtime qualification are distinct res
 ## Provenance and distribution
 
 Original generic process text prepared by Kaidera-AI from its AI+human operating
-model and the lifecycle used by kaidera-sdlc. External standards below are references,
+model and an earlier nine-stage form of kaidera-sdlc. External standards below are references,
 not reproduced manuals or claims of certification. This skill does not copy the
 legacy behavioural skills or their donor material.
 

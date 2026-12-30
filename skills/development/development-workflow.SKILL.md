@@ -1,9 +1,10 @@
 ---
 name: development-workflow
-version: 1.0.0
+version: 1.0.1
 description: Plan and deliver software with AI and human workers, using bounded tasks, independent
-  code review, risk-based QA, and recorded human decisions. Use for development projects and their
-  service operations; do not bind to non-development projects.
+  code review, risk-based QA, and recorded human decisions. A separate, heavier profile with nine
+  stages; kaidera-sdlc wins where they differ. Use for development projects and their service
+  operations; do not bind to non-development projects.
 kaidera:
   category: development
   trust_tier: unvetted
@@ -19,17 +20,17 @@ kaidera:
     - csrc.nist.gov
     - google.github.io
     - www.peoplecert.org
-  content_hash: 1cf9973d4114aaab9fea910cd2c308a61631e892a7332eb6aa5d575637e299af
+  content_hash: 75e6d4a6ff66f0584beda7df6aa6fc7511a143df89fd28e09f4d46fa28b556df
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/development/development-workflow
-    content_sha256: 0da2487ee0a048c32b99b519435dff588668fbe4ccaea2b46fe105508e44cd6f
+    content_sha256: a52222f8c25c9d6bc25f596e29fedcfc2a0f1e8befcd19fb9f32b4efe97d3405
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-09-23
+updated: 2026-12-30
 tags:
   - development
   - sdlc
@@ -37,8 +38,8 @@ tags:
   - review
   - devsecops
   - service-management
-attribution_notes: Original generic process text from the Kaidera-AI operating model and the
-  kaidera-sdlc lifecycle. External standards are cited as references, not reproduced.
+attribution_notes: Original generic process text from the Kaidera-AI operating model and an earlier
+  nine-stage form of kaidera-sdlc. External standards are cited as references, not reproduced.
 safety_constraints:
   - Development projects only. Repository-off mode prohibits Git probes and repository operations.
   - No self-approval, fabricated human review, implicit release authority, or runtime trust
@@ -52,9 +53,12 @@ safety_constraints:
 <a id="file-skill-md"></a>
 # AI+Human Development Workflow
 
-Use the same lifecycle as the existing kaidera-sdlc framework:
+This is a separate, heavier profile with nine stages:
 INTENT → GRILL → SPEC → PLAN → BUILD ↔ VERIFY → REVIEW → SHIP → MAINTAIN.
-This is its portable development profile. Select one lifecycle owner per project;
+It is not the lifecycle of the skill `kaidera-sdlc`, which works in three lanes. Where the
+two differ, kaidera-sdlc wins. Use this profile only in a project that has chosen it, for
+example because every AI-made file needs a recorded human review; kaidera-sdlc does not
+ask for that review. Select one lifecycle owner per project;
 do not load it alongside contradictory estate-specific lifecycle instructions.
 
 This skill guides already authorized work. It grants no tools, credentials,
@@ -126,8 +130,8 @@ fallbacks, budgets, tools, repository host and permissions are project data.
    work, and resume only after an explicit answer or amended task. Timeouts and
    silence do not answer a consult.
 5. Review code independently, and record human review of every AI-created or
-   materially changed file. Batch the file review at the frozen change; it is not an
-   extra approval of every routine worker handback. QA is additional only when the
+   materially changed file; this is a duty of this profile, not of kaidera-sdlc.
+   Batch the file review at the frozen change; it is not an extra approval of every routine worker handback. QA is additional only when the
    accepted risk/acceptance policy requires it.
 6. Bind each reserved action to the human's existing scoped authorization and the
    candidate and target it covers. A new scope or target requires the applicable
@@ -140,7 +144,7 @@ release/publication, human acceptance and runtime qualification are distinct res
 ## Provenance and distribution
 
 Original generic process text prepared by Kaidera-AI from its AI+human operating
-model and the lifecycle used by kaidera-sdlc. External standards below are references,
+model and an earlier nine-stage form of kaidera-sdlc. External standards below are references,
 not reproduced manuals or claims of certification. This skill does not copy the
 legacy behavioural skills or their donor material.
 
@@ -201,7 +205,8 @@ a lead/human decision, not an autonomous loop. See
 
 # AI+Human Development Lifecycle
 
-This is the default lifecycle for a development team using AI and human workers. A
+This is the lifecycle of the heavier profile development-workflow, for a development team
+using AI and human workers; kaidera-sdlc wins where the two differ. A
 project may tailor sequencing and evidence to risk, but it may not remove the
 specified human gates or claim a gate passed without its record.
 
@@ -280,11 +285,11 @@ reported. A build/test success alone does not accept the work.
 
 ## 6. REVIEW — independent AI analysis plus human file review
 
-Freeze the output revision. the independent code reviewer or another non-author AI reviewer inspects code
+Freeze the output revision. The independent code reviewer or another non-author AI reviewer inspects code
 changes and records actionable findings. A separate named human reviews every
 AI-created/materially changed file and its evidence, then records a decision. For
 human-authored files, the project still assigns an independent reviewer according to
-its review policy. the QA owner performs behavioral QA as required by risk/acceptance policy;
+its review policy. The QA owner performs behavioral QA as required by risk/acceptance policy;
 QA and code review remain separate.
 
 **Exit:** required AI review, human review, and QA are complete on the exact revision;
@@ -448,8 +453,8 @@ Risk levels and required controls are project policy. At minimum, elevate change
 authentication/authorization, sensitive data, cryptography, public contracts,
 multi-tenant boundaries, migrations/deletion, supply chain, deployment/secret paths,
 or safety-critical behavior. High-impact findings require explicit human disposition;
-AI cannot accept risk. Risk-based the QA owner QA supplements, but does not replace, automated
-checks, the independent reviewer's independent code review, or human file review.
+AI cannot accept risk. Risk-based QA by the QA owner supplements, but does not replace, automated
+checks, the independent code review, or human file review.
 
 ## Pipeline and production boundary
 
@@ -474,7 +479,8 @@ reference. Record chosen controls and justified omissions in project policy.
 
 Every code change receives both an independent AI review and an independent human
 review before integration/release. For all other AI-created or materially changed
-files, the human file-review record is still mandatory. QA tests behavior; it is not
+files, the human file-review record is still mandatory. This is a rule of this heavier
+profile; kaidera-sdlc does not ask for it and wins where the two differ. QA tests behavior; it is not
 another name for code review.
 
 ## Inputs and independence
@@ -485,8 +491,8 @@ context, acceptance criteria, tool/test evidence, risk and security notes, and k
 limitations. If files, generated output, policy, or material configuration changes,
 the relevant reviews and evidence must be repeated.
 
-The author cannot issue the independent AI or human verdict. the independent code reviewer cannot review her
-own generated work. The named human reviewer must authenticate and record their own
+The author cannot issue the independent AI or human verdict. The independent code reviewer cannot review
+their own generated work. The named human reviewer must authenticate and record their own
 decision. For conflicts, route to another qualified reviewer. High-risk domain
 changes may require a second domain approver; specify this at planning.
 
@@ -655,9 +661,10 @@ context; verify current official guidance before claiming formal alignment.
 
 ## Bundled file: rules/development-workflow.md
 
-# Development lead rule — version 1.0.0
+# Development lead rule — version 1.0.1
 
-Load only when the resolved project type is development. Use development-workflow
+Load only when the resolved project type is development and the project has chosen
+this heavier profile; kaidera-sdlc wins where the two differ. Use development-workflow
 as the selected lifecycle owner. Read the explicit repository capability before
 tools; repository-off means ordinary workspace/artifact evidence and no Git probes.
 Require an accepted plan, one named bounded task, observable proof, independent code

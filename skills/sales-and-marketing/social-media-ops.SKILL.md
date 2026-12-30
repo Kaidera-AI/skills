@@ -1,6 +1,6 @@
 ---
 name: social-media-ops
-version: 1.0.3
+version: 1.0.4
 description: Publish to LinkedIn, X, Instagram, Threads and Bluesky through each platform's official
   API and read every post back, measure whether AI answer engines name the brand, read prospects'
   own job boards for hiring signals, and vet scraping or automation tools before anyone runs them.
@@ -17,14 +17,14 @@ kaidera:
     - tool:mcp_external
     - tool:code_interpreter
   allowed_domains: []
-  content_hash: c64733b327cc4c19a2cce610ef2248a9e472f0c6799c77acdd628ef9efaf3cd0
+  content_hash: 04066e68dd75cd7a20d0872cb16f8b8941287e7a473eb6a9fd9eec17e5a98875
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/sales-and-marketing/social-media-ops
-    content_sha256: 3e4b8551504ac28b362ff9cc8f3fa1872f60ba19adad88566ab92a8bac1ba6b0
+    content_sha256: efb6bbbeaef06a375e1562d18d872989ff9f627657f9b5efed3f120f7c7fd6bc
 author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-12-30
@@ -105,6 +105,7 @@ The tools are outside the repository's static gates (they scan Markdown manifest
 ## Stop conditions
 
 - A post whose read-back fails is unpublished. Say so; never report it live.
+- A LinkedIn post that reads back cut off is live but incomplete. `publish` prints it and ends with exit code 1. Do not post it again; show the URL to the owner.
 - A platform refusal (401, 403, a missing scope, an expired token, a 402 for credit) stops that channel and is reported with the platform's own words. Never retry a refusal in a loop.
 - Hold the whole lane, not one item, when an owner gives a new rule, and set the instance's hold file before anything else: a scheduled job keeps firing while you work.
 - Stop and ask when a step would post as a person without their word for that account, spend above the instance ceiling, or read a source that robots.txt or the platform's terms close.
@@ -281,7 +282,7 @@ An organisation advertising AI, data or digital roles is spending in that area, 
 
 Never a social network's job search, never a logged-in session, never a proxy, never a page that robots.txt closes, and keep each site's Crawl-delay. Many large employers will turn out to be unreadable: their list is drawn by a script, or loads through a disallowed path, or robots.txt says no to everyone. Keep those accounts on the list with the reason, so the owner sees the gap instead of a silent omission.
 
-**Matching:** role patterns on word boundaries, never substrings (a substring match for a short acronym once read "transport" as an air-navigation provider and filled a list with false positives). Exclude obvious noise: data entry, internships, apprenticeships. Match on title and team only.
+**Matching:** role patterns on word boundaries, never substrings (as a substring, "ml" also matches "html" and fills the list with false positives). Exclude obvious noise: data entry, internships, apprenticeships. Match on title and team only.
 
 **Adding an account:** run `hiring discover <careers page>`; it names the board behind the page (or the reason it cannot be read) and gives the config line.
 
@@ -365,7 +366,7 @@ Owners and colleagues send repositories that promise reach: "post everywhere fro
 python3 tools/social-ops.py vet path/to/clone
 ```
 
-The scan reads the code and reports red flags with file and line, plus the licence and last commit. It is triage, not a verdict. Read the flagged lines, then answer four questions:
+The scan reads the code and reports red flags with file and line, plus the licence and last commit. It does not read dependency and build folders, lock files, files over 1 MB, lines over 2,000 characters, links or file types it does not know; the report names them under "Not read". A shipped `dist/` or a minified file is where bad code hides best, so look there yourself. It is triage, not a verdict. Read the flagged lines, then answer four questions:
 
 1. **Does it get past a site's blocks?** Stealth or fingerprint plugins, proxy pools or paid unblockers, user-agent rotation, CAPTCHA solving, robots.txt switched off. If yes, it is out, whatever it costs and however good the data is. Its value is the evasion.
 2. **Does it drive a real account?** A stored account password, a login form filled by script, saved session cookies, a web composer filled and submitted. If yes, the account is what is at risk, and for a founder that is their personal profile.
@@ -399,12 +400,12 @@ Install the directory form to get them. Read them before running them.
 | `tools/social_ops/__init__.py` | `92556bdd6516ef399d07ab5c28648949c893a1fb405b120bbcb99ad50b545ee9` |
 | `tools/social_ops/ai_visibility.py` | `a3bddf164909d1d6f5c5c58f88e675c7eddffe073998786714a2138e49ade868` |
 | `tools/social_ops/bluesky.py` | `f4ac21e76777570a010f1538bd0d607378dbcea3105e1299bc21084166564b8c` |
-| `tools/social_ops/cli.py` | `829e084de09292ee52254a8318bb159c2055636ad27619a16a2753691022282f` |
-| `tools/social_ops/hiring.py` | `6666e1d668f69404d080bf9aa66a8b1499b1ab0b3c0d2a2dba1d3434c154b270` |
+| `tools/social_ops/cli.py` | `fe500bdff0fae20ade9611cb55df486f3127db8537522d37d376373ea2d5c0d2` |
+| `tools/social_ops/hiring.py` | `1358a31b3d0b39ed17cfe4d07f4eb17413675cbdb637b62a39a5dd0481492023` |
 | `tools/social_ops/http.py` | `f730173c1140517a2ac248b55d4318f75645769b91307312b8e5756d1ed47f76` |
 | `tools/social_ops/linkedin.py` | `52d42dd7312417c610c2d8d77d8f482fb39ae554855b87c6f50ea2ba43885667` |
 | `tools/social_ops/meta.py` | `e03002b418b4f8f63ffc24b213a0e3ee5c975473ac2c78ca4d3d138358cf00ed` |
 | `tools/social_ops/redirect_checks.py` | `71aaa5ef95a847ddf3e342e2e24185b78569b0c910d42155525a9a2402ce4331` |
 | `tools/social_ops/robots.py` | `f89cd92b2ee6a52f257079f6a2a9e186a9c457a4fe17ff67ed8a704c3f924ad1` |
-| `tools/social_ops/vetting.py` | `7a02dede8aaa8b5160bf8522ef35abaf7f01f91717b29cf5612f1dabb7d39be4` |
+| `tools/social_ops/vetting.py` | `90a5056c3d0bd2b62ccacc197323d471c8de065d2b2ba32b4a6f8a9ed5980b22` |
 | `tools/social_ops/x_api.py` | `345ee4022b2e6cabd35a171e3da6721d932b9b1ceaa56211f9cc52e69b5619f6` |

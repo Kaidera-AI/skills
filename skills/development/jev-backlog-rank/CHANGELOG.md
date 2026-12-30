@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — context is required (2026-12-30)
+
+- Say that `context` is required; a list without it is refused.
+
 ## 0.1.1 — shared model configuration (2026-11-20)
 
 - Keep model selection in the Jev core, which now follows the latest stable model pin in its provider configuration.

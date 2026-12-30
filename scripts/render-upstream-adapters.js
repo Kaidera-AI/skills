@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..')
 const sha = value => crypto.createHash('sha256').update(value).digest('hex')
 const names = ['design-selection', 'ui-design-engineering', 'gsd-core', 'hyperframes', 'ui-ux-review', 'web-interface-guidelines', 'folder-structure', 'flow-of-work', 'kaidera-sdlc', 'visual-design-production', 'motion-3d-production', 'presentation-design', 'agent-skill-onboarding']
 // The flat marketplace schema requires a release date. Keep it out of the portable skill.
-const adapterReleaseDates = { "folder-structure": "2026-12-29" }
+const adapterReleaseDates = { "folder-structure": "2026-12-30" }
 const anchor = name => 'file-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 for (const name of names) {

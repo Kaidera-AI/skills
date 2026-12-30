@@ -1,6 +1,6 @@
 ---
 name: open-code-review
-version: 4.0.1
+version: 4.0.2
 description: |
   Diff-first, evidence-gated code review for worktree changes, staged changes,
   commits, branch ranges, path sets, and supplied PR patches. Builds an exact
@@ -28,7 +28,7 @@ kaidera:
 
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-08-25
+updated: 2026-12-30
 tags: [code-review, diff-review, pull-request, static-analysis, blast-radius, adversarial-verification, read-only]
 
 attribution_author: Alibaba OpenCodeReview contributors
@@ -75,7 +75,7 @@ parameters:
   output:
     type: string
     required: false
-    description: "markdown | json. Default markdown."
+    description: "markdown | json. Default markdown; json needs the verifier named under Digest profiles."
 
 safety_constraints:
   - Review mode is strictly read-only. Do not edit, create, delete, format, commit, push, merge, tag, publish, deploy, or post review comments.
@@ -92,6 +92,9 @@ safety_constraints:
 Review a **change**, not an imagined repository. First bind the exact target;
 then combine deterministic evidence, semantic reasoning, cross-file tracing,
 and an explicit attempt to disprove material findings.
+
+The skill `kaidera-sdlc` decides when a change needs a review and by whom; where the
+two differ, it wins.
 
 This skill produces review findings and a coverage receipt. It does not fix the
 code or post comments. A request to implement fixes is a separate task with a
@@ -198,15 +201,23 @@ valid UTF-8; `base64` is reserved for bytes that are not valid UTF-8 and must be
 canonical padded base64. JSON input must be fatal UTF-8 and must reject
 duplicate object keys.
 
-The bundled producer/verifier is `scripts/open-code-review-contract.js`, SHA-256
-`9165e4966153dc3e3fc43dfa7f6aab84709bf9185a60ef409ee5ea5156bea5c1`. Its non-empty review-scope vector for `standard,null,null` has
+The producer/verifier is not part of an installed copy of this skill. It is
+`scripts/open-code-review-contract.js`, SHA-256
+`9165e4966153dc3e3fc43dfa7f6aab84709bf9185a60ef409ee5ea5156bea5c1`, in
+[Kaidera-AI/skills](https://github.com/Kaidera-AI/skills/tree/55290e4d066e092f4f8488f9ed351350c7523e59)
+at commit `55290e4d066e092f4f8488f9ed351350c7523e59`. For `output=json` the user
+provides a checkout of that commit outside the reviewed repository, with Node.js 20
+or newer and `npm ci --ignore-scripts` done in it; do not fetch or install it yourself.
+From the top of that checkout, `node scripts/open-code-review-contract.js
+<report.json>` checks a report, and the module exports the functions that make the
+canonical digests. Its non-empty review-scope vector for `standard,null,null` has
 SHA-256 `af4f6f29771251b5c8bb722e3f6df9bae7b3ce1c8814152ff4fd9229470d19d9`.
 The one-record v4 policy vector shown below has SHA-256
 `45dc5b5fcafa1889753b8ace3edf77660885dacd975921229bb385e73b6905e6`.
 Use null fields rather than changing a profile. Markdown may report raw receipt
 components and a null derived digest when canonical support is unavailable, but
 `output=json` is unavailable unless every schema-required canonical ID/digest
-can be produced and the bundled semantic verifier passes. Never label an
+can be produced and that semantic verifier passes. Never label an
 implementation-private hash canonical.
 
 ### Workspace
@@ -640,7 +651,7 @@ For `output=json`, emit exactly these top-level keys: `schema_version` (integer
 Arrays may be empty when honestly applicable except that `policy_receipt` has at
 least one record classified `accepted-policy`. Receipt objects must be populated
 using the shapes below. The
-JSON Schema validates structure; the bundled helper must additionally validate
+JSON Schema validates structure; the same verifier must additionally validate
 digest/reference/count/verdict semantics before the report is consumed or reused.
 
 The portable v4 verifier proves only internal closure among the supplied report,
@@ -663,7 +674,7 @@ requires at least one confirmed blocking finding; failed validation, missing
 evidence, or an unverified candidate instead produces `BLOCKED` or `INCOMPLETE`
 as appropriate. Portable validation does not discharge the repository's external
 Gate 3 adversarial/security review or Gate 4 authority/acceptance hold.
-The bundled machine contract is
+The machine contract is, in the same checkout,
 `spec/open-code-review-report.schema.json`, SHA-256
 `6b953cb9dd4f5ce80d70ebeed2b96818d65b736b0d614d5e28bb3e8006a59428`;
 when that exact file is unavailable, the schemas in this skill remain
@@ -758,7 +769,7 @@ reconstruct non-empty raw Git/status streams from normalized path records; for
 a non-empty workspace it proves only presence and canonical target binding, so
 retain the exact command bytes as external review evidence rather than claiming
 the JSON report independently replays them. The canonical empty-ledger
-workspace target vector in `scripts/test-open-code-review.js` hashes to
+workspace target vector in `scripts/test-open-code-review.js` of that checkout hashes to
 `38039d4f93ca633ae1a6c62d83886f07db408b12575f9e96ace709abe345f1f1`.
 
 Apply a complete mode matrix, not a permissive bag of optional fields:

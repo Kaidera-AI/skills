@@ -1,6 +1,7 @@
 # AI+Human Development Lifecycle
 
-This is the default lifecycle for a development team using AI and human workers. A
+This is the lifecycle of the heavier profile development-workflow, for a development team
+using AI and human workers; kaidera-sdlc wins where the two differ. A
 project may tailor sequencing and evidence to risk, but it may not remove the
 specified human gates or claim a gate passed without its record.
 
@@ -79,11 +80,11 @@ reported. A build/test success alone does not accept the work.
 
 ## 6. REVIEW — independent AI analysis plus human file review
 
-Freeze the output revision. the independent code reviewer or another non-author AI reviewer inspects code
+Freeze the output revision. The independent code reviewer or another non-author AI reviewer inspects code
 changes and records actionable findings. A separate named human reviews every
 AI-created/materially changed file and its evidence, then records a decision. For
 human-authored files, the project still assigns an independent reviewer according to
-its review policy. the QA owner performs behavioral QA as required by risk/acceptance policy;
+its review policy. The QA owner performs behavioral QA as required by risk/acceptance policy;
 QA and code review remain separate.
 
 **Exit:** required AI review, human review, and QA are complete on the exact revision;

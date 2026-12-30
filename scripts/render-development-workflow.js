@@ -58,9 +58,9 @@ const manifest = {
     content_hash: sha(body.trim()), signed_by: '', last_reviewed: '', reviewer: '',
     source: { repo: 'Kaidera-AI/skills', path: 'skills/development/development-workflow', content_sha256: contentDigest },
   },
-  author: 'Kaidera-AI', license: config.license, updated: '2026-09-23',
+  author: 'Kaidera-AI', license: config.license, updated: '2026-12-30',
   tags: ['development', 'sdlc', 'ai-human', 'review', 'devsecops', 'service-management'],
-  attribution_notes: 'Original generic process text from the Kaidera-AI operating model and the kaidera-sdlc lifecycle. External standards are cited as references, not reproduced.',
+  attribution_notes: 'Original generic process text from the Kaidera-AI operating model and an earlier nine-stage form of kaidera-sdlc. External standards are cited as references, not reproduced.',
   safety_constraints: [
     'Development projects only. Repository-off mode prohibits Git probes and repository operations.',
     'No self-approval, fabricated human review, implicit release authority, or runtime trust promotion.',
@@ -76,4 +76,4 @@ if (process.argv.includes('--check')) {
 } else {
   fs.writeFileSync(target, output)
 }
-console.log('development-workflow 1.0.0: ' + files.length + ' source files; source sha256 ' + contentDigest)
+console.log('development-workflow ' + config.metadata.version + ': ' + files.length + ' source files; source sha256 ' + contentDigest)

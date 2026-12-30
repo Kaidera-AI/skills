@@ -1,6 +1,6 @@
 ---
 name: gavel
-version: 1.1.1
+version: 1.1.2
 description: |
   Gavel - optional, advisory typed judgments for a project lead. Before you rule on a guarded
   or unclear worker's
@@ -30,11 +30,11 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/gavel
-    content_sha256: f760fe3ece761c6006901cc7f307f568ccf72b54722a816b7cca983ae603837c
+    content_sha256: 1eff0101b777deb41a87ad11cef0244d31209ed0fe33e3811a98e5bf794a1119
 
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [gavel, lead, decision-making, adjudication, handoff, triage, prioritisation, typesafe, system-one]
 attribution_notes: "Builds on the TypeSafe skill (typesafe-ai/skills, MIT) and docs.typesafe.ai (System One primitives Choice, Noul, Score). Requires a TypeSafe API key supplied by the user as TYPESAFE_API_KEY."
 
@@ -122,7 +122,6 @@ Not a code reviewer, not a gate, not a replacement for reading the receipt, and 
 ## Make it available to a lead
 
 - **Any harness, any model:** the skill is plain files. Read the files of one commit, then copy the `gavel/` directory into `.agents/skills/`. If you use an installer for plain files, name its exact version.
-- **KOS / Cortex projects:** `cortex-skill install .agents/skills/gavel --scope global` once per Cortex, then in each project `cortex-skill bind gavel --to lead --kind role`. The generated pointer (`AGENTS.md`) names it so a fresh session knows it exists.
 
 ## Files
 
@@ -205,8 +204,8 @@ Two Scores per item, `gate_blocking` and `risk_if_delayed`; the composite is the
 Usage:
   gavel.py triage   <packet.json|-> [--json]   # a worker return / handback / consult
   gavel.py dispatch <handoff.txt|-> [--json]   # a draft handoff before sending
-  gavel.py rank     <items.json>  [--json]
-  gavel.py selftest                        # offline: question maps + redactor, no tokens spent     # candidate work items -> ordered list
+  gavel.py rank     <items.json>  [--json]     # candidate work items -> ordered list
+  gavel.py selftest                            # offline: question maps + redactor, no tokens spent
 Key: TYPESAFE_API_KEY from the environment, else read by name from the nearest .env of the working project (never printed).
 The judgments are inputs to the lead's decision, never the decision.
 """
@@ -224,7 +223,21 @@ import urllib.request
 import urllib.response
 
 API = "https://api.typesafe.ai/v1/systemone"; MODEL = "jev-1.14.0"  # fixed: a new version of the skill changes it
-REDACT = re.compile(r"(apikey_[A-Za-z0-9_]+|ghp_[A-Za-z0-9]+|AKIA[0-9A-Z]{16}|Bearer\s+\S+|-----BEGIN[^-]+-----)")
+# The same patterns as credential_shape in config/deny_patterns.json of the skill jev; change both together.
+REDACT = re.compile("|".join((
+    # Only here: gavel masks where jev refuses the whole text, so the key itself must go, up to its end or the end of the text.
+    r"-----BEGIN[^-]*PRIVATE KEY[^-]*-----[\s\S]*?(?:-----END[^-]*-----|\Z)",
+    r"apikey_[A-Za-z0-9_]+",
+    r"ghp_[A-Za-z0-9]+",
+    r"AKIA[0-9A-Z]{16}",
+    r"Bearer[ \t]+(?=[A-Za-z0-9._~+/-]*[0-9])[A-Za-z0-9._~+/-]{16,}={0,2}(?![A-Za-z0-9._~+/-=])",
+    r"-----BEGIN[^-]+-----",
+    r"(?<![A-Za-z0-9_])github_pat_[A-Za-z0-9_]{30,}",
+    r"(?<![A-Za-z0-9_])gh[osur]_[A-Za-z0-9_]{36,}",
+    r"(?<![A-Za-z0-9_-])sk-proj-[A-Za-z0-9_-]{48,}",
+    r"(?<![A-Za-z0-9_-])xox[a-z]-[A-Za-z0-9-]{24,}",
+    r"(?<![A-Za-z0-9_-])AIza[A-Za-z0-9_-]{35}",
+)))
 
 def key():
     k = os.environ.get("TYPESAFE_API_KEY")
@@ -241,8 +254,15 @@ def key():
     if not k: sys.exit("TYPESAFE_API_KEY not set and not found in a .env of the working project")
     return k
 
+def mask(value):
+    """Mask key shapes in the text itself, before JSON escapes it: a key at the start of a line must be seen too."""
+    if isinstance(value, str): return REDACT.sub("<redacted>", value)
+    if isinstance(value, list): return [mask(v) for v in value]
+    if isinstance(value, dict): return {mask(k): mask(v) for k, v in value.items()}
+    return value
+
 def ask(state, questions):
-    body = json.dumps({"state": json.loads(REDACT.sub("<redacted>", json.dumps(state))), "model": MODEL, "questions": questions}).encode()
+    body = json.dumps({"state": mask(state), "model": MODEL, "questions": questions}).encode()
     req = urllib.request.Request(API, data=body, headers={"Authorization": "Bearer " + key(), "Content-Type": "application/json"})
     return send(req, urllib.request.HTTPSHandler(context=_ssl()))
 
@@ -318,9 +338,15 @@ def selftest():
             if q["type"] == "choice": assert isinstance(q["criteria"], dict) and len(q["criteria"]) >= 2, (name, qid)
             if q["type"] == "score": assert isinstance(q["criteria"], list) and 2 <= len(q["criteria"]) <= 10, (name, qid)
     # token shapes are assembled at runtime so no credential-looking literal lives in the source
-    sample = " ".join(["api" + "key_" + "abc123", "gh" + "p_" + "a" * 16, "AK" + "IA" + "A" * 16, "Bear" + "er " + "xyz.123"])
-    red = REDACT.sub("<redacted>", sample)
-    assert red.count("<redacted>") == 4 and "xyz.123" not in red, red
+    shapes = ["api" + "key_" + "abc123", "gh" + "p_" + "a" * 16, "AK" + "IA" + "A" * 16, "Bear" + "er " + "a" * 15 + "7", "-----BEG" + "IN KEY-----",
+              "github" + "_pat_" + "a" * 30, "gh" + "o_" + "a" * 36, "sk-" + "proj-" + "a" * 48, "xo" + "xb-" + "a" * 24, "AI" + "za" + "a" * 35]
+    for text in (" ".join(shapes), "\n".join(shapes)):
+        red = mask({"a": [text]})["a"][0]
+        assert red.split() == ["<redacted>"] * len(shapes), red
+    # a private key goes as a whole, also when its end is missing; what stands around a whole one stays
+    begin, end = "-----BEG" + "IN RSA PRIV" + "ATE KEY-----", "-----E" + "ND RSA PRIV" + "ATE KEY-----"
+    assert mask(f"before\n{begin}\nsecret\nlines\n{end}\nafter") == "before\n<redacted>\nafter"
+    assert mask(f"before\n{begin}\nsecret\nlines") == "before\n<redacted>"
     # a key file above the project is never taken, with Git or without
     with tempfile.TemporaryDirectory() as t:
         above = pathlib.Path(t); project = above / "project"; deep = project / "a" / "b"; deep.mkdir(parents=True)
@@ -344,7 +370,7 @@ def selftest():
         except SystemExit as e: assert f"HTTP {code}; a redirect is never followed" in str(e) and "none" not in str(e), e
         else: raise AssertionError(f"HTTP {code} was followed")
         assert seen == [API], seen
-    print(f"selftest ok: {len(TRIAGE)} triage, {len(DISPATCH)} dispatch, {len(RANK)} rank questions; redactor masks 4 token shapes; 5 kinds of redirect refused; no key file above the project")
+    print(f"selftest ok: {len(TRIAGE)} triage, {len(DISPATCH)} dispatch, {len(RANK)} rank questions; redactor masks {len(shapes)} token shapes; 5 kinds of redirect refused; no key file above the project")
 
 def main(a):
     if a[:1] == ["selftest"]: return selftest()

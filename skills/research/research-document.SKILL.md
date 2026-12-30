@@ -1,6 +1,6 @@
 ---
 name: research-document
-version: 1.0.0
+version: 1.0.1
 description: |
   Write or update completed research findings for a decision: sources, alternatives,
   and tests for what remains uncertain. Use research-brief for a research prompt,
@@ -22,7 +22,7 @@ kaidera:
 
 author: Kaidera-AI
 license: CC-BY-4.0
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [research, evidence, documents, decisions]
 
 safety_constraints:
@@ -41,5 +41,13 @@ Give the decision owner evidence to act and enough detail to reproduce the reaso
 3. Put the recommendation and conditions first. Explain the capability, why it matters, users, owner, fit, flow and when it can proceed. A worked case names inputs, output, decision maker, allowed effect and measurement. Use real inputs in a worked case only where the destination may receive them. Otherwise use a labelled redacted or synthetic case and state what it supports. Compare alternatives in a table when criteria match.
 4. Compare the least change or current process with the proposal on the same evidence. Cover applicable cost, lifecycle, portability, maintenance, access and failure tradeoffs. Reconcile conflicting sources or name the open decision. Link each material claim near its evidence.
 5. Put development work in dependency order. For the first slice record owner role, input, baseline, checkable output, acceptance criteria and evidence that would stop it. Include an allowed and a refused case for authority changes. Separate proposed thresholds from observed results. Reuse the owning plan rather than creating another execution list.
+
+## Take ideas from sources, write your own text
+
+- A search only finds sources. Open each source you use, and read it yourself; a search result or its summary is not a source.
+- Write in your own words. Take over no sentence, except a short quotation that is marked as one and names its source.
+- A fact or a number gets the link of the page it comes from, with the date of that page. For an opinion or an idea, give the link where it helps the reader.
+- A number the decision rests on needs two sources that do not copy each other. If there is only one, say so.
+- A note for the project memory keeps the link and your own summary, not the text of the page.
 
 Check that readers can find sources, repeat the case or test, and identify unverified claims. When sending is authorized, send the exact draft to the named reviewer through the approved channel and record its disposition. Resolve material findings before calling it reviewed. Update the plan when that change is in scope and verify the readback. A research conclusion, a plan entry and approval to operate a live service are distinct records.

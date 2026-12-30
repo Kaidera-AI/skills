@@ -1,7 +1,7 @@
 ---
 name: jev-return-triage
-version: 0.1.1
-description: "Advisory receipt-based triage of an arrived worker return, handback or consult by its accountable lead."
+version: 0.1.2
+description: "Optional, advisory receipt-based triage of a GUARDED or unclear worker return, handback or consult by its accountable lead; a routine return needs none."
 kaidera:
   category: development
   trust_tier: unvetted
@@ -19,10 +19,10 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev-return-triage
-    content_sha256: 88aba1873489484138da068c307bece4160a9a932afe37622e2fbafe9cdbf3ce
+    content_sha256: 52298a265aef26a1013a29d2e2631b35b56fab80c03c4ce532066e45c14a9b3c
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-12-29
+updated: 2026-12-30
 tags: ["jev", "gavel", "return", "triage"]
 attribution_author: TypeSafe AI and Joey Kudish
 attribution_url: https://github.com/jkudish/jev-mcp
@@ -41,7 +41,7 @@ safety_constraints:
 
 # Jev return triage
 
-Use for an arrived return, handback or worker consult, after reading its dispatched scope and receipts. Do **not** use it to draft a new handoff (`jev-handoff-check`), order tasks (`jev-backlog-rank`) or choose between implementation alternatives (`jev-option-decision`). It is never a worker self-grade or automatic acceptance.
+**Optional and advisory** (the skill `kaidera-sdlc` wins). Use for a GUARDED or unclear return, handback or worker consult, after reading its dispatched scope and receipts. Do **not** use it to draft a new handoff (`jev-handoff-check`), order tasks (`jev-backlog-rank`) or choose between implementation alternatives (`jev-option-decision`). A routine return needs no check. It is never a gate, a worker self-grade or automatic acceptance.
 
 ## Check the one core first
 
@@ -55,9 +55,9 @@ Supply a sanitized return as plain text, or JSON `{"dispatch":"Dispatched receip
 python3 .agents/skills/jev/tools/jev.py lead triage <return.txt|-> --role <bound-role> --json
 ```
 
-The Gavel `TRIAGE` map remains byte-identical to its pinned source on sanitizer-clean inputs. Read Choice/Noul/Score answers as **advisory inputs**; the human lead performs every ruling and action. Apply Gavel's lead policy with its original force: (1) if `disposition` differs from your instinct or its confidence is under 0.6, write your reason in the adjudication record before ruling; (2) `accept` with `evidence_quality` under 2.5 is a contradiction—ask for the receipt first; (3) `silent_gap` over 0.5 sends the return back with the skipped step named, **whatever the disposition says**; (4) `irreversible` over 0.4 stops you until the accountable human has said yes to deletion, reset, restore-over, public publish or spend. The lead, not the model, sends the return back or stops the work.
+The Gavel `TRIAGE` map remains byte-identical to its pinned source on sanitizer-clean inputs. Read Choice/Noul/Score answers as **advisory inputs**; the human lead performs every ruling and action. Apply Gavel's lead policy: a score is a question to you, not a verdict. (1) If `disposition` differs from your instinct or its confidence is under 0.6, give your reason in your one-line ruling; (2) `accept` with `evidence_quality` under 2.5 is a contradiction: ask where to see it first; (3) `silent_gap` over 0.5 is a reason to look for the skipped step; if it is real, send the return back with the step named, whatever the disposition says; (4) `irreversible` over 0.4 stops you until the accountable human has said yes to deletion, reset, restore-over, public publish or spend. The lead, not the model, sends the return back or stops the work.
 
-### Optional second receipt check (D14v2)
+### Optional second receipt check
 
 Only if a particular claim/receipt needs independent support testing, make **one separate** `verify` call after triage. Do not insert a question into TRIAGE or invent a receipt. Its JSON requires an **explicit** categories map tagging both outbound fields:
 
@@ -89,7 +89,7 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 
 | Relative file | SHA-256 |
 |---|---|
-| `CHANGELOG.md` | `1581e5c4954bfb169185c881f8c8f02106690b377327cefbfc0f3416cb22f61a` |
+| `CHANGELOG.md` | `3e6eb043d0028b0b492fca396983e77c405ded875929fef708b94e353e05b0a7` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
 | `NOTICE` | `d6b54287e0480f1fb9bf2709515b971b5f353d7f34c11fa38cea03a3d0bd54f8` |
-| `SKILL.md` | `e8cf8563b11c143116d387316291796741bb494229b13b4f19c6cade69897044` |
+| `SKILL.md` | `9e67046ab74830f71c0288c85f14670228bd79173a1ab1f2d69cf4890b7844f0` |

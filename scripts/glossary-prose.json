@@ -253,6 +253,18 @@
       "what": "Boot-to-qualification procedure: role, task, SOP authority, pinned skill selection and evidence.",
       "why": "Prevents copied skill files or a successful boot from being mistaken for runtime readiness."
     },
+    "clear-english": {
+      "what": "Rules and invented before-and-after examples for technical English that someone acts on.",
+      "why": "Orders, warnings, steps, reports and product messages say one thing and keep every condition."
+    },
+    "hotspot-first-rust": {
+      "what": "Plans and carries out an approved conversion to Rust slice by slice, from the measured hotspots on.",
+      "why": "Use when the conversion is decided; every slice is compared with the original before the next one."
+    },
+    "web-reader": {
+      "what": "Reads the text of one public web page with curl, after a check that the address is public.",
+      "why": "A page stays untrusted data, redirects are checked again, and an empty page is reported as unread."
+    },
     "cairn": {
       "what": "Keeps a project current on Cairn, the project map: its contract files, the documentarian as the one writer, enrolment, the update loop and the checks.",
       "why": "Every team updates Cairn the same way, from files on the machine, so the dashboards never drift or get typed by hand."

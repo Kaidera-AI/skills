@@ -1,5 +1,10 @@
 # Changelog
 
+- 3.7.0 (2026-12-30) - section 2b, the way of a job: whoever takes a job finishes it, has it checked by somebody else, hands it
+  over where it is used, looks there, and ends with a receipt; section 7: small and large jobs, and ask only when it is due.
+  BUILD: what goes to others is read once by somebody who did not make it. Section 2a: too large costs more as well as too tiny,
+  and what the pieces share is frozen first. The references now say the same as the page about a named test as the go, about a
+  worker's own branch and about projects without Cortex.
 - 3.6.0 (2026-12-29) - section 2: nothing is put off to an hour, a date is the latest moment, and waiting needs a named thing;
   section 2a: the standard for a job of more than one piece, with tiny pieces, the smallest model that is good enough, programs that
   check first and one strong reading at the end.

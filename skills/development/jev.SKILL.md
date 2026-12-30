@@ -1,6 +1,6 @@
 ---
 name: jev
-version: 0.1.1
+version: 0.1.2
 description: "Reference for the shared Jev core, project-owned transfer policy, CLI, result statuses and four separate decision-moment wrappers; not an automatic moment router."
 kaidera:
   category: development
@@ -21,10 +21,10 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev
-    content_sha256: d6ab573486ed759d4d48245f82272df8fa29968d9d400ff6b26bd01d96e82654
+    content_sha256: 3cf56ff4fd17801c78fc49296752c2ba9cbaf90eb267710cf1910e6e3254f2b9
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-12-29
+updated: 2026-12-30
 tags: ["jev", "typesafe", "system-one", "decision-support"]
 attribution_author: TypeSafe AI and Joey Kudish
 attribution_url: https://github.com/jkudish/jev-mcp
@@ -64,7 +64,7 @@ Only classify and send minimum summaries in categories the project's policy gran
 
 The deny scan guards an honest agent against accidentally pasting restricted material; it is **not adversarial data-loss prevention**, because a local caller who holds the key could call the endpoint directly. Overblocking ordinary policy-granted lead packets, an unsanitized outbound channel, key disclosure, and path/symlink confinement failures are blockers. Credential-shape signatures cover named common token families and are **non-exhaustive**; other content-recognition gaps and deliberate obfuscation remain residual risks. Human classification is required: a passing scan is not clearance. When in doubt, HOLD instead of sending.
 
-Known recognition residual (P4-B2): unfenced multi-line source, including Python or Go statements, and full diffs prefixed as Markdown blockquotes or bullets can pass the signature scan. Classify that material yourself and **HOLD rather than send**, even if the scan passes. Deadline residual (M3): a provider response read without a discoverable socket, or a single read that stays blocked, can outlast the configured total deadline before `error_provider` returns. If a hard elapsed-time cap is required, **HOLD rather than send**; never treat a late response as trusted evidence.
+Known recognition residual: unfenced multi-line source, including Python or Go statements, and full diffs prefixed as Markdown blockquotes or bullets can pass the signature scan. Classify that material yourself and **HOLD rather than send**, even if the scan passes. Deadline residual: a provider response read without a discoverable socket, or a single read that stays blocked, can outlast the configured total deadline before `error_provider` returns. If a hard elapsed-time cap is required, **HOLD rather than send**; never treat a late response as trusted evidence.
 
 ## TypeSafe AI binding conditions
 
@@ -77,13 +77,13 @@ When the TypeSafe AI skill is available in your project, apply these binding-spe
 
 ## CLI, input and output
 
-All commands run from the project root with `PYTHONDONTWRITEBYTECODE=1` if a clean skill tree matters. `-` reads stdin; a path reads a UTF-8 file. Structured JSON is always printed, and `--json` remains accepted. For allowed calls, interactive model selection is `jev-latest`; the official TypeSafe models page currently lists `jev-1.14.0` as the latest stable model, and this core sets it as `model_pin`. Recheck that page before changing the pin. Every actual reply records its returned `model` id; wrappers defer model selection to this shared core. Thresholds in `config/thresholds.json` are **uncalibrated advisory annotation points** and never gates.
+All commands run from the project root with `PYTHONDONTWRITEBYTECODE=1` if a clean skill tree matters. `-` reads stdin; a path reads a UTF-8 file. Structured JSON is always printed, and `--json` remains accepted. Every call uses the fixed model `model_pin` in `config/provider.json` (`jev-1.14.0`), so that cost and behaviour do not change by themselves; a new version of this skill changes it. `--latest` (in the Python API `pinned=False`) uses the moving name `jev-latest` for that one call instead. Every actual reply records its returned `model` id; wrappers defer model selection to this shared core. Thresholds in `config/thresholds.json` are **uncalibrated advisory annotation points** and never gates.
 
 | Command | Sanitized input | Caller |
 |---|---|---|
 | `lead triage <packet.json|-> --role <bound-role> --json` | Plain return text or JSON `{"dispatch":"...","return_text":"..."}` | `jev-return-triage` |
 | `lead dispatch <handoff.txt|-> --role <bound-role> --json` | Draft handoff text | `jev-handoff-check` |
-| `lead rank <items.json|-> --role <bound-role> --json` | JSON `{"context":"...","items":["nonempty item", "..."]}` | `jev-backlog-rank` |
+| `lead rank <items.json|-> --role <bound-role> --json` | JSON `{"context":"...","items":["nonempty item", "..."]}`; `context` is required and not empty | `jev-backlog-rank` |
 | `decide <request.json|-> --role <bound-role> --json` | JSON `decision`, `evidence`, `priorities`, `candidates:{id:description}`, `requirements:{id:description}`; optional `categories` and `escape_hatches` | `jev-option-decision` |
 | `verify <request.json|-> --role <bound-role> --json` | JSON `claims:["..."], evidence:"..."` (or evidence items), **explicit** `categories:{"claims":"process_receipt_summaries","evidence":"process_receipt_summaries"}` | Optional *second* call from return triage, never an added Gavel question |
 | `screen <request.json|-> --role <bound-role> --json` | JSON `{"text":"..."}`, optional `purpose` | No live wrapper/grant today |
@@ -106,8 +106,8 @@ No call writes a receipt by default. `--receipt` explicitly opts into sanitized 
 |---|---|---|
 | Bounded implementation/architecture choice | `jev-option-decision` | Admitted; lead/cpo/pm/orchestrator/developer |
 | Backlog or checklist ordering | `jev-backlog-rank` | Admitted; lead/cpo/pm/orchestrator |
-| Worker return, handback or consult | `jev-return-triage` | Admitted; lead/cpo/pm/orchestrator; receipt `verify` is an optional second step |
-| Draft handoff before sending | `jev-handoff-check` | Admitted; lead/cpo/pm/orchestrator |
+| GUARDED or unclear worker return, handback or consult | `jev-return-triage` | Admitted; lead/cpo/pm/orchestrator; receipt `verify` is an optional second step |
+| GUARDED or unclear draft handoff before sending | `jev-handoff-check` | Admitted; lead/cpo/pm/orchestrator |
 | Untrusted-content screening | — | Deferred; no public-content grant |
 | Review finding / merge readiness | — | Deferred |
 | Plan readiness | — | Deferred |
@@ -116,6 +116,28 @@ No call writes a receipt by default. `--receipt` explicitly opts into sanitized 
 
 A deferred circumstance requires a recorded distinct trigger, lead-role use, evidenced recurrence and distinct question set; each of those four propositions must score at least 0.5 before a lead even considers admission. Independent review and a separate, dated project transfer-policy grant still follow. Merely listing a candidate, installing a wrapper or receiving a high Jev probability changes no authority.
 
+## Bundled file: `ATTRIBUTION.md`
+
+This toolkit is licensed under Apache License 2.0 (see `LICENSE`). Its Gavel lead question maps and request construction derive from Kaidera's `skills/development/gavel/tools/gavel.py` in `Kaidera-AI/skills` at `973d5add6104d94448234eb0b4712ea1abadc4a7`; `JEV_SOURCE.json` holds its SHA-256.
+
+The following MIT-licensed sources inform or supply the implementations and design. Their copyright notices are retained here:
+
+- [TypeSafe AI skills](https://github.com/typesafe-ai/skills/tree/65a39f393687675ce170e6094757de20370365b9), Copyright (c) 2026 TypeSafe AI — typed judgment and tool-choice design reference, pinned to the upstream revision resolved on 2026-09-28; no TypeSafe skills code is copied.
+- [jkudish/jev-mcp](https://github.com/jkudish/jev-mcp/tree/108d61ec0442aef3d212dcc6a18a5f3cf3ce4fda), Copyright (c) 2026 Joey Kudish — `jev_verify`, `jev_screen`, `jev_decide`, model and retry/redaction design, and starting annotation points.
+- [jkudish/jev-agent-tools](https://github.com/jkudish/jev-agent-tools/tree/97b8212eddba9459a9e885f0960f06cd7f21394a), Copyright (c) 2026 Joey Kudish — fail-closed answer validation and option-count-scaled rounding tolerance.
+- [awlevin/typesafe-computer-use](https://github.com/awlevin/typesafe-computer-use), Copyright (c) 2026 Aaron Levin — design reference for a separately gated future UI adapter; no code shipped.
+- [anishfn/shapeshift](https://github.com/anishfn/shapeshift), Copyright (c) 2026 Shapeshift contributors — design reference for explicitly low-trust local-heuristic annotation; no TypeScript code copied.
+
+MIT permission and warranty notice for the MIT materials named above:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+In the `Kaidera-AI/skills` marketplace, retain its separate repository-level CC-BY-4.0 notice, Copyright (c) 2026 EnGenAI (engenai.app), alongside this skill-level Apache-2.0 and the upstream MIT notices.
+
 ## Files
 
 The installable directory form contains these exact files (SHA-256 of raw file bytes); the flat manifest does not embed runtime code. Install `jev` separately in the same project before using a wrapper. A project-owned transfer policy and opt-in `runs/` stay outside this distribution.
@@ -123,23 +145,23 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 | Relative file | SHA-256 |
 |---|---|
 | `.gitignore` | `247681cefffa8448d973f21147c92b38b63f492a98a50aca3b3c490bc97499e1` |
-| `ATTRIBUTION.md` | `6225b66d0e26b3b5aa4c820b7b68b09db382a1068071c85f970c83e5d02c4020` |
-| `CHANGELOG.md` | `8cfc6fd9cf37ca423cc5272deb84c059c9460ba53e8f5f5cb79eb867afd0cc0e` |
-| `JEV_SOURCE.json` | `5936c7b2102db5dcd6bdd244cfe1013c68d5130a4257222fe637aba8459ee198` |
+| `ATTRIBUTION.md` | `d32b6a805ee14ec202c288535d66ad138b263a9e8168c0eb5e2b904f249b5a7a` |
+| `CHANGELOG.md` | `dff2cdc2641957c3f848af6eb92bee383f7aa89c3c5f6f56cd32462d72b7bb9e` |
+| `JEV_SOURCE.json` | `2001e691bfe4aea8db2db0cb01e21fccc5a37f2148caf257d8b01265cacefe4a` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
-| `SKILL.md` | `ae368c5ddf3494e1d2ae32279b0b5978089df8924917bb03b0536071a31cad20` |
+| `SKILL.md` | `14979d8a8625e6504aab7cb713920ee8f27b0642c36523a5e293d54214cb06f3` |
 | `config/deny_patterns.json` | `6f150c6b303a282cdb0a5a529a6a51f12bc871d3d285322da02241ffdf41a1a0` |
 | `config/limits.json` | `8cbfa82b417a74a23646f26662eab4c420661529a728b5e8f38738073f7bb9dd` |
-| `config/provider.json` | `7e1ee0b48d17305f541344efc5242d5a218bf4db3d36c4fbb6cfda316b7b86b9` |
+| `config/provider.json` | `0ced0dd00c6ef7f2c9ced6c592738d7d45668aaba6d93ee3b3fe035bcb349b9c` |
 | `config/questions/lead.json` | `5523f4d23a4f08be85104306cdf7966ded9d54d18ade6b8447eca093a1552a4c` |
 | `config/receipts.json` | `d8a1b572d18c7c9bcd600a0aca66c1e717d65f867ed2f68d970a42936461bf56` |
 | `config/selftest_fixture_policy.json` | `98b073f2541035faefe70b3da694bcc36eb378ffd67f96ed96e0f62969e55bff` |
 | `config/thresholds.json` | `69b11558e3b8c384540c66a2685dfce8233728a57d473a77891b823b200322e4` |
-| `references/questions.md` | `1cb5165871d0b3eb83b261eedd73810591e80e24a96009ca0629662d217f2789` |
-| `tools/jev.py` | `bade68c17e2764f94762042d97edfd768210e09f9a75c6052a1bb79352b00f43` |
+| `references/questions.md` | `10afbd242ed71d99ae60499e1e85f0436ff638f67269344e53bdaecf76af8366` |
+| `tools/jev.py` | `7bdf9d33168b0bb541eb9dd9e1a382f3e06b532d6e833bb0db5ad8caa60f3438` |
 | `tools/jevkit/__init__.py` | `6e1f4dbaa1c2daff43b7db69104be436dcef876f4ab4cb1f9078c374cedd8aec` |
-| `tools/jevkit/client.py` | `886450f4ce121502d2f4980a9e7a64ce3a456d1229a78f05d977ae60a9f03e8f` |
-| `tools/jevkit/playbooks/lead.py` | `0fc091393dc7069bbf3f7a65290d0591bde77577151289d890c89c1fc36b9aef` |
+| `tools/jevkit/client.py` | `81298451507b91aec8bb9e0f59180a97aba0a21ddc06669bec12a258b702623d` |
+| `tools/jevkit/playbooks/lead.py` | `b06e4f715c671bc7a15590112752051c83616931519bc5ac91284815a64b9b6e` |
 | `tools/jevkit/primitives.py` | `d9fd1dcbe264844c64d4a466ae8399c943d788af90ed4c8123363e294e3c6968` |
 | `tools/jevkit/sanitize.py` | `b36f8d228419de128e4358e1dbd107b5b8c16df5ee98409e96b6eefcec8538e5` |
 | `tools/jevkit/validate.py` | `3d928b712f95c5c469f15da304ec5fc39c1edb1a3cb2532ede560fc5aa193495` |

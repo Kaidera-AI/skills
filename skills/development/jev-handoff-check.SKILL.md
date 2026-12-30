@@ -1,7 +1,7 @@
 ---
 name: jev-handoff-check
-version: 0.1.1
-description: "Check a drafted worker handoff's receipt contract and blocked protocol before the accountable lead sends it."
+version: 0.1.2
+description: "Optional check of a GUARDED or unclear worker handoff's receipt contract and blocked protocol before the accountable lead sends it; a routine handoff needs none."
 kaidera:
   category: development
   trust_tier: unvetted
@@ -19,10 +19,10 @@ kaidera:
   source:
     repo: Kaidera-AI/skills
     path: skills/development/jev-handoff-check
-    content_sha256: d790a2466abfde857230824d0aa3d57e847a24e727f70e46723d05315975bb21
+    content_sha256: c77d6f3966bae3491f8b1902df5c37a151fd4d970ee444dc63a1e15ff2103fc4
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-12-29
+updated: 2026-12-30
 tags: ["jev", "gavel", "handoff", "receipts"]
 attribution_author: TypeSafe AI and Joey Kudish
 attribution_url: https://github.com/jkudish/jev-mcp
@@ -41,7 +41,7 @@ safety_constraints:
 
 # Jev handoff check
 
-Use on a **draft** handoff immediately before its accountable lead sends it. Do not grade a worker's arrived return here (`jev-return-triage`), sort a backlog (`jev-backlog-rank`) or settle an implementation choice (`jev-option-decision`). A typed check is evidence for the lead, not permission to dispatch.
+**Optional and advisory** (the skill `kaidera-sdlc` wins). Use on a GUARDED or unclear **draft** handoff before its accountable lead sends it. A routine handoff needs no check, and this is never a gate. Do not grade a worker's arrived return here (`jev-return-triage`), sort a backlog (`jev-backlog-rank`) or settle an implementation choice (`jev-option-decision`). A typed check is evidence for the lead, not permission to dispatch.
 
 ## Core presence before handoff text
 
@@ -61,7 +61,7 @@ Run from the project root with the SDLC role you are actually acting in:
 python3 .agents/skills/jev/tools/jev.py lead dispatch <handoff.txt|-> --role <bound-role> --json
 ```
 
-**Gavel dispatch policy:** `has_receipt_contract` or `blocked_protocol` below 0.5 means the draft is not ready; have the lead fix `weakest_part` and re-check before the human decides whether to send. Read `names_gate`, `scope_excluded` and `single_owner` alongside them, rather than reducing the check to one number. No score dispatches the handoff or overrides the named human gate. A high score is not proof a receipt exists; inspect it independently.
+**Gavel dispatch policy:** `has_receipt_contract` or `blocked_protocol` under 0.5 is a question to the lead, not a verdict: read the handoff again and look at the `weakest_part` first. Change the draft only if the gap is real. Read `names_gate`, `scope_excluded` and `single_owner` alongside them, rather than reducing the check to one number. No score dispatches the handoff or overrides the named human gate. A high score is not proof a receipt exists; inspect it independently.
 
 Only categories granted to your role by `.agents/config/transfer-policy.<project>.json` may leave, such as project keys, agent-role names, repository-relative source paths, SHA-256 identities or minimum process/receipt/dependency/stop summaries where granted. Agent identities in the `<name>@<project>` form and role names may pass; email addresses may not. Absolute user and system paths abstain; use repository-relative paths. Never send code/diff text, keys, customer/employee data, raw transcripts or confidential payloads. If decisive evidence cannot be summarized, HOLD instead of sending. The core alone checks the project-owned transfer policy and three sanitizer layers. Pass `--role` as your actual lead/cpo/pm/orchestrator role; it is a declared policy selector, not authentication or a way to widen a grant. The client reads only the process `TYPESAFE_API_KEY`; relay a value-free legacy `JEV_API_KEY` rename message, never a value. Receipts are opt-in.
 For one invocation, load `TYPESAFE_API_KEY` by name from the project's secret store in the same command as an environment assignment to `python3`; never pass its value as a visible argument, echo it or write it to a file.
@@ -71,7 +71,7 @@ If several project transfer-policy files exist, the core abstains; append `--pro
 |---|---:|---|
 | `ok` | 0 | Advisory handoff-quality judgments for the lead's own pre-send ruling. |
 | `abstained_no_key` | 2 | No check; report credential migration by name only. |
-| `abstained_no_policy_file`, `abstained_policy`, `abstained_deny_pattern` | 2 | HOLD the send, name missing policy/role/category or matched class. |
+| `abstained_no_policy_file`, `abstained_policy`, `abstained_deny_pattern` | 2 | No check was made; HOLD the text back from the provider and name missing policy/role/category or matched class. |
 | `fallback_heuristic` | 2 | Low-trust review flag only, never a ready-to-send label (not a normal dispatch result). |
 | `error_provider`, `error_validation` | 2 | No trusted check; report value-free reason, do not silently send or retry outside the core. |
 
@@ -81,7 +81,7 @@ The installable directory form contains these exact files (SHA-256 of raw file b
 
 | Relative file | SHA-256 |
 |---|---|
-| `CHANGELOG.md` | `1581e5c4954bfb169185c881f8c8f02106690b377327cefbfc0f3416cb22f61a` |
+| `CHANGELOG.md` | `4efdd0c47ef381dac5580863721089764836eb9bdd5b25a9b590e7c1723916b7` |
 | `LICENSE` | `50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a` |
 | `NOTICE` | `d6b54287e0480f1fb9bf2709515b971b5f353d7f34c11fa38cea03a3d0bd54f8` |
-| `SKILL.md` | `9075da624853522dc3646b36aa12702b6999b850dd9450cfe6cc3b63feaf1100` |
+| `SKILL.md` | `27bc8ac6721430bfa16df4e2b3a6dcecb71a3a6f75ea1b83c7bf3ec32bd91124` |

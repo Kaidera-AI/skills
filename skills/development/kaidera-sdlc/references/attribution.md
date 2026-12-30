@@ -2,9 +2,7 @@
 
 `kaidera-sdlc` is Apache-2.0. Version 1.2.0 (2026-09-18) adopted ideas from a third-party
 skills pack, `michaelshimeles/skills` at commit 4b72f46 (2026-09-17). No text from that pack is
-reproduced here. The first draft of 1.2.0 tracked several of its sentences too closely; it was
-pushed to a private review branch, an independent review caught it, and the references were
-rewritten and the branch replaced before anything was merged or published.
+reproduced here.
 
 | Component in the pack | Author and licence | What Kaidera took |
 |---|---|---|

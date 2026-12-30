@@ -37,7 +37,7 @@ An organisation advertising AI, data or digital roles is spending in that area, 
 
 Never a social network's job search, never a logged-in session, never a proxy, never a page that robots.txt closes, and keep each site's Crawl-delay. Many large employers will turn out to be unreadable: their list is drawn by a script, or loads through a disallowed path, or robots.txt says no to everyone. Keep those accounts on the list with the reason, so the owner sees the gap instead of a silent omission.
 
-**Matching:** role patterns on word boundaries, never substrings (a substring match for a short acronym once read "transport" as an air-navigation provider and filled a list with false positives). Exclude obvious noise: data entry, internships, apprenticeships. Match on title and team only.
+**Matching:** role patterns on word boundaries, never substrings (as a substring, "ml" also matches "html" and fills the list with false positives). Exclude obvious noise: data entry, internships, apprenticeships. Match on title and team only.
 
 **Adding an account:** run `hiring discover <careers page>`; it names the board behind the page (or the reason it cannot be read) and gives the config line.
 

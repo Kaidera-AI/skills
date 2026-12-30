@@ -1,6 +1,6 @@
 ---
 name: research-brief
-version: 1.0.0
+version: 1.0.1
 description: |
   Turn an ambiguous research request into a self-contained, decision-led brief
   for a human or approved research agent. Use when the user asks for a research
@@ -23,7 +23,7 @@ kaidera:
 
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-08-24
+updated: 2026-12-30
 tags: [research, brief, prompt, sources, evidence, decision-support]
 
 attribution_author: David Ondrej
@@ -130,7 +130,13 @@ unresolved conflict must reduce confidence and preserve `HOLD — material
 evidence conflict`; the researcher must not force a decisive recommendation.
 
 Do not demand arbitrary source counts. Ask for independent corroboration where
-it exists and an explicit scarcity note where it does not.
+it exists and an explicit scarcity note where it does not. One exception: a
+number the decision rests on needs two sources that do not copy each other.
+
+Tell the researcher to open and read each source, to write in their own words,
+and to link facts and numbers. The full rule stands in the skill
+`research-document`, "Take ideas from sources, write your own text"; copy it
+into the brief when the researcher does not have that skill.
 
 ## Specify the deliverable
 

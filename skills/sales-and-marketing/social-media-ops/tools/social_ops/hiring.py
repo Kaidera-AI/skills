@@ -46,8 +46,8 @@ from . import http, robots
 OFFICIAL_API = {"greenhouse", "lever", "ashby", "smartrecruiters", "recruitee", "workable", "personio"}
 KINDS = OFFICIAL_API | {"workday", "jibe", "rss", "jsonld", "sitemap", "listing"}
 
-# Word-bounded on purpose: a bare substring match once read "ansp" inside
-# "transport" and filled a list with false positives.
+# Word-bounded on purpose: a bare substring match reads "ml" inside "html"
+# and fills the list with false positives.
 DEFAULT_ROLE_PATTERNS: dict[str, str] = {
     "ai": r"\b(ai|a\.i\.|artificial intelligence|machine learning|ml|mlops|deep learning|genai|"
           r"generative|llms?|nlp|computer vision|data scientists?|ai engineer)\b",

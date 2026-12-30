@@ -4,10 +4,10 @@ Applies to BUILD and GUARDED work where more than one agent works at once. A FAS
 
 ## 1. Roles
 
-Originator, lead, worker, reviewer and release authority are roles. Who holds each is a dated Cortex record, not a line here (`governance.md`).
+Originator, lead, worker, reviewer and release authority are roles. Who holds each is a dated Cortex record or, without Cortex, a dated entry in the project's register of decisions, not a line here (`governance.md`).
 
 - The lead orders the work, dispatches it and keeps three items ready ahead of every worker.
-- Workers take items from their roster lane and report with `DONE`, `BLOCKED` or `NOT CHECKED`. A worker never passes a GUARDED gate.
+- Workers take items from their roster lane and report with `DONE` (the first line of the receipt, page, section 2b), `BLOCKED` or `NOT CHECKED`. A worker never passes a GUARDED gate.
 - A gate is requested by an agent and passed by the release authority, a human.
 
 The project manager owns the delivery plan, milestones and shared commitments. Team leads assign work and route protected decisions to the named authority. Workers keep taking eligible items while one is blocked. Bring the project manager a plan change or a real cross-team conflict, with the affected resource and a proposed fix. A team handoff proceeds when the task and recipient are ready, even if the orchestrator is unavailable.

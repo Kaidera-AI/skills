@@ -1718,7 +1718,7 @@ assert.equal(marketplace.source, 'https://github.com/Kaidera-AI/skills')
 assert.equal(marketplace.generation_basis, 'maximum skill updated date')
 assert.equal(marketplace.generated_at, dryRunMarketplace.generated_at)
 assert.deepEqual(dryRunMarketplace, marketplace, 'committed marketplace must equal fresh deterministic output')
-assert.equal(entry.version, '4.0.1')
+assert.equal(entry.version, '4.0.2')
 assert.equal(entry.risk_level, 'medium')
 assert.equal(entry.trust_tier, 'unvetted')
 assert.deepEqual(entry.capabilities_required, ['tool:file_read', 'tool:code_interpreter'])
@@ -1848,7 +1848,7 @@ try {
     'base64-encoded payload',
   )
   expectValidationFailure(
-    skill.replace('updated: 2026-08-25', 'updated: 9999-99-99'),
+    skill.replace('updated: 2026-12-30', 'updated: 9999-99-99'),
     'updated must be a real ISO calendar date',
   )
   expectValidationFailure(

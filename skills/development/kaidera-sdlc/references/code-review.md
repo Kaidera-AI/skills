@@ -1,10 +1,10 @@
 # Code review: one reviewer, one pass
 
-Applies to GUARDED work, and to all code that goes into a release: one reviewer, one pass. FAST has no review. BUILD relies on tests and CI until its code goes into a release.
+Applies to BUILD and GUARDED work, and to all code that goes into a release: one reviewer, one pass. FAST has no review. In BUILD what goes to others is read once by somebody who did not make it.
 
 ## 1. The reviewer
 
-The reviewer is somebody else than the author: another agent, or a person. They never review their own tooling, never merge and never pass a gate. Where the roster allows, one agent's only lane is review, so review does not compete with delivery. Who holds the role is a dated Cortex record.
+The reviewer is somebody else than the author: another agent, or a person. They never review their own tooling, never merge and never pass a gate. Where the roster allows, one agent's only lane is review, so review does not compete with delivery. Who holds the role is a dated Cortex record or, without Cortex, a dated entry in the project's register of decisions.
 
 ## 2. The pass
 

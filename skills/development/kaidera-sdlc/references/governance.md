@@ -21,8 +21,8 @@ What reaches the human and how they answer is `references/human-gates.md`.
 3. Get one reviewer, somebody else than the author, one pass (`templates/REVIEW.md`).
 4. After the merge, rerun the project's gate suite on the merged commit. A green run before the merge proves nothing about the merged tree.
 5. For an appliance or a service, prove it on a fresh host.
-6. The release authority tests the running thing at the merged commit, then says go. The agent prepares and stops.
-7. Write the go once, as a dated record: who said go, for which version or commit, on which date. It is stale if the target branch head moved after the test (`git rev-parse <target-branch>`).
+6. The release authority tests the running thing at the merged commit, then says go. The agent prepares and stops. Where the owner has named a test beforehand whose clean result counts as that go, the clean result of exactly that test, on the same commit, is the go.
+7. Write the go once, as a dated record: who said go or which named test was clean, for which version or commit, on which date. It is stale if the target branch head moved after the test (`git rev-parse <target-branch>`).
 
 ## Separation of duties
 

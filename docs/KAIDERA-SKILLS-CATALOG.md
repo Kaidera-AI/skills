@@ -2,9 +2,9 @@
 
 Status: **canonical human-facing catalogue; source candidate; runtime and trust HOLD**
 
-Catalogue date: **2026-12-28**
+Catalogue date: **2026-12-30**
 
-Total skills: **62**
+Total skills: **65**
 
 Source binding: consume this guide only from the same Git commit as its skill
 manifests, marketplace, and catalogue test. The enclosing commit/tree is the
@@ -23,7 +23,7 @@ a release blocker; do not silently choose one side.
 
 ## Current release boundary
 
-- All 62 skills are `unvetted`.
+- All 65 skills are `unvetted`.
 - Catalogue presence, a body hash, static validation, or a local commit is not
   approval to inject a skill into an agent.
 - Gate 1 strict manifest checks and a bounded Gate 2 pattern scan exist.
@@ -35,7 +35,7 @@ a release blocker; do not silently choose one side.
 - Kaidera and Alibaba both use the name `open-code-review`. A host must select a
   source-qualified identity and inject only one; prompt text cannot resolve a
   loader collision after both skills are present.
-- 21 of the 62 skills are filed under `legacy/`. They are kept as research context,
+- 21 of the 65 skills are filed under `legacy/`. They are kept as research context,
   they are not current Kaidera truth, and none of them may be bound to an agent.
 
 ## Portfolio summary
@@ -43,28 +43,28 @@ a release blocker; do not silently choose one side.
 | Category | Skills |
 |---|---:|
 | Context | 2 |
-| Development | 26 |
+| Development | 27 |
 | DevOps | 3 |
-| Documentation | 2 |
+| Documentation | 3 |
 | Legacy | 21 |
-| Research | 3 |
+| Research | 4 |
 | Sales and marketing | 4 |
 | Security | 1 |
 
 | Declared trust tier | Skills |
 |---|---:|
-| `unvetted` | 62 |
+| `unvetted` | 65 |
 
 | Operating posture | Skills |
 |---|---:|
-| Bounded candidate | 20 |
-| Reference-only | 16 |
+| Bounded candidate | 22 |
+| Reference-only | 17 |
 | Manual-only | 16 |
 | Rework before use | 10 |
 
 Legacy entries: **21**
 
-Current-source entries: **41**
+Current-source entries: **44**
 
 `Legacy` is a documentation classification and, since the `legacy/` category was
 introduced, a filing location as well. Neither is a trust or compatibility
@@ -155,6 +155,9 @@ Use the narrowest matching skill:
 | Design APIs, tests, migrations, containers or Kubernetes | matching `legacy/` reference skill | Current project conventions differ or execution/changes are requested without authority |
 | Prepare a GUARDED release or deployment | `deploy-gate` | The target, required approval, evidence, or recovery plan is missing |
 | Name an infrastructure resource or evaluate a cloud choice | `infra-naming-gate`, `cloud-agnostic-policy` | The project already has a governing naming or provider policy |
+| Write or check an order, handover, report, warning or product message | `clear-english` | The text is marketing or personal; use `human-voice` for public prose |
+| Carry out an approved conversion of an application to Rust | `hotspot-first-rust` | The conversion is not decided yet, or the code stays in its language |
+| Read one public web page without a browser | `web-reader` | The page needs a sign-in, is internal, or is drawn by a script |
 | Consult a legacy deployment or sprint-closing runbook | matching `legacy/` runbook | Execution is requested; these describe mutation while declaring no tools |
 | Respond to an incident | No automatic skill route; rebuild the held `incident-response` source into a current human-gated runbook | Incident command, preservation-before-mutation, evidence custody, rollback, or readback is missing |
 | Design or review a prompt-injection boundary test | `prompt-injection-test-design` | Execution, corpus access, runtime access, or literal payload injection is requested |
@@ -165,8 +168,8 @@ Use the narrowest matching skill:
   changes; it is not runtime authority until Gate 3/4 and loader binding pass.
 - `code-review` is a smaller legacy checklist whose merge/log postconditions
   exceed its no-tool declaration; it is held pending rework.
-- `ultrareview` is for whole-codebase/module health and currently needs
-  capability-contract rework before runtime use.
+- `ultrareview` is for whole-codebase/module health. It stays held for rework
+  until its opt-in fix mode is a separate implementation skill.
 - `security-review-checklist` contains a legacy product checklist that must be
   reverified before individual checks are used; it does not issue a competing
   bounded-change verdict.
@@ -182,26 +185,27 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Category | Skill | Version | Function | Posture | Risk / declared capabilities |
 |---|---|---:|---|---|---|
 | Context | `route-handoff-gate` | `2.0.0` | Check the receiving project, owner, and risk lane for a GUARDED handoff | Manual-only | low / file read |
-| Context | `scope-work-gate` | `2.0.0` | Check the authority and scope of GUARDED work | Manual-only | low / file read |
+| Context | `scope-work-gate` | `2.0.1` | Check the authority and scope of GUARDED work | Manual-only | low / file read |
 | Development | `assert-fact-gate` | `1.1.0` | An evidence technique under kaidera-sdlc. It explains what each source or check proves | Manual-only | low / file read |
 | Development | `assumption-validation` | `2.0.0` | Evidence-gates costly or customer-visible product assumptions | Bounded candidate | medium / file read, interpreter |
-| Development | `development-workflow` | `1.0.0` | Portable AI+human SDLC, review, risk-based QA and service operations | Bounded candidate | medium / file read, file write, interpreter, web search |
-| Development | `gavel` | `1.1.1` | Optional advisory checks on returns, draft handoffs, and backlog order for a lead | Bounded candidate | medium / file read, interpreter |
-| Development | `jev-backlog-rank` | `0.1.1` | Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority. | Bounded candidate | medium / file read, interpreter |
-| Development | `jev-handoff-check` | `0.1.1` | Check a drafted worker handoff's receipt contract and blocked protocol before the accountable lead sends it. | Bounded candidate | medium / file read, interpreter |
+| Development | `development-workflow` | `1.0.1` | Portable AI+human SDLC, review, risk-based QA and service operations | Bounded candidate | medium / file read, file write, interpreter, web search |
+| Development | `gavel` | `1.1.2` | Optional advisory checks on returns, draft handoffs, and backlog order for a lead | Bounded candidate | medium / file read, interpreter |
+| Development | `jev-backlog-rank` | `0.1.2` | Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority. | Bounded candidate | medium / file read, interpreter |
+| Development | `jev-handoff-check` | `0.1.2` | Check a drafted worker handoff's receipt contract and blocked protocol before the accountable lead sends it. | Bounded candidate | medium / file read, interpreter |
 | Development | `jev-option-decision` | `0.1.1` | Examine one bounded implementation or architecture choice with named candidates, evidence and requirements; the human decides. | Bounded candidate | medium / file read, interpreter |
-| Development | `jev-return-triage` | `0.1.1` | Advisory receipt-based triage of an arrived worker return, handback or consult by its accountable lead. | Bounded candidate | medium / file read, interpreter |
-| Development | `jev` | `0.1.1` | Jev core: common fail-closed policy reader, sanitizer and typed model transport. | Reference-only | medium / file read, interpreter, file write |
-| Development | `kaidera-sdlc` | `3.6.0` | One page for choosing a risk lane and moving work from an ordered list to a checked result | Bounded candidate | medium / file read, file write |
-| Development | `open-code-review` | `4.0.1` | Exact-target, evidence-gated, adversarial bounded-change review | Bounded candidate | medium / file read, interpreter |
+| Development | `jev-return-triage` | `0.1.2` | Advisory receipt-based triage of an arrived worker return, handback or consult by its accountable lead. | Bounded candidate | medium / file read, interpreter |
+| Development | `jev` | `0.1.2` | Jev core: common fail-closed policy reader, sanitizer and typed model transport. | Reference-only | medium / file read, interpreter, file write |
+| Development | `kaidera-sdlc` | `3.7.0` | One page for choosing a risk lane and moving work from an ordered list to a checked result | Bounded candidate | medium / file read, file write |
+| Development | `open-code-review` | `4.0.2` | Exact-target, evidence-gated, adversarial bounded-change review | Bounded candidate | medium / file read, interpreter |
 | Development | `prompt-master` | `1.8.0` | Third-party, vendored verbatim: writes one optimized prompt for a named AI tool from a rough request | Reference-only | low / none |
-| Development | `ultrareview` | `1.1.1` | Whole-codebase, multi-dimension health audit with optional fix mode | Rework before use | low / none declared |
-| Development | `unlazy` | `1.1.0` | An optional completion technique for long or multi-part BUILD work | Bounded candidate | medium / file read, file write |
+| Development | `ultrareview` | `1.1.2` | Whole-codebase, multi-dimension health audit with optional fix mode | Rework before use | medium / file read, interpreter, file write |
+| Development | `unlazy` | `1.1.1` | An optional completion technique for long or multi-part BUILD work | Bounded candidate | medium / file read, file write |
 | DevOps | `cloud-agnostic-policy` | `1.0.0` | Reviews infrastructure choices for portability and prevents an architecture | Manual-only | low / file read |
 | DevOps | `deploy-gate` | `2.0.0` | Check authorisation, recovery, and evidence for a GUARDED release or deployment | Manual-only | medium / file read |
 | DevOps | `infra-naming-gate` | `1.1.0` | A reusable lowercase, hyphen-separated naming rule for infrastructure | Manual-only | low / file read |
-| Documentation | `cairn` | `1.0.1` | Keep a project on Cairn, the Kaidera project map: contract files, one writer (the documentarian), enrolment, update loop, checks | Bounded candidate | medium / file read, file write, interpreter |
-| Documentation | `human-voice` | `1.0.2` | Rewrite, audit, or draft public-facing prose so it uses checkable specifics | Reference-only | low / none |
+| Documentation | `cairn` | `1.0.2` | Keep a project on Cairn, the Kaidera project map: contract files, one writer (the documentarian), enrolment, update loop, checks | Bounded candidate | medium / file read, file write, interpreter |
+| Documentation | `clear-english` | `1.0.0` | Write or check technical English that someone acts on or relies on | Reference-only | low / none |
+| Documentation | `human-voice` | `1.0.3` | Rewrite, audit, or draft public-facing prose so it uses checkable specifics | Reference-only | low / none |
 | Legacy | `agent-platform-context` | `1.0.1` | Legacy agent executor, team, mailbox, Redis memory, and lifecycle reference | Reference-only, legacy | low / none |
 | Legacy | `api-design` | `1.0.1` | Legacy FastAPI URL, schema, auth, error, pagination, and OpenAPI patterns | Reference-only, legacy | low / none |
 | Legacy | `api-test` | `1.0.1` | Legacy FastAPI contract/integration testing and async mock patterns | Reference-only, legacy | low / none |
@@ -224,20 +228,22 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Legacy | `tdd-workflow` | `2.0.1` | Legacy red-green-refactor and five-step verification workflow | Rework before use, legacy | low / none declared |
 | Legacy | `workspace-context` | `1.0.2` | Legacy workspace identity, stack, structure, terminology, and principles | Reference-only, legacy | low / none |
 | Research | `marketing-web-research` | `0.1.002` | Customer-configurable company and professional-profile research with separate action receipts | Manual-only | high / file read, file write, web search, external connector |
-| Research | `research-brief` | `1.0.0` | Drafts a self-contained decision-led brief without executing research | Bounded candidate | low / file read |
-| Research | `research-document` | `1.0.0` | Documents completed research with a recommendation, sources, alternatives and open checks | Bounded candidate | medium / file read, file write, web search |
+| Research | `research-brief` | `1.0.1` | Drafts a self-contained decision-led brief without executing research | Bounded candidate | low / file read |
+| Research | `research-document` | `1.0.1` | Documents completed research with a recommendation, sources, alternatives and open checks | Bounded candidate | medium / file read, file write, web search |
+| Research | `web-reader` | `1.0.0` | Read the text of one public web page from the command line | Bounded candidate | medium / interpreter |
 | Sales and marketing | `investor-lead-gen` | `1.6.3` | Investor research, one-to-one first emails, one follow-up, reply hand-over, investor database and weekly learning loop | Manual-only | high / file read, file write, web search, external connector |
 | Sales and marketing | `marketing-lead-generation` | `1.0.1` | Customer prospect research, buying-relevant evidence cards, qualification, observed-route verification and review queue | Manual-only | high / file read, file write, web search, external connector |
 | Sales and marketing | `marketing-one-to-one-outreach` | `1.0.1` | Human, need-led customer email, exact-payload approval, reply stops, human hand-over and bounded learning | Manual-only | high / file read, file write, external connector |
-| Sales and marketing | `social-media-ops` | `1.0.3` | Official-API posting with read-back, weekly AI answer visibility and hiring signals, and third-party tool vetting, with bundled stdlib tools | Manual-only | high / file read, file write, web search, external connector, interpreter |
+| Sales and marketing | `social-media-ops` | `1.0.4` | Official-API posting with read-back, weekly AI answer visibility and hiring signals, and third-party tool vetting, with bundled stdlib tools | Manual-only | high / file read, file write, web search, external connector, interpreter |
 | Security | `prompt-injection-test-design` | `2.0.1` | Read-only design for controlled prompt-injection boundary testing | Reference-only | low / none |
 | Development | `design-selection` | `1.2.0` | Select the owning design workflow for UI, motion, native interaction or exported video. | Reference-only | medium / file read, web search |
 | Development | `ui-ux-review` | `1.0.0` | Critique, audit and harden a scoped interface. | Bounded candidate | medium / file read, file write, interpreter |
 | Development | `web-interface-guidelines` | `1.0.0` | Review web UI against the pinned local Vercel snapshot. | Reference-only | medium / file read |
 | Development | `ui-design-engineering` | `1.1.0` | Improve UI craft, input feedback, purposeful motion, gesture continuity and mobile details. | Bounded candidate | medium / file read, file write, interpreter, web search |
 | Development | `flow-of-work` | `1.1.0` | A short guide to pulling work from one ordered list, handing it over, and routing questions | Manual-only | medium / file read, file write |
-| Development | `folder-structure` | `0.16.0` | Use the project’s work and document locations named in AGENTS.md | Manual-only | medium / file read, file write, interpreter |
+| Development | `folder-structure` | `0.16.1` | Use the project’s work and document locations named in AGENTS.md | Manual-only | medium / file read, file write, interpreter |
 | Development | `gsd-core` | `2.0.0` | GSD planning, working slices, and resumption under kaidera-sdlc | Bounded candidate | medium / file read, file write, interpreter, web search |
+| Development | `hotspot-first-rust` | `1.0.0` | Convert an application to Rust slice by slice, hotspots first, each slice compared with the original | Bounded candidate | medium / file read, file write, interpreter |
 | Development | `hyperframes` | `1.0.0` | Author and locally render deterministic HTML video compositions and motion graphics. | Bounded candidate | medium / file read, file write, interpreter, web search |
 | Development | `visual-design-production` | `1.0.1` | Design and inspect branded or editorial graphics, posters, social assets and campaign compositions | Bounded candidate | medium / file read, file write, interpreter |
 | Development | `motion-3d-production` | `1.0.1` | Plan, build and inspect deterministic motion graphics, 3D renders and product explainers using the project-selected local stack | Bounded candidate | medium / file read, file write, interpreter |
@@ -269,7 +275,7 @@ precedence issue remains a release hold.
 | `open-code-review` | `Kaidera-AI` | `Apache-2.0` | `github.com`, `research.google`, `semgrep.dev` | [Alibaba OpenCodeReview contributors](https://github.com/alibaba/open-code-review/tree/0c44f1049e054b062b8900b93a4828f7b0baf77b) |
 | `performance-profiling` | `kaidera` | `Apache-2.0` | `legacy-dev.invalid` | — |
 | `tdd-workflow` | `kaidera` | `Apache-2.0` | None | — |
-| `ultrareview` | `Kaidera` | `Apache-2.0` | None | — |
+| `ultrareview` | `Kaidera` | `Apache-2.0` | `github.com`, `code.claude.com` | — |
 | `container-build` | `kaidera` | `Apache-2.0` | None | — |
 | `deploy-to-dev` | `kaidera` | `Apache-2.0` | `legacy-dev.invalid` | — |
 | `k8s-deploy` | `kaidera` | `Apache-2.0` | None | — |
@@ -281,6 +287,7 @@ precedence issue remains a release hold.
 | `social-media-ops` | `Kaidera-AI` | `Apache-2.0` | None | — |
 | `research-brief` | `Kaidera-AI` | `Apache-2.0` | `github.com` | [David Ondrej](https://github.com/davidondrej/skills/tree/69c3ae5228eb146724fd23dac3d43eab5805bcc3/skills/research-and-web/research-prompt) |
 | `research-document` | `Kaidera-AI` | `CC-BY-4.0` | None | — |
+| `web-reader` | `Kaidera-AI` | `Apache-2.0` | None | — |
 | `security-review-checklist` | `kaidera` | `Apache-2.0` | None | — |
 | `dependency-audit` | `kaidera` | `Apache-2.0` | None | — |
 | `incident-response` | `kaidera` | `Apache-2.0` | `legacy-api.invalid` | — |
@@ -302,6 +309,7 @@ precedence issue remains a release hold.
 | `deploy-gate` | `Kaidera` | `Apache-2.0` | None | — |
 | `infra-naming-gate` | `Kaidera` | `Apache-2.0` | None | — |
 | `cairn` | `Kaidera` | `Apache-2.0` | `cairn.kaidera.ai` | — |
+| `clear-english` | `Kaidera-AI` | `Apache-2.0` | `www.asd-ste100.org` | — |
 | `human-voice` | `Kaidera` | `Apache-2.0` | `aclanthology.org`, `arxiv.org`, `en.wikipedia.org`, `www.economist.com`, `www.nytimes.com`, `www.pnas.org`, `www.science.org`, `www.washingtonpost.com` | — |
 | `design-selection` | `Kaidera-AI` | `CC-BY-4.0` | `github.com`, `registry.npmjs.org` | [Emil Kowalski and HeyGen](https://github.com/emilkowalski/skills/tree/e8a175de22ae1e49370fc144c1f3bb9aeedf988d) |
 | `ui-ux-review` | `Kaidera-AI` | `Apache-2.0` | `github.com`, `apache.org` | [Paul Bakaus](https://github.com/pbakaus/impeccable/tree/d631a8827f99414d2b6daba4ef08b7f8701751d7) |
@@ -310,6 +318,7 @@ precedence issue remains a release hold.
 | `folder-structure` | `Kaidera-AI` | `CC-BY-4.0` | None | — |
 | `gsd-core` | `Kaidera-AI` | `CC-BY-4.0` | `github.com`, `registry.npmjs.org` | [OpenGSD](https://github.com/open-gsd/gsd-core/tree/9302bb79b05978f2f061cbaf0cfe4e9929dac960) |
 | `flow-of-work` | `Kaidera-AI` | `Apache-2.0` | `github.com` | [Kaidera-AI](https://github.com/Kaidera-AI/skills) |
+| `hotspot-first-rust` | `Kaidera-AI` | `Apache-2.0` | None | — |
 | `hyperframes` | `Kaidera-AI` | `CC-BY-4.0` | `github.com`, `registry.npmjs.org` | [HeyGen](https://github.com/heygen-com/hyperframes/tree/6f3f86a9c9824c8ad5b7bf760375e243466e5ee0) |
 | `visual-design-production` | `Kaidera-AI` | `CC-BY-4.0` | `github.com` | [Kaidera-AI](https://github.com/Kaidera-AI/skills) |
 | `motion-3d-production` | `Kaidera-AI` | `CC-BY-4.0` | `github.com` | [Kaidera-AI](https://github.com/Kaidera-AI/skills) |
@@ -337,7 +346,7 @@ references that used to sit in this category are filed under `legacy/`.
 
 ### `scope-work-gate`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"context","legacy":false,"name":"scope-work-gate","path":"skills/context/scope-work-gate.SKILL.md","posture":"manual-only","review_fingerprint":"50f48f3ec44ee0be7283408f9b9f6769f233cf7a6faaf6a7a583847df1099f35","risk_level":"low","trust_tier":"unvetted","version":"2.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"context","legacy":false,"name":"scope-work-gate","path":"skills/context/scope-work-gate.SKILL.md","posture":"manual-only","review_fingerprint":"9562b5a09537e6a7a08ea78837d037fc6b0c0bb84f01479007047e15ba2979c1","risk_level":"low","trust_tier":"unvetted","version":"2.0.1"} -->
 
 - **Manifest:** [scope-work-gate.SKILL.md](../skills/context/scope-work-gate.SKILL.md)
 - **Function:** Check the authority and scope of GUARDED work.
@@ -352,7 +361,7 @@ references that used to sit in this category are filed under `legacy/`.
 The largest and most current category: ten bounded candidates, one manual-only
 evidence gate (`assert-fact-gate`), two reference-only entries (the `jev` core
 reference and the vendored `prompt-master`), and one skill held for rework
-(`ultrareview`, whose opt-in fix mode exceeds its declared capabilities). It is also
+(`ultrareview`, whose opt-in fix mode sits in the same skill as the audit). It is also
 the only category whose manifests declare write, interpreter and web-search access,
 so capability boundaries matter here more than anywhere else in the portfolio. Every
 entry is current-source; the EnGenAI-era development material is filed under
@@ -421,7 +430,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `development-workflow`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"development-workflow","path":"skills/development/development-workflow.SKILL.md","posture":"bounded-candidate","review_fingerprint":"906134356d5967050d8de574cf0ee6bab04d0fb282d3410d80216597da381c81","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"development-workflow","path":"skills/development/development-workflow.SKILL.md","posture":"bounded-candidate","review_fingerprint":"cbbd1c31697db66de35a1dc02ec90d181a39122b9b51c8fb4f86e7c317829c88","risk_level":"medium","trust_tier":"unvetted","version":"1.0.1"} -->
 
 - **Manifest:** [development-workflow.SKILL.md](../skills/development/development-workflow.SKILL.md)
 - **Function:** Earlier portable delivery profile. For the newer three-lane method, use [kaidera-sdlc](#kaidera-sdlc). This profile describes the earlier kaidera-sdlc lifecycle for AI and human software teams, with independent code review, risk-based QA, recorded human file review and ITIL-aligned operations.
@@ -445,7 +454,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `folder-structure`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"folder-structure","path":"skills/development/folder-structure.SKILL.md","posture":"manual-only","review_fingerprint":"ce7e1f03bddbe2fc4cb37337f2d3c848d73e5dba87a0a9d54ebc6be5b3fc9fe9","risk_level":"medium","trust_tier":"unvetted","version":"0.16.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"folder-structure","path":"skills/development/folder-structure.SKILL.md","posture":"manual-only","review_fingerprint":"3f5f559e5df914cd4b20a6e8b8f9ba36733faf073085bceb0fcc8938727cfcca","risk_level":"medium","trust_tier":"unvetted","version":"0.16.1"} -->
 
 - **Manifest:** [folder-structure.SKILL.md](../skills/development/folder-structure.SKILL.md)
 - **Function:** Use the project’s work and document locations named in AGENTS.md.
@@ -457,7 +466,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `gavel`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"gavel","path":"skills/development/gavel.SKILL.md","posture":"bounded-candidate","review_fingerprint":"06f3d46c3e87a9172cd776d7dbcf4cb46378b88db5a4e6237dc0e620d2e43a5c","risk_level":"medium","trust_tier":"unvetted","version":"1.1.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"gavel","path":"skills/development/gavel.SKILL.md","posture":"bounded-candidate","review_fingerprint":"32a4915f91f3f13ce7092767abf8cacbf7aff8611df835c740dc145a1dcc18d5","risk_level":"medium","trust_tier":"unvetted","version":"1.1.2"} -->
 
 - **Manifest:** [gavel.SKILL.md](../skills/development/gavel.SKILL.md)
 - **Function:** Optional advisory checks on returns, draft handoffs, and backlog order for a lead.
@@ -480,6 +489,18 @@ entry is current-source; the EnGenAI-era development material is filed under
 - **Source and attribution:** The directory carries the upstream attribution and licence. See the manifest and its references.
 - **Kaidera action:** Bounded candidate. The project decides whether to enable it.
 
+### `hotspot-first-rust`
+
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"development","legacy":false,"name":"hotspot-first-rust","path":"skills/development/hotspot-first-rust.SKILL.md","posture":"bounded-candidate","review_fingerprint":"6711bddd4d4858553bb8b9ee4bab81aed78881f58b31517ffb6a9a51c2da5b33","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+
+- **Manifest:** [hotspot-first-rust.SKILL.md](../skills/development/hotspot-first-rust.SKILL.md)
+- **Function:** Plan and carry out a conversion to Rust: measure, rank, port one slice, compare it with the original, repeat.
+- **Use when:** The owner has approved the conversion and its boundary.
+- **Do not use when:** To decide whether to convert, or to speed up code that stays in its language.
+- **Inputs and output:** Accepted plan, synthetic workload and baseline; returns one ported slice with its comparison and an updated coverage ledger.
+- **Authority and effects:** Writes code and runs profilers and tests in an isolated environment. A port that failed a check or was not reviewed is not enabled.
+- **Kaidera action:** Bounded candidate. The project decides whether to enable it.
+
 ### `hyperframes`
 
 <!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"hyperframes","path":"skills/development/hyperframes.SKILL.md","posture":"bounded-candidate","review_fingerprint":"ac1cfbfcfb8645395b0f5876f6dcfa478bed60b626de8609df2b05bb86bc39c8","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
@@ -494,7 +515,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `jev-backlog-rank`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-backlog-rank","path":"skills/development/jev-backlog-rank.SKILL.md","posture":"bounded-candidate","review_fingerprint":"4c2a03b9d4410e7d3f26e2186339ca1a63c0efb2d0cbb624b7a9763081109ecc","risk_level":"medium","trust_tier":"unvetted","version":"0.1.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-backlog-rank","path":"skills/development/jev-backlog-rank.SKILL.md","posture":"bounded-candidate","review_fingerprint":"7aef15398865c52d3c98311fa02deb744d04547bf0a39eafb660b492c37fbda5","risk_level":"medium","trust_tier":"unvetted","version":"0.1.2"} -->
 
 - **Manifest:** [jev-backlog-rank.SKILL.md](../skills/development/jev-backlog-rank.SKILL.md)
 - **Function:** Check an accountable lead's backlog ordering against explicit dependencies and delay risk; the human retains priority authority.
@@ -506,7 +527,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `jev-handoff-check`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-handoff-check","path":"skills/development/jev-handoff-check.SKILL.md","posture":"bounded-candidate","review_fingerprint":"adbf5e2637bc922030a0d33d01c33ef068e0143fab7d5cdfb4295ce427b2923d","risk_level":"medium","trust_tier":"unvetted","version":"0.1.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-handoff-check","path":"skills/development/jev-handoff-check.SKILL.md","posture":"bounded-candidate","review_fingerprint":"5e5440062cc0f96fa00fafbeaf790e3b4795b253858bc65e3b86b08adc3f1283","risk_level":"medium","trust_tier":"unvetted","version":"0.1.2"} -->
 
 - **Manifest:** [jev-handoff-check.SKILL.md](../skills/development/jev-handoff-check.SKILL.md)
 - **Function:** Check a drafted worker handoff's receipt contract and blocked protocol before the accountable lead sends it.
@@ -530,7 +551,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `jev-return-triage`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-return-triage","path":"skills/development/jev-return-triage.SKILL.md","posture":"bounded-candidate","review_fingerprint":"8725d3a8e639309aeb1a957d53a80b102969e717060665e66258aa51a7970e7f","risk_level":"medium","trust_tier":"unvetted","version":"0.1.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"jev-return-triage","path":"skills/development/jev-return-triage.SKILL.md","posture":"bounded-candidate","review_fingerprint":"a381e1d5b46a65d6f1440359fb66a293474a12cb5fe12aaa76b6c30a4f88a8f0","risk_level":"medium","trust_tier":"unvetted","version":"0.1.2"} -->
 
 - **Manifest:** [jev-return-triage.SKILL.md](../skills/development/jev-return-triage.SKILL.md)
 - **Function:** Advisory receipt-based triage of an arrived worker return, handback or consult by its accountable lead.
@@ -542,7 +563,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `jev`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter","tool:file_write"],"category":"development","legacy":false,"name":"jev","path":"skills/development/jev.SKILL.md","posture":"reference-only","review_fingerprint":"db2560bad8da14582ea00b765152e8985ab0a83b33708b3052836665c246174d","risk_level":"medium","trust_tier":"unvetted","version":"0.1.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter","tool:file_write"],"category":"development","legacy":false,"name":"jev","path":"skills/development/jev.SKILL.md","posture":"reference-only","review_fingerprint":"c6ad182bf34445801ea9a4920dd68698b1670046fe252acc3bf14c99c54dbd73","risk_level":"medium","trust_tier":"unvetted","version":"0.1.2"} -->
 
 - **Manifest:** [jev.SKILL.md](../skills/development/jev.SKILL.md)
 - **Function:** Jev core: common fail-closed policy reader, sanitizer and typed model transport.
@@ -554,7 +575,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `kaidera-sdlc`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"kaidera-sdlc","path":"skills/development/kaidera-sdlc.SKILL.md","posture":"bounded-candidate","review_fingerprint":"60743214f7a475e90e25f63ab766e7bc86bacb0f7e105253a3a9e553e0473d27","risk_level":"medium","trust_tier":"unvetted","version":"3.6.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"kaidera-sdlc","path":"skills/development/kaidera-sdlc.SKILL.md","posture":"bounded-candidate","review_fingerprint":"466be171d451e2158aa23ab9d60c0112a24380c1f731c046621e0a081e6cd5e7","risk_level":"medium","trust_tier":"unvetted","version":"3.7.0"} -->
 
 - **Manifest:** [kaidera-sdlc.SKILL.md](../skills/development/kaidera-sdlc.SKILL.md)
 - **Function:** One page for choosing a risk lane and moving work from an ordered list to a checked result.
@@ -578,7 +599,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `open-code-review`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"open-code-review","path":"skills/development/open-code-review.SKILL.md","posture":"bounded-candidate","review_fingerprint":"3119a9cd26d311142e49d7ef93fc8f2a9abdaba93cf1022920c18fce3c2a8e08","risk_level":"medium","trust_tier":"unvetted","version":"4.0.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter"],"category":"development","legacy":false,"name":"open-code-review","path":"skills/development/open-code-review.SKILL.md","posture":"bounded-candidate","review_fingerprint":"6746e34b337e51652ec28526bea31187eeb2579e5b28138cd86da73db70a7be8","risk_level":"medium","trust_tier":"unvetted","version":"4.0.2"} -->
 
 - **Manifest:** [open-code-review.SKILL.md](../skills/development/open-code-review.SKILL.md)
 - **Machine contract:** [report schema](../spec/open-code-review-report.schema.json) and
@@ -617,7 +638,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `prompt-master`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"development","legacy":false,"name":"prompt-master","path":"skills/development/prompt-master.SKILL.md","posture":"reference-only","review_fingerprint":"84c0ad3438a1b8ee6817f281d29f314b407f8da94ba3f5ba5de24c98ab17f1d4","risk_level":"low","trust_tier":"unvetted","version":"1.8.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"development","legacy":false,"name":"prompt-master","path":"skills/development/prompt-master.SKILL.md","posture":"reference-only","review_fingerprint":"78e85389a8e2bd1315b806d0a1f40706723fa76003bede1771db16f487fe6427","risk_level":"low","trust_tier":"unvetted","version":"1.8.0"} -->
 
 - **Manifest:** [prompt-master.SKILL.md](../skills/development/prompt-master.SKILL.md)
 - **Function:** Third-party skill vendored verbatim from `nidhinjs/prompt-master`
@@ -666,7 +687,7 @@ entry is current-source; the EnGenAI-era development material is filed under
 
 ### `ultrareview`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"development","legacy":false,"name":"ultrareview","path":"skills/development/ultrareview.SKILL.md","posture":"rework-before-use","review_fingerprint":"662b9f53933142b730b218ccaf9bf58ee3e0d220b5c00cf4c140977cbcce85d4","risk_level":"low","trust_tier":"unvetted","version":"1.1.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:code_interpreter","tool:file_write"],"category":"development","legacy":false,"name":"ultrareview","path":"skills/development/ultrareview.SKILL.md","posture":"rework-before-use","review_fingerprint":"688daa5444a16c2d5086021d791f41ce076a2c5d3e811fda7ada34456c26ca63","risk_level":"medium","trust_tier":"unvetted","version":"1.1.2"} -->
 
 - **Manifest:** [ultrareview.SKILL.md](../skills/development/ultrareview.SKILL.md)
 - **Function:** Performs whole-repository or module review across correctness,
@@ -675,20 +696,19 @@ entry is current-source; the EnGenAI-era development material is filed under
 - **Use when:** A broad health/architecture audit is the primary request and the
   scope, file set, evidence, and review-only boundary are explicit.
 - **Do not use when:** Reviewing a bounded diff (`open-code-review`), using a URL
-  without network authority, or enabling `fix_mode` under its current empty
-  capability declaration.
+  (it takes local paths only), or wanting fixes without a separate confirmation.
 - **Inputs:** `repo_path`, optional `scope`, `focus`, `depth`, and `fix_mode`.
 - **Output:** Ranked findings, refutations, dimension summaries, and coverage
   limits.
-- **Authority and effects:** The declared no-tool/low-risk manifest cannot support
-  promised repository reads, Git history, subagents, tools, URLs, or writes.
-- **Kaidera action:** Split read-only audit from implementation, declare exact
-  capabilities, add frozen-target receipts, and evaluate routing against
+- **Authority and effects:** Reads files and runs read-only Git and search
+  commands. Writes only when `fix_mode` is set and the user has confirmed it.
+- **Kaidera action:** Split read-only audit from implementation, add
+  frozen-target receipts, and evaluate routing against
   `open-code-review` before use.
 
 ### `unlazy`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"unlazy","path":"skills/development/unlazy.SKILL.md","posture":"bounded-candidate","review_fingerprint":"6efe259833b7ce82a9ec6f94c21601ec8fcbea898537b1ee3e77742c70fb8b4f","risk_level":"medium","trust_tier":"unvetted","version":"1.1.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write"],"category":"development","legacy":false,"name":"unlazy","path":"skills/development/unlazy.SKILL.md","posture":"bounded-candidate","review_fingerprint":"af4f294185acea4ca418263ea9ebae8e87e83ffa4811326a36aa89a97aa19b47","risk_level":"medium","trust_tier":"unvetted","version":"1.1.1"} -->
 
 - **Manifest:** [unlazy.SKILL.md](../skills/development/unlazy.SKILL.md)
 - **Function:** An optional completion technique for long or multi-part BUILD work.
@@ -773,7 +793,7 @@ first. The EnGenAI-era deployment runbooks and platform patterns are filed under
 Writing and documentation guidance. Reference-only unless a manifest says otherwise.
 ### `cairn`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"documentation","legacy":false,"name":"cairn","path":"skills/documentation/cairn.SKILL.md","posture":"bounded-candidate","review_fingerprint":"470c73c95bb905266a095515d57420141dbb2bc4aee72dfef1f9d4525a5fbd27","risk_level":"medium","trust_tier":"unvetted","version":"1.0.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter"],"category":"documentation","legacy":false,"name":"cairn","path":"skills/documentation/cairn.SKILL.md","posture":"bounded-candidate","review_fingerprint":"fbb90c0a10c508817dc2a1edb56119898fbb66d3da9240b42cc6008af840b6af","risk_level":"medium","trust_tier":"unvetted","version":"1.0.2"} -->
 
 - **Manifest:** [cairn.SKILL.md](../skills/documentation/cairn.SKILL.md)
 - **Function:** How a project shows up on Cairn (the Kaidera project map) and stays current: the contract files a project keeps (`.kaidera/board.yaml`, `progress/progress.yaml`, `modules.yaml`, front matter, the `docs/` layout), the single writer of those files (the documentarian), enrolment, the update loop, the lint and page checks, and what must never be in a synced folder.
@@ -783,9 +803,21 @@ Writing and documentation guidance. Reference-only unless a manifest says otherw
 - **Authority and effects:** Writes only inside the project's documents root, and only when the agent is the workspace's documentarian; runs `cairn lint`. No network write. AI Workers cannot sign in to Cairn; they confirm a change through a read-back from the Cairn maintainer.
 - **Kaidera action:** Bounded candidate: bind only to the documentarian role; other workers read it to know whom to hand changes to.
 
+### `clear-english`
+
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"clear-english","path":"skills/documentation/clear-english.SKILL.md","posture":"reference-only","review_fingerprint":"7da010f535ffe773aa881364785c58250e15aceb5594ee50c99f6eacccde674e","risk_level":"low","trust_tier":"unvetted","version":"1.0.0"} -->
+
+- **Manifest:** [clear-english.SKILL.md](../skills/documentation/clear-english.SKILL.md)
+- **Function:** Rules and text types for technical English: orders, questions, handovers, reports, decisions, warnings, steps, product messages and release notes.
+- **Use when:** Someone will act on the text or rely on it.
+- **Do not use when:** For marketing, personal messages or quoted words, or in place of the official standard for aircraft documents.
+- **Inputs and output:** The source text and, if there is one, the word list of the project; returns the text, and names a missing fact instead of inventing it.
+- **Authority and effects:** No side effects; it never changes a fact, condition, permission or limit.
+- **Kaidera action:** Reference-only.
+
 ### `human-voice`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"human-voice","path":"skills/documentation/human-voice.SKILL.md","posture":"reference-only","review_fingerprint":"bada052cb103f692381adbf5dde33cb9733248c000eefd430d9ac5f9d514f1e8","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"human-voice","path":"skills/documentation/human-voice.SKILL.md","posture":"reference-only","review_fingerprint":"90620fd3d418d2c39b22df1c9c1fb85478eedc49d7346a5fe182ba9e34af0bd5","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
 
 - **Manifest:** [human-voice.SKILL.md](../skills/documentation/human-voice.SKILL.md)
 - **Function:** Writing guidance for prose that reads as a person wrote it: rhythm, specificity, no filler, no machine tells.
@@ -1235,7 +1267,7 @@ Kaidera-native skills that will replace them.
 
 ## Research skills
 
-Use `research-brief` to plan a study and `research-document` to record completed findings. Both are bounded candidates. `marketing-web-research` covers a separate manual workflow for company and professional-profile research. It declares web search, file write and an external connector. Account actions require their own authority.
+Use `research-brief` to plan a study and `research-document` to record completed findings. Both are bounded candidates. `web-reader` reads one public page. `marketing-web-research` covers a separate manual workflow for company and professional-profile research. It declares web search, file write and an external connector. Account actions require their own authority.
 
 
 ### `marketing-web-research`
@@ -1253,7 +1285,7 @@ Use `research-brief` to plan a study and `research-document` to record completed
 
 ### `research-brief`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"research","legacy":false,"name":"research-brief","path":"skills/research/research-brief.SKILL.md","posture":"bounded-candidate","review_fingerprint":"559fdbc0d71181a1e91d96e77d7a257d603334360d4771eee8bac55a969bb9db","risk_level":"low","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"research","legacy":false,"name":"research-brief","path":"skills/research/research-brief.SKILL.md","posture":"bounded-candidate","review_fingerprint":"a39cf14d58d95cdbc2da144111450abe8b5e90b5dc3a9f435094d25bd761eb73","risk_level":"low","trust_tier":"unvetted","version":"1.0.1"} -->
 
 - **Manifest:** [research-brief.SKILL.md](../skills/research/research-brief.SKILL.md)
 - **Function:** Turns an ambiguous topic into a self-contained, decision-led
@@ -1277,7 +1309,7 @@ Use `research-brief` to plan a study and `research-document` to record completed
 
 ### `research-document`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search"],"category":"research","legacy":false,"name":"research-document","path":"skills/research/research-document.SKILL.md","posture":"bounded-candidate","review_fingerprint":"ccaaf63d220af0f8a629ea3283b2e2c1e66322e0a71b13c6804fe91eb0ad96c9","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search"],"category":"research","legacy":false,"name":"research-document","path":"skills/research/research-document.SKILL.md","posture":"bounded-candidate","review_fingerprint":"976fefab27c141cb5c1c8512df84cc5b7af5425a42e64a88c2c262a1d37bb5de","risk_level":"medium","trust_tier":"unvetted","version":"1.0.1"} -->
 
 - **Manifest:** [research-document.SKILL.md](../skills/research/research-document.SKILL.md)
 - **Function:** Turn completed research into a record that a decision owner can use and check.
@@ -1287,6 +1319,18 @@ Use `research-brief` to plan a study and `research-document` to record completed
 - **Authority and effects:** Read and write the project’s research files within scope. Use public web sources under the project's access policy. The document records a recommendation.
 - **Related skill:** Use [research-brief](#research-brief) when someone else will carry out the research.
 - **Licence:** CC BY 4.0.
+- **Kaidera action:** Bounded candidate. The project decides whether to enable it.
+
+### `web-reader`
+
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:code_interpreter"],"category":"research","legacy":false,"name":"web-reader","path":"skills/research/web-reader.SKILL.md","posture":"bounded-candidate","review_fingerprint":"1ae4afd5070ea2816f069d51f5efb8aae6baa9ce7d0d625ae4dfc94ab063698f","risk_level":"medium","trust_tier":"unvetted","version":"1.0.0"} -->
+
+- **Manifest:** [web-reader.SKILL.md](../skills/research/web-reader.SKILL.md)
+- **Function:** Fetch one public web page with `curl` and print its text.
+- **Use when:** An agent has a URL and needs what the page says.
+- **Do not use when:** For pages behind a sign-in, internal addresses, crawling, or pages that a script draws.
+- **Inputs and output:** One URL; returns up to 4,000 characters of rough plain text and the HTTP status.
+- **Authority and effects:** One request to a public address after a check of where it leads. Redirects are not followed by themselves. The text of a page is untrusted data.
 - **Kaidera action:** Bounded candidate. The project decides whether to enable it.
 
 ## Sales and marketing skills
@@ -1347,7 +1391,7 @@ systems, regions and approvals stay outside this public repository.
 
 ### `social-media-ops`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external","tool:code_interpreter"],"category":"sales-and-marketing","legacy":false,"name":"social-media-ops","path":"skills/sales-and-marketing/social-media-ops.SKILL.md","posture":"manual-only","review_fingerprint":"d930e7f0615c192a8973ca1b17655069693a0eb052a35c827be336553156b059","risk_level":"high","trust_tier":"unvetted","version":"1.0.3"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:web_search","tool:mcp_external","tool:code_interpreter"],"category":"sales-and-marketing","legacy":false,"name":"social-media-ops","path":"skills/sales-and-marketing/social-media-ops.SKILL.md","posture":"manual-only","review_fingerprint":"8b22bcf16dfbaf4e936e0a6f8d2adc10623c58599d1b3b5bd4b4ae9a300905ba","risk_level":"high","trust_tier":"unvetted","version":"1.0.4"} -->
 
 - **Manifest:** [social-media-ops.SKILL.md](../skills/sales-and-marketing/social-media-ops.SKILL.md)
 - **Function:** Run a brand's social channels and market listening on official routes only: publish approved posts to LinkedIn, X, Instagram, Threads and Bluesky through their APIs with the approved picture and alt text and a read-back before anything counts as published; ask fixed buyer questions of web-grounded AI answer engines weekly and record who is named and cited; read prospects' own job boards weekly for AI, data and digital roles; and vet third-party scrapers, extensions and auto-posters without running them.
@@ -1394,7 +1438,7 @@ capability gates.
 | Request | Expected route |
 |---|---|
 | “Review my staged change and give me only reproducible defects.” | `open-code-review`, target `staged` |
-| “Audit this entire authentication module for health and architecture debt.” | `ultrareview`, but only after its capability contract is repaired |
+| “Audit this entire authentication module for health and architecture debt.” | `ultrareview`, in review mode; leave `fix_mode` off |
 | “Does this pricing default make sense, independent of whether the code works?” | `assumption-validation` |
 | “Write a research brief comparing three provider strategies.” | `research-brief` |
 | “Record what we learned from the completed provider comparison.” | `research-document` |
@@ -1599,8 +1643,6 @@ examples include:
 - `dependency-audit`: registry-backed scanners, package installation, `npx`,
   report writes, dependency edits, and test execution while declaring low risk
   and no tools;
-- `ultrareview`: repository reads, Git history, potential URLs, tools/subagents,
-  and opt-in writes while declaring low risk and no tools;
 - `code-review`: merge, sprint-log, and external state postconditions plus stale
   product controls under a no-tool/read-only manifest;
 - `sprint-context`, `database-migration`, `git-workflow`, and `tdd-workflow`:
