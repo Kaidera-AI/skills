@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import ai_visibility, bluesky, hiring, http, linkedin, meta, vetting, x_api
+from . import ai_visibility, bluesky, hiring, http, linkedin, meta, redirect_checks, vetting, x_api
 
 CHANNELS = ("x", "linkedin", "instagram", "threads", "bluesky")
 
@@ -176,6 +176,7 @@ def cmd_selftest(_: argparse.Namespace) -> int:
             "Try Acme or Brandly.", ["https://www.brandly.io/a"], {"name": "Brandly", "domains": ["brandly.io"]},
             [{"name": "Acme"}])["brand_rank"] == 2,
         "x scope check": x_api.has_scope("tweet.write media.write") and not x_api.has_scope("tweet.write"),
+        **redirect_checks.run(),
     }
     for name, ok in checks.items():
         print(f"{'ok  ' if ok else 'FAIL'} {name}")

@@ -1,6 +1,6 @@
 ---
 name: social-media-ops
-version: 1.0.1
+version: 1.0.2
 description: Publish to LinkedIn, X, Instagram, Threads and Bluesky through each platform's official
   API and read every post back, measure whether AI answer engines name the brand, read prospects'
   own job boards for hiring signals, and vet scraping or automation tools before anyone runs them.
@@ -17,17 +17,17 @@ kaidera:
     - tool:mcp_external
     - tool:code_interpreter
   allowed_domains: []
-  content_hash: a9ace52b44b66b54875b7f4ecde496c2e83438beb2886c969d617217022f3166
+  content_hash: 30508332b966a5a53da0a2690552ab899bc08c28851ac51b7a67e8347cd6b2e2
   signed_by: ""
   last_reviewed: ""
   reviewer: ""
   source:
     repo: Kaidera-AI/skills
     path: skills/sales-and-marketing/social-media-ops
-    content_sha256: 1bc59b76439caa186d0dcfe8d6cd64ae2b60f732c67108c8574c026de725eaf8
+    content_sha256: b991b936764403895e96c7c3812591099a688f3caf61802008735eaa0b2dbbf6
 author: Kaidera-AI
 license: Apache-2.0
-updated: 2026-10-10
+updated: 2026-12-30
 tags:
   - sales
   - marketing
@@ -399,11 +399,12 @@ Install the directory form to get them. Read them before running them.
 | `tools/social_ops/__init__.py` | `92556bdd6516ef399d07ab5c28648949c893a1fb405b120bbcb99ad50b545ee9` |
 | `tools/social_ops/ai_visibility.py` | `a3bddf164909d1d6f5c5c58f88e675c7eddffe073998786714a2138e49ade868` |
 | `tools/social_ops/bluesky.py` | `f4ac21e76777570a010f1538bd0d607378dbcea3105e1299bc21084166564b8c` |
-| `tools/social_ops/cli.py` | `ae135505a41aa57e35a5a05daf0274d8ac6f7306f7f6c85437de10b9edda06f5` |
+| `tools/social_ops/cli.py` | `829e084de09292ee52254a8318bb159c2055636ad27619a16a2753691022282f` |
 | `tools/social_ops/hiring.py` | `6666e1d668f69404d080bf9aa66a8b1499b1ab0b3c0d2a2dba1d3434c154b270` |
-| `tools/social_ops/http.py` | `0f7a6c0fd7091e43cebf9777685df4411bbebc501a24fd03626e9da036ab43e1` |
+| `tools/social_ops/http.py` | `07f5017311081baae99d4d6add5b2ae4b56f91adb85216f94eac6c1e0db3512f` |
 | `tools/social_ops/linkedin.py` | `52d42dd7312417c610c2d8d77d8f482fb39ae554855b87c6f50ea2ba43885667` |
 | `tools/social_ops/meta.py` | `e03002b418b4f8f63ffc24b213a0e3ee5c975473ac2c78ca4d3d138358cf00ed` |
+| `tools/social_ops/redirect_checks.py` | `d7c60e2c58b2a58c4fa7fad4d50a47509aba7ddb358408d825676ad3e29349d9` |
 | `tools/social_ops/robots.py` | `f89cd92b2ee6a52f257079f6a2a9e186a9c457a4fe17ff67ed8a704c3f924ad1` |
 | `tools/social_ops/vetting.py` | `7a02dede8aaa8b5160bf8522ef35abaf7f01f91717b29cf5612f1dabb7d39be4` |
 | `tools/social_ops/x_api.py` | `345ee4022b2e6cabd35a171e3da6721d932b9b1ceaa56211f9cc52e69b5619f6` |

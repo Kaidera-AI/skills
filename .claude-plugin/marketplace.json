@@ -2359,7 +2359,7 @@
     },
     {
       "name": "social-media-ops",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "Publish to LinkedIn, X, Instagram, Threads and Bluesky through each platform's official API and read every post back, measure whether AI answer engines name the brand, read prospects' own job boards for hiring signals, and vet scraping or automation tools before anyone runs them. Use for any company's or brand's social channels and market listening; never for scraping a social network or driving a logged-in browser.",
       "category": "sales-and-marketing",
       "trust_tier": "unvetted",
@@ -2390,7 +2390,7 @@
       },
       "author": "Kaidera-AI",
       "license": "Apache-2.0",
-      "updated": "2026-10-10",
+      "updated": "2026-12-30",
       "tags": [
         "sales",
         "marketing",
@@ -2405,7 +2405,7 @@
         "hiring-signals",
         "tool-vetting"
       ],
-      "content_hash": "a9ace52b44b66b54875b7f4ecde496c2e83438beb2886c969d617217022f3166",
+      "content_hash": "30508332b966a5a53da0a2690552ab899bc08c28851ac51b7a67e8347cd6b2e2",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",

@@ -7,6 +7,9 @@ timeout and returns a ``Response``, so no test ever touches the network.
 Error bodies are kept (trimmed), because the platforms explain refusals there.
 URLs are never echoed into an exception message: Meta's Graph API carries the
 access token in the query string.
+
+A redirect to another host carries no sign-in header, cookie or body, and a
+redirect from https to anything else is refused.
 """
 from __future__ import annotations
 
@@ -60,9 +63,35 @@ def _context() -> ssl.SSLContext:
     return ctx
 
 
+# All that another host may see. Everything else, known sign-in header or not, stays behind.
+_CROSS_HOST_HEADERS = {"user-agent", "accept", "accept-language"}
+
+
+def _same_host(old: str, new: str) -> bool:
+    """Same name and port; the plain http to https upgrade of one host counts as the same."""
+    a, b = urllib.parse.urlsplit(old), urllib.parse.urlsplit(new)
+    ports = {"http": 80, "https": 443}
+    port_a, port_b = a.port or ports.get(a.scheme), b.port or ports.get(b.scheme)
+    upgrade = (a.scheme, port_a, b.scheme, port_b) == ("http", 80, "https", 443)
+    return a.hostname == b.hostname and ((a.scheme, port_a) == (b.scheme, port_b) or upgrade)
+
+
+class _SafeRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if req.type == "https" and urllib.parse.urlsplit(newurl).scheme != "https":
+            # Raised, not returned as a 3xx: robots.py would read an empty 3xx body as permission.
+            raise urllib.error.URLError("redirect from https to an unencrypted address refused")
+        # The standard library never forwards a body: it follows with GET or HEAD, or not at all.
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None and not _same_host(req.full_url, newurl):
+            new.headers = {k: v for k, v in new.headers.items() if k.lower() in _CROSS_HOST_HEADERS}
+        return new
+
+
 def _urllib_transport(req: urllib.request.Request, timeout: float) -> Response:
     try:
-        with urllib.request.urlopen(req, context=_context(), timeout=timeout) as resp:
+        opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=_context()), _SafeRedirect)
+        with opener.open(req, timeout=timeout) as resp:
             return Response(resp.status, resp.read(), dict(resp.headers.items()))
     except urllib.error.HTTPError as exc:
         return Response(exc.code, exc.read() or b"", dict(exc.headers.items()) if exc.headers else {})
