@@ -1,6 +1,6 @@
 ---
 name: assert-fact-gate
-version: 1.1.0
+version: 1.1.1
 description: |
   A technique, not a gate: the evidence ladder for what a command, commit, build
   or deployment does and does not prove. Done and report rules are in
@@ -20,7 +20,7 @@ kaidera:
 
 author: Kaidera
 license: Apache-2.0
-updated: 2026-12-05
+updated: 2026-12-30
 tags: [verification, evidence, source-control, testing, release]
 
 parameters:
@@ -38,7 +38,8 @@ safety_constraints:
 
 **A technique, not a gate.** The rule is on the `kaidera-sdlc` page, section 3
 (the skill `kaidera-sdlc`, it wins): done
-means you saw it run on the real thing. Read the real source when you report a
+means you saw it run on the real thing, and you compared it once more with what
+was asked. Read the real source when you report a
 fact, then report `DONE <what> <where to see it>`.
 
 What each piece of evidence proves:

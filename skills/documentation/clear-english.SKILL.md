@@ -1,6 +1,6 @@
 ---
 name: clear-english
-version: 1.1.0
+version: 1.1.1
 description: |
   Write or check technical English that someone acts on or relies on: orders to
   workers, questions, handovers, reports, decisions, knowledge records, rules,
@@ -255,7 +255,7 @@ This skill does not contain the dictionary of the standard and does not check wo
 2. Write one action in a sentence. Two actions can share it only when they happen together. (5.2)
 3. Split a long sentence, also when its second part carries a limit. Put the limit in the next sentence of the same step. (5.1, 6.3; the second sentence is ours)
 4. After a split, name the subject again, so that each sentence is clear alone. (ours)
-5. A condition goes in front, a comma closes it, and the order comes after. (5.4)
+5. If the reader must know a condition before the action, put it in front. A comma closes it, and the order comes after. (5.4)
 6. Use the active voice. Use the passive voice only in a description, when nobody knows who did the action. A state such as “is closed” is not passive. (3.6, 3.3)
 7. Use the command form, the infinitive, the simple present, the simple past and the simple future. Use a past participle as an adjective. Do not use perfect or progressive forms. Do not put “can be”, “must be” or “will be” before a passive verb. (3.2, 3.4)
 8. Do not use a word that ends in -ing as a verb, a general adjective or an ordinary noun. It can be part of a technical name. The dictionary of the standard also approves a few such words. (3.5)

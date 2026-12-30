@@ -86,8 +86,8 @@
     },
     {
       "name": "agent-skill-onboarding",
-      "version": "2.0.0",
-      "description": "Onboard an agent to a project: read back boot identity and role, read the task and SOP, find the shared skills the task needs. Installing an external skill is GUARDED only: pin the source and check it first. Use at first boot, project transfer, role change or skill-pack upgrade. The way of working of the project wins.",
+      "version": "2.0.1",
+      "description": "Onboard an AI worker (agent) to a project: read back boot identity and role, read the task and SOP, find the shared skills the task needs. Installing an external skill is GUARDED only: pin the source and check it first. Use at first boot, project transfer, role change or skill-pack upgrade. The way of working of the project wins.",
       "category": "development",
       "trust_tier": "unvetted",
       "risk_level": "medium",
@@ -108,13 +108,13 @@
       "parameters": {},
       "author": "Kaidera-AI",
       "license": "CC-BY-4.0",
-      "updated": "2026-12-05",
+      "updated": "2026-12-30",
       "tags": [
         "onboarding",
         "skills",
         "roles"
       ],
-      "content_hash": "74adb66cf76b034a854620b87e009afb794d3321268281d9c93043ac34b018c3",
+      "content_hash": "9989beadfc48d1542747bcf63121e1c2f65656a450ddd548dc29829dbd218bc4",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
@@ -125,7 +125,7 @@
     },
     {
       "name": "assert-fact-gate",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "A technique, not a gate: the evidence ladder for what a command, commit, build\nor deployment does and does not prove. Done and report rules are in\nkaidera-sdlc, which wins.\n",
       "category": "development",
       "trust_tier": "unvetted",
@@ -148,7 +148,7 @@
       },
       "author": "Kaidera",
       "license": "Apache-2.0",
-      "updated": "2026-12-05",
+      "updated": "2026-12-30",
       "tags": [
         "verification",
         "evidence",
@@ -156,7 +156,7 @@
         "testing",
         "release"
       ],
-      "content_hash": "ca60da95c72045a17a043ed183e692c2ee0d88c60058629877fc44b2796e1828",
+      "content_hash": "b2116c4539e5256d3bee5726610b0a74f9c9490d64977851ffd0f50ebde0c5ac",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",
@@ -1433,7 +1433,7 @@
     },
     {
       "name": "clear-english",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Write or check technical English that someone acts on or relies on: orders to\nworkers, questions, handovers, reports, decisions, knowledge records, rules,\nwarnings, steps, product messages and release notes. Do not use it for\nmarketing, personal messages or quoted words.\n",
       "category": "documentation",
       "trust_tier": "unvetted",
@@ -1459,7 +1459,7 @@
         "documentation",
         "plain-language"
       ],
-      "content_hash": "eaa4418565c41ea95e8f05fb03f17d949dec350c79b7244935992197792b0bc4",
+      "content_hash": "466ec441d83ae339685ed20d763a1f32e6b2159aadadeb5cad61aaa774ed896a",
       "signed_by": "",
       "last_reviewed": "",
       "reviewer": "",

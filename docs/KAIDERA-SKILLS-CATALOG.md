@@ -186,7 +186,7 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 |---|---|---:|---|---|---|
 | Context | `route-handoff-gate` | `2.0.0` | Check the receiving project, owner, and risk lane for a GUARDED handoff | Manual-only | low / file read |
 | Context | `scope-work-gate` | `2.0.1` | Check the authority and scope of GUARDED work | Manual-only | low / file read |
-| Development | `assert-fact-gate` | `1.1.0` | An evidence technique under kaidera-sdlc. It explains what each source or check proves | Manual-only | low / file read |
+| Development | `assert-fact-gate` | `1.1.1` | An evidence technique under kaidera-sdlc. It explains what each source or check proves | Manual-only | low / file read |
 | Development | `assumption-validation` | `2.0.0` | Evidence-gates costly or customer-visible product assumptions | Bounded candidate | medium / file read, interpreter |
 | Development | `development-workflow` | `1.0.1` | Portable AI+human SDLC, review, risk-based QA and service operations | Bounded candidate | medium / file read, file write, interpreter, web search |
 | Development | `gavel` | `1.1.3` | Optional advisory checks on returns, draft handoffs, and backlog order for a lead | Bounded candidate | medium / file read, interpreter |
@@ -203,7 +203,7 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | DevOps | `cloud-agnostic-policy` | `1.0.0` | Reviews infrastructure choices for portability and prevents an architecture | Manual-only | low / file read |
 | DevOps | `deploy-gate` | `2.0.0` | Check authorisation, recovery, and evidence for a GUARDED release or deployment | Manual-only | medium / file read |
 | DevOps | `infra-naming-gate` | `1.1.0` | A reusable lowercase, hyphen-separated naming rule for infrastructure | Manual-only | low / file read |
-| Documentation | `clear-english` | `1.1.0` | Write or check technical English that someone acts on or relies on | Reference-only | low / none |
+| Documentation | `clear-english` | `1.1.1` | Write or check technical English that someone acts on or relies on | Reference-only | low / none |
 | Documentation | `human-voice` | `1.0.3` | Rewrite, audit, or draft public-facing prose so it uses checkable specifics | Reference-only | low / none |
 | Legacy | `agent-platform-context` | `1.0.2` | Legacy agent executor, team, mailbox, Redis memory, and lifecycle reference | Reference-only, legacy | low / none |
 | Legacy | `api-design` | `1.0.2` | Legacy FastAPI URL, schema, auth, error, pagination, and OpenAPI patterns | Reference-only, legacy | low / none |
@@ -247,7 +247,7 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | Development | `visual-design-production` | `1.0.1` | Design and inspect branded or editorial graphics, posters, social assets and campaign compositions | Bounded candidate | medium / file read, file write, interpreter |
 | Development | `motion-3d-production` | `1.0.1` | Plan, build and inspect deterministic motion graphics, 3D renders and product explainers using the project-selected local stack | Bounded candidate | medium / file read, file write, interpreter |
 | Development | `presentation-design` | `1.0.1` | Design, build or restyle presentation decks using the configured brand and approved copy; preserve hand edits, produce editable sources and inspect PPTX/PDF exports | Bounded candidate | medium / file read, file write, interpreter |
-| Development | `agent-skill-onboarding` | `2.0.0` | Onboard an agent to a project: verify boot identity, profile/persona, responsibilities, assigned task and SOP authority; discover task-relevant shared skills, pin source and record approval/qualification gaps | Manual-only | medium / file read, file write, interpreter, web search |
+| Development | `agent-skill-onboarding` | `2.0.1` | Onboard an agent to a project: verify boot identity, profile/persona, responsibilities, assigned task and SOP authority; discover task-relevant shared skills, pin source and record approval/qualification gaps | Manual-only | medium / file read, file write, interpreter, web search |
 
 ## Ownership, licensing, attribution, and domain metadata
 
@@ -367,7 +367,7 @@ entry is current-source; the development material of the earlier platform is fil
 
 ### `agent-skill-onboarding`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"agent-skill-onboarding","path":"skills/development/agent-skill-onboarding.SKILL.md","posture":"manual-only","review_fingerprint":"80a905d93760499c5a71c7eac7f5f11540bf00b91b3a12a22e220cc1c1b88d68","risk_level":"medium","trust_tier":"unvetted","version":"2.0.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read","tool:file_write","tool:code_interpreter","tool:web_search"],"category":"development","legacy":false,"name":"agent-skill-onboarding","path":"skills/development/agent-skill-onboarding.SKILL.md","posture":"manual-only","review_fingerprint":"99f7af3f008592d7af6de380c78d59f37c9db3d19a32216d59906bfc8613209a","risk_level":"medium","trust_tier":"unvetted","version":"2.0.1"} -->
 
 - **Manifest:** [agent-skill-onboarding.SKILL.md](../skills/development/agent-skill-onboarding.SKILL.md)
 - **Function:** Onboard an agent to a project: verify boot identity, profile/persona, responsibilities, assigned task and SOP authority; discover task-relevant shared skills, pin source and record approval/qualification gaps. Use at first boot, project transfer, role change or skill-pack upgrade.
@@ -379,7 +379,7 @@ entry is current-source; the development material of the earlier platform is fil
 
 ### `assert-fact-gate`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"development","legacy":false,"name":"assert-fact-gate","path":"skills/development/assert-fact-gate.SKILL.md","posture":"manual-only","review_fingerprint":"099735ba558fe536c304b8038bc1f7eae4e8c3ab0aeca6ff95e6b3a39788ef17","risk_level":"low","trust_tier":"unvetted","version":"1.1.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":["tool:file_read"],"category":"development","legacy":false,"name":"assert-fact-gate","path":"skills/development/assert-fact-gate.SKILL.md","posture":"manual-only","review_fingerprint":"b78f4bbfea4078d79a2f37ce2e1a082a974951b6027e9a244b39ab8afe484820","risk_level":"low","trust_tier":"unvetted","version":"1.1.1"} -->
 
 - **Manifest:** [assert-fact-gate.SKILL.md](../skills/development/assert-fact-gate.SKILL.md)
 - **Function:** An evidence technique under kaidera-sdlc. It explains what each source or check proves.
@@ -791,7 +791,7 @@ first. The deployment runbooks and patterns of the earlier platform are filed un
 Writing and documentation guidance. Reference-only unless a manifest says otherwise.
 ### `clear-english`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"clear-english","path":"skills/documentation/clear-english.SKILL.md","posture":"reference-only","review_fingerprint":"082d998eacf2b678c98a8ac919a89765ce43ade140babf851911df0e0affa7a7","risk_level":"low","trust_tier":"unvetted","version":"1.1.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"clear-english","path":"skills/documentation/clear-english.SKILL.md","posture":"reference-only","review_fingerprint":"bca48b82d44a55eb7d91b035ddbe7896422e63f5086091ba0097279ad93d9f53","risk_level":"low","trust_tier":"unvetted","version":"1.1.1"} -->
 
 - **Manifest:** [clear-english.SKILL.md](../skills/documentation/clear-english.SKILL.md)
 - **Function:** Rules and text types for technical English: orders, questions, handovers, reports, decisions, warnings, steps, product messages and release notes.
