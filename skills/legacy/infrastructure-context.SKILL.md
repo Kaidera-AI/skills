@@ -1,8 +1,8 @@
 ---
 name: infrastructure-context
-version: 1.0.3
+version: 1.0.4
 description: |
-  EnGenAI infrastructure conventions — GCP GKE, ArgoCD GitOps, Terraform,
+  Legacy, not current. Kaidera infrastructure conventions — GCP GKE, ArgoCD GitOps, Terraform,
   Helm, CI/CD pipeline, K8s deployment patterns, and security hardening
   requirements. Reference for DevOps and infrastructure agents.
 
@@ -20,7 +20,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-10-07
+updated: 2026-12-30
 tags: [context, infrastructure, k8s, gcp, argocd, terraform, cicd]
 
 safety_constraints:
@@ -31,8 +31,8 @@ safety_constraints:
 <!-- Personal names and reachable infrastructure identifiers in this file were redacted on
      2026-10-07. Hostnames became reserved `.invalid` names, project, registry, namespace and
      service identifiers became `REDACTED-*` placeholders, and named people became their role.
-     The historical product name, component names and cloud regions are retained on purpose:
-     they are provenance, and the catalogue documents their disagreement as evidence. See
+     The product's old name became Kaidera on 2026-12-30.
+     Component names and cloud regions are retained on purpose: they are provenance, and the catalogue documents their disagreement as evidence. See
      "Redaction of legacy material" under Known portfolio debt. -->
 
 # Infrastructure Context

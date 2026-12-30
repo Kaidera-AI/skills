@@ -1,8 +1,8 @@
 ---
 name: tdd-workflow
-version: 2.0.1
+version: 2.0.2
 description: |
-  Test-Driven Development workflow for EnGenAI backend and frontend code.
+  Legacy, not current. Test-Driven Development workflow for Kaidera backend and frontend code.
   Write failing tests first, then implement, then verify with evidence.
   Never claim "done" without running the verification command.
 
@@ -19,7 +19,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-08-24
+updated: 2026-12-30
 tags: [tdd, testing, pytest, jest, verification]
 
 safety_constraints:

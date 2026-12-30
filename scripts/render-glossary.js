@@ -78,22 +78,20 @@ function renameStatus(entry, present) {
   return 'accepted, not yet applied'
 }
 
-// Measures rather than asserts. The legacy paragraph states a count and names the exceptions,
-// so the count is read from the bodies on every render. A redaction or a migration that
-// changes it cannot leave the prose claiming a number the tree no longer has.
+// Measures rather than asserts: the paragraph says that every legacy skill calls itself legacy, so
+// each description is read on every render, and one that does not say it stops the render.
 function legacyEvidence(skills) {
   const legacy = skills.filter(skill => skill.category === 'legacy')
   const exceptions = []
   for (const skill of legacy) {
     const file = path.join(root, skill.file)
     const text = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''
-    if (!/engenai/i.test(text)) exceptions.push(skill.name)
+    if (!/^  Legacy, not current\. /m.test(text)) exceptions.push(skill.name)
   }
-  return {
-    total: legacy.length,
-    naming: legacy.length - exceptions.length,
-    exceptions: exceptions.sort(),
+  if (exceptions.length > 0) {
+    throw new Error(`legacy skills whose description does not begin with "Legacy, not current.": ${exceptions.join(', ')}`)
   }
+  return { total: legacy.length }
 }
 
 function render() {
@@ -175,17 +173,13 @@ function render() {
   w('')
   if (hasLegacyCategory) {
     const ev = legacyEvidence(skills)
-    const named = ev.exceptions.map(n => `\`${n}\``).join(' and ')
     w(`Legacy entries: **${ev.total}** of ${skills.length} are filed under \`legacy/\`. `
-      + `${ev.naming} of them still name the retired product or its domains outright; the `
-      + `other ${ev.exceptions.length} (${named}) do not, and are legacy for stale `
-      + 'escalation, kill-switch, organisation-scope and sprint-log controls, or because '
-      + 'redaction removed their only product reference.')
+      + 'They describe an earlier platform, and each description begins with "Legacy, not current."')
     w('')
     w(`None of the ${ev.total} declares any capability, yet several bodies describe installs,`)
     w('live production diagnostics, database and cluster access, Git mutation or deployment.')
     w('Personal names and reachable infrastructure identifiers were redacted from these files;')
-    w('the product name, component names and cloud regions were kept, because they are')
+    w('component names and cloud regions were kept, because they are')
     w('provenance and the catalogue records their disagreement as evidence.')
     w('')
     w('`legacy` is machine-readable in the manifest, in the generated marketplace record and')

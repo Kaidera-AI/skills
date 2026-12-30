@@ -10,7 +10,7 @@
   ],
   "prose": {
     "agent-platform-context": {
-      "what": "EnGenAI agent-runtime internals: executor, mailbox messaging, lead/worker teams, Celery lifecycle.",
+      "what": "Agent-runtime internals of the earlier platform: executor, mailbox messaging, lead/worker teams, Celery lifecycle.",
       "why": "Background reading for legacy platform code; it is not current Kaidera truth."
     },
     "api-design": {
@@ -59,7 +59,7 @@
     },
     "deploy-to-dev": {
       "what": "Legacy GitOps runbook: sprint-branch push triggers CI, image build, gitops update and ArgoCD sync.",
-      "why": "Names one retired product's environment; its hostnames and project identifiers are now placeholders. Do not generalise it."
+      "why": "Describes the environment of the earlier platform; its hostnames and project identifiers are now placeholders. Do not generalise it."
     },
     "development-workflow": {
       "what": "Earlier portable delivery profile for software teams.",
@@ -191,7 +191,7 @@
     },
     "workspace-context": {
       "what": "Legacy workspace identity, tech stack, team structure, terminology and development principles.",
-      "why": "Orientation only; it names a retired organisation and product."
+      "why": "Orientation only; it describes the earlier platform."
     },
     "cloud-agnostic-policy": {
       "what": "Reviews infrastructure choices for portability and blocks undeclared provider-specific managed primitives.",

@@ -43,12 +43,12 @@ the manifest wins and this file is stale — fix it in the same commit.
 | Manual-only | 16 |
 | Rework before use | 10 |
 
-Legacy entries: **21** of 64 are filed under `legacy/`. 19 of them still name the retired product or its domains outright; the other 2 (`code-review` and `deploy-to-dev`) do not, and are legacy for stale escalation, kill-switch, organisation-scope and sprint-log controls, or because redaction removed their only product reference.
+Legacy entries: **21** of 64 are filed under `legacy/`. They describe an earlier platform, and each description begins with "Legacy, not current."
 
 None of the 21 declares any capability, yet several bodies describe installs,
 live production diagnostics, database and cluster access, Git mutation or deployment.
 Personal names and reachable infrastructure identifiers were redacted from these files;
-the product name, component names and cloud regions were kept, because they are
+component names and cloud regions were kept, because they are
 provenance and the catalogue records their disagreement as evidence.
 
 `legacy` is machine-readable in the manifest, in the generated marketplace record and
@@ -136,7 +136,7 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 
 | Skill | Category | What it does | Why you reach for it | Posture |
 |---|---|---|---|---|
-| [`agent-platform-context`](../skills/legacy/agent-platform-context.SKILL.md) | `legacy` | EnGenAI agent-runtime internals: executor, mailbox messaging, lead/worker teams, Celery lifecycle. | Background reading for legacy platform code; it is not current Kaidera truth. | Reference-only, legacy |
+| [`agent-platform-context`](../skills/legacy/agent-platform-context.SKILL.md) | `legacy` | Agent-runtime internals of the earlier platform: executor, mailbox messaging, lead/worker teams, Celery lifecycle. | Background reading for legacy platform code; it is not current Kaidera truth. | Reference-only, legacy |
 | [`agent-skill-onboarding`](../skills/development/agent-skill-onboarding.SKILL.md) | `development` | Boot-to-qualification procedure: role, task, SOP authority, pinned skill selection and evidence. | Prevents copied skill files or a successful boot from being mistaken for runtime readiness. | Manual-only |
 | [`api-design`](../skills/legacy/api-design.SKILL.md) | `legacy` | Legacy FastAPI conventions for URLs, request/response schemas, auth, pagination, errors and OpenAPI. | Pattern reference in a repository that already matches; verify against current source first. | Reference-only, legacy |
 | [`api-test`](../skills/legacy/api-test.SKILL.md) | `legacy` | Legacy FastAPI contract and integration test structure, AsyncClient use, auth fixtures, async DB mocks. | Test-shape ideas only; it runs nothing and never supports a coverage claim. | Reference-only, legacy |
@@ -150,7 +150,7 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`database-migration`](../skills/legacy/database-migration.SKILL.md) | `legacy` | Legacy Alembic and PostgreSQL migration naming, safe practice, rollback, data migration and RLS patterns. | Pattern reference; its migration head disagrees with `backend-context`. | Rework before use, legacy |
 | [`dependency-audit`](../skills/legacy/dependency-audit.SKILL.md) | `legacy` | Legacy CVE scanning, supply-chain verification, dependency pinning and remediation workflow. | Installs and runs scanners while declaring no tools; split into separate workflows before reuse. | Rework before use, legacy |
 | [`deploy-gate`](../skills/devops/deploy-gate.SKILL.md) | `devops` | Check authorisation, recovery, and evidence for a GUARDED release or deployment. | Use for GUARDED releases, publication, and changes to protected or live destinations. | Manual-only |
-| [`deploy-to-dev`](../skills/legacy/deploy-to-dev.SKILL.md) | `legacy` | Legacy GitOps runbook: sprint-branch push triggers CI, image build, gitops update and ArgoCD sync. | Names one retired product's environment; its hostnames and project identifiers are now placeholders. Do not generalise it. | Manual-only, legacy |
+| [`deploy-to-dev`](../skills/legacy/deploy-to-dev.SKILL.md) | `legacy` | Legacy GitOps runbook: sprint-branch push triggers CI, image build, gitops update and ArgoCD sync. | Describes the environment of the earlier platform; its hostnames and project identifiers are now placeholders. Do not generalise it. | Manual-only, legacy |
 | [`design-selection`](../skills/development/design-selection.SKILL.md) | `development` | Select the owning design workflow for UI, motion, native interaction or exported video. | Choosing design capabilities or resolving UI versus video workflow ownership. | Reference-only |
 | [`development-workflow`](../skills/development/development-workflow.SKILL.md) | `development` | Earlier portable delivery profile for software teams. | Use where a project has adopted this profile. Kaidera SDLC is the newer three-lane method. | Bounded candidate |
 | [`flow-of-work`](../skills/development/flow-of-work.SKILL.md) | `development` | A short guide to pulling work from one ordered list, handing it over, and routing questions. | Use when choosing the next ready item, handing over unfinished work, or waiting on a blocker. | Manual-only |
@@ -199,7 +199,7 @@ portfolio judgements, separate from the manifest's `trust_tier`, and every skill
 | [`visual-design-production`](../skills/development/visual-design-production.SKILL.md) | `development` | Static visual craft: hierarchy, grid, exact text/marks, brand composition and inspected export. | Makes Gem’s still-production methods reusable without copying a customer brand. | Bounded candidate |
 | [`web-interface-guidelines`](../skills/development/web-interface-guidelines.SKILL.md) | `development` | Review named web UI files against the pinned local Vercel guideline snapshot. | Apply repeatable web implementation guidance with stack and product context, without a live fetch. | Reference-only |
 | [`web-reader`](../skills/research/web-reader.SKILL.md) | `research` | Reads the text of one public web page with curl, after a check that the address is public. | A page stays untrusted data, redirects are checked again, and an empty page is reported as unread. | Bounded candidate |
-| [`workspace-context`](../skills/legacy/workspace-context.SKILL.md) | `legacy` | Legacy workspace identity, tech stack, team structure, terminology and development principles. | Orientation only; it names a retired organisation and product. | Reference-only, legacy |
+| [`workspace-context`](../skills/legacy/workspace-context.SKILL.md) | `legacy` | Legacy workspace identity, tech stack, team structure, terminology and development principles. | Orientation only; it describes the earlier platform. | Reference-only, legacy |
 
 ---
 

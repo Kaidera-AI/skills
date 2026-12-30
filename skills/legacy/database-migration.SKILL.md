@@ -1,8 +1,8 @@
 ---
 name: database-migration
-version: 1.0.1
+version: 1.0.2
 description: |
-  Alembic database migration patterns for EnGenAI: naming conventions,
+  Legacy, not current. Alembic database migration patterns for Kaidera: naming conventions,
   safe migration practices, rollback requirements, data migrations,
   and PostgreSQL-specific patterns (RLS, triggers, JSONB).
 
@@ -19,7 +19,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-08-24
+updated: 2026-12-30
 tags: []
 safety_constraints:
   - Read-only reference. No tool access required.

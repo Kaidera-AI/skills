@@ -1,8 +1,8 @@
 ---
 name: api-test
-version: 1.0.1
+version: 1.0.2
 description: |
-  API testing patterns for EnGenAI: contract testing, integration test
+  Legacy, not current. API testing patterns for Kaidera: contract testing, integration test
   structure with FastAPI AsyncClient, auth fixtures, DB session mocking,
   and test organisation conventions.
 
@@ -19,7 +19,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-08-24
+updated: 2026-12-30
 tags: []
 safety_constraints:
   - Read-only reference. No tool access required.

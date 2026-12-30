@@ -1,8 +1,8 @@
 ---
 name: frontend-context
-version: 1.0.2
+version: 1.0.3
 description: |
-  EnGenAI frontend conventions — Next.js 14 App Router patterns, React Flow
+  Legacy, not current. Kaidera frontend conventions — Next.js 14 App Router patterns, React Flow
   canvas, Tailwind CSS, Zustand state management, TypeScript strict mode,
   and component conventions. Reference for the frontend agent and frontend agents.
 
@@ -19,7 +19,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-10-07
+updated: 2026-12-30
 tags: [context, frontend, nextjs, react, tailwind, typescript]
 
 safety_constraints:
@@ -30,8 +30,8 @@ safety_constraints:
 <!-- Personal names and reachable infrastructure identifiers in this file were redacted on
      2026-10-07. Hostnames became reserved `.invalid` names, project, registry, namespace and
      service identifiers became `REDACTED-*` placeholders, and named people became their role.
-     The historical product name, component names and cloud regions are retained on purpose:
-     they are provenance, and the catalogue documents their disagreement as evidence. See
+     The product's old name became Kaidera on 2026-12-30.
+     Component names and cloud regions are retained on purpose: they are provenance, and the catalogue documents their disagreement as evidence. See
      "Redaction of legacy material" under Known portfolio debt. -->
 
 # Frontend Context
@@ -88,7 +88,7 @@ export function AgentPanel({ agentId, onClose }: Props) {
 ### Tailwind CSS
 
 - **No inline styles** — Tailwind classes only
-- Design tokens: use `bg-engenai-*`, `text-brand-*` where defined
+- Design tokens: use the project's own `bg-*` tokens and `text-brand-*` where defined
 - Responsive prefix order: `base md: lg: xl:`
 - Dark mode: `dark:` prefix, toggled by root class
 

@@ -8,7 +8,8 @@ const path = require('node:path')
 const { computeContentHash, parseSkillContent, readSkillFile } = require('./skill-format')
 
 const REQUIRED_TOP = ['name', 'version', 'description', 'kaidera', 'author', 'license', 'updated', 'safety_constraints']
-// Legacy manifest key: `engenai:` was renamed to `kaidera:` on 2026-09-03. It is normalised with a
+// Legacy manifest key: renamed to `kaidera:` on 2026-09-03. This line of code is the only place in the
+// repository that may hold the old name (scripts/test-skill-adaptations.js checks it). The key is normalised with a
 // warning only while today's date is before the cutoff, and is an error on and after it. The date
 // comes from the clock, or from KAIDERA_SKILLS_TODAY=YYYY-MM-DD so both sides can be tested.
 const LEGACY_MANIFEST_KEY = 'engenai'
@@ -446,6 +447,7 @@ function main(argv = process.argv.slice(2)) {
 if (require.main === module) process.exit(main())
 
 module.exports = {
+  LEGACY_MANIFEST_KEY,
   LEGACY_MANIFEST_KEY_CUTOFF,
   TODAY_OVERRIDE_ENV,
   main,

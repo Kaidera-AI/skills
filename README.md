@@ -31,7 +31,7 @@ Start with [Kaidera SDLC](docs/KAIDERA-SKILLS-CATALOG.md#kaidera-sdlc) to choose
 | `development/` | Code writing, review, testing | 27 |
 | `devops/` | Deployment, infrastructure, CI/CD | 3 |
 | `documentation/` | Specs, docs, changelogs, writing voice | 2 |
-| `legacy/` | Retired EnGenAI-era material, kept as reference | 21 |
+| `legacy/` | Material of an earlier platform, kept as reference | 21 |
 | `research/` | Research briefs, company research and evidence | 4 |
 | `sales-and-marketing/` | Lead generation, outreach, social publishing and market listening | 4 |
 | `security/` | Auditing, scanning, incident response | 1 |

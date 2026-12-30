@@ -75,7 +75,7 @@ kaidera:
   #   content_sha256: ""             # SHA-256 over the projected source files
 
 # ── Metadata ──────────────────────────────────────────────────────────────────
-author: engenai                    # REQUIRED. GitHub username or org name.
+author: Kaidera-AI                 # REQUIRED. GitHub username or org name.
 license: Apache-2.0                # REQUIRED. Must be OSI-approved.
 updated: 2026-01-01                # REQUIRED. ISO date of last content change.
 tags: []                           # Optional. For search indexing.
@@ -103,7 +103,7 @@ the agent's base system prompt.
 
 ---
 
-> **Manifest key.** The security manifest block is `kaidera:` (renamed from `engenai:` on 2026-09-03). The validator normalises the legacy key with a warning only while the current date is before 2026-12-31; on and after that date it is an error, and combining both keys is always an error. The date is read from the clock, or from `KAIDERA_SKILLS_TODAY=YYYY-MM-DD` so tests can exercise both sides of the cutoff.
+> **Manifest key.** The security manifest block is `kaidera:` (it had another name until 2026-09-03, `LEGACY_MANIFEST_KEY` in `scripts/validate-skill.js`). The validator normalises the legacy key with a warning only while the current date is before 2026-12-31; on and after that date it is an error, and combining both keys is always an error. The date is read from the clock, or from `KAIDERA_SKILLS_TODAY=YYYY-MM-DD` so tests can exercise both sides of the cutoff.
 
 ## Category List
 
@@ -257,7 +257,7 @@ kaidera:
   last_reviewed: ""
   reviewer: ""
 
-author: engenai
+author: Kaidera-AI
 license: Apache-2.0
 updated: 2026-01-01
 tags: [git, commits, conventions]

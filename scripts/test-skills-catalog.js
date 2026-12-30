@@ -509,7 +509,7 @@ function readmeCategoryDescription(category) {
     ['development', 'Code writing, review, testing'],
     ['devops', 'Deployment, infrastructure, CI/CD'],
     ['documentation', 'Specs, docs, changelogs, writing voice'],
-    ['legacy', 'Retired EnGenAI-era material, kept as reference'],
+    ['legacy', 'Material of an earlier platform, kept as reference'],
     ['research', 'Research briefs, company research and evidence'],
     ['sales-and-marketing', 'Lead generation, outreach, social publishing and market listening'],
     ['security', 'Auditing, scanning, incident response'],

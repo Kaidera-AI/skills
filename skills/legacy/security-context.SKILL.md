@@ -1,8 +1,8 @@
 ---
 name: security-context
-version: 1.0.1
+version: 1.0.2
 description: |
-  EnGenAI security model — OWASP Top 10 checklist, secure coding rules,
+  Legacy, not current. Kaidera security model — OWASP Top 10 checklist, secure coding rules,
   the Lethal Trifecta threat model, forbidden patterns, and required security
   controls for all agents and skills. Mandatory reference for security reviews.
 
@@ -19,7 +19,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-08-24
+updated: 2026-12-30
 tags: [context, security, owasp, threat-model, secure-coding]
 
 safety_constraints:
@@ -31,7 +31,7 @@ safety_constraints:
 
 ## The Lethal Trifecta
 
-EnGenAI agents operate in a uniquely high-risk context because ALL THREE of these conditions are simultaneously true:
+Kaidera agents operate in a uniquely high-risk context because ALL THREE of these conditions are simultaneously true:
 
 1. **Private org data access** — agents query databases containing confidential company data
 2. **Untrusted skill content** — skills are third-party authored and injected into the system prompt

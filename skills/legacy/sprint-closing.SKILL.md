@@ -1,8 +1,8 @@
 ---
 name: sprint-closing
-version: 2.0.2
+version: 2.0.3
 description: |
-  Close an EnGenAI sprint with the mandatory 6-phase process. Every sprint
+  Legacy, not current. Close a Kaidera sprint with the mandatory 6-phase process. Every sprint
   must be fully documented and the release authority must give explicit approval before any
   closure docs are committed and pushed.
 
@@ -19,7 +19,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-10-07
+updated: 2026-12-30
 tags: [sprint, closure, documentation, process]
 
 safety_constraints:
@@ -31,8 +31,8 @@ safety_constraints:
 <!-- Personal names and reachable infrastructure identifiers in this file were redacted on
      2026-10-07. Hostnames became reserved `.invalid` names, project, registry, namespace and
      service identifiers became `REDACTED-*` placeholders, and named people became their role.
-     The historical product name, component names and cloud regions are retained on purpose:
-     they are provenance, and the catalogue documents their disagreement as evidence. See
+     The product's old name became Kaidera on 2026-12-30.
+     Component names and cloud regions are retained on purpose: they are provenance, and the catalogue documents their disagreement as evidence. See
      "Redaction of legacy material" under Known portfolio debt. -->
 
 # Sprint Closing
@@ -67,7 +67,7 @@ git status && git log --oneline -5
 
 ```checklist
 - [ ] docs/INFRASTRUCTURE_LLD.md updated if infrastructure changed
-- [ ] docs/ENGENAI_MASTER_DESIGN.md updated if app architecture changed
+- [ ] Master design document under docs/ updated if app architecture changed
 - [ ] docs/ROADMAP.md updated with completed items
 - [ ] docs/SPRINT_BREAKDOWN.md updated with sprint status
 - [ ] docs/BACKLOG.md updated (completed removed, new added)

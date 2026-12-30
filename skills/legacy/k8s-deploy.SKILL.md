@@ -1,8 +1,8 @@
 ---
 name: k8s-deploy
-version: 1.0.2
+version: 1.0.3
 description: |
-  Kubernetes deployment patterns for EnGenAI: manifest best practices,
+  Legacy, not current. Kubernetes deployment patterns for Kaidera: manifest best practices,
   resource limits, health probes, ArgoCD GitOps workflow, Helm chart
   conventions, and GKE-specific configuration.
 
@@ -19,7 +19,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-10-07
+updated: 2026-12-30
 tags: []
 safety_constraints:
   - Read-only reference. No tool access required.
@@ -29,8 +29,8 @@ safety_constraints:
 <!-- Personal names and reachable infrastructure identifiers in this file were redacted on
      2026-10-07. Hostnames became reserved `.invalid` names, project, registry, namespace and
      service identifiers became `REDACTED-*` placeholders, and named people became their role.
-     The historical product name, component names and cloud regions are retained on purpose:
-     they are provenance, and the catalogue documents their disagreement as evidence. See
+     The product's old name became Kaidera on 2026-12-30.
+     Component names and cloud regions are retained on purpose: they are provenance, and the catalogue documents their disagreement as evidence. See
      "Redaction of legacy material" under Known portfolio debt. -->
 
 # Kubernetes Deployment Patterns

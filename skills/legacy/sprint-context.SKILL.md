@@ -1,8 +1,8 @@
 ---
 name: sprint-context
-version: 1.0.2
+version: 1.0.3
 description: |
-  EnGenAI sprint workflow — 3-file pattern, TASK_STATUS protocol, definition
+  Legacy, not current. Kaidera sprint workflow — 3-file pattern, TASK_STATUS protocol, definition
   of done, sprint opening/closing process, and quality gates. Reference for
   all agents contributing to sprint delivery.
 
@@ -19,7 +19,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-10-07
+updated: 2026-12-30
 tags: [context, sprint, workflow, tdd, task-status]
 
 safety_constraints:
@@ -30,8 +30,8 @@ safety_constraints:
 <!-- Personal names and reachable infrastructure identifiers in this file were redacted on
      2026-10-07. Hostnames became reserved `.invalid` names, project, registry, namespace and
      service identifiers became `REDACTED-*` placeholders, and named people became their role.
-     The historical product name, component names and cloud regions are retained on purpose:
-     they are provenance, and the catalogue documents their disagreement as evidence. See
+     The product's old name became Kaidera on 2026-12-30.
+     Component names and cloud regions are retained on purpose: they are provenance, and the catalogue documents their disagreement as evidence. See
      "Redaction of legacy material" under Known portfolio debt. -->
 
 # Sprint Context
@@ -59,7 +59,7 @@ Use this block at every major update:
 ```
 ---TASK_STATUS---
 AGENT: the backend agent
-PROJECT: EnGenAI
+PROJECT: Kaidera
 PHASE: 3A
 TASK: Skill discovery API
 STATUS: IN_PROGRESS | COMPLETE | BLOCKED

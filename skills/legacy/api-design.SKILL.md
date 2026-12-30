@@ -1,8 +1,8 @@
 ---
 name: api-design
-version: 1.0.1
+version: 1.0.2
 description: |
-  FastAPI REST API design patterns for EnGenAI: versioning, error handling,
+  Legacy, not current. FastAPI REST API design patterns for Kaidera: versioning, error handling,
   request/response schemas, authentication integration, pagination,
   and OpenAPI documentation conventions.
 
@@ -19,7 +19,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-08-24
+updated: 2026-12-30
 tags: []
 safety_constraints:
   - Read-only reference. No tool access required.

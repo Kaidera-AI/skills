@@ -8,7 +8,7 @@ const path = require('node:path')
 const fs = require('fs')
 const { buildMarketplace } = require('./generate-marketplace')
 const { computeContentHash } = require('./skill-format')
-const { LEGACY_MANIFEST_KEY_CUTOFF, TODAY_OVERRIDE_ENV, validateSkill } = require('./validate-skill')
+const { LEGACY_MANIFEST_KEY, LEGACY_MANIFEST_KEY_CUTOFF, TODAY_OVERRIDE_ENV, validateSkill } = require('./validate-skill')
 
 const root = path.join(__dirname, '..')
 const donorCommit = '69c3ae5228eb146724fd23dac3d43eab5805bcc3'
@@ -98,7 +98,7 @@ const skillFileCount = fs.readdirSync(path.join(__dirname, '..', 'skills'), { wi
 assert.equal(marketplace.skills.length, skillFileCount)
 assert.equal(new Set(marketplace.skills.map(item => item.name)).size, skillFileCount)
 
-// Validator contract: the legacy `engenai:` manifest key is a dated decision (renamed 2026-09-03,
+// Validator contract: the legacy manifest key is a dated decision (renamed 2026-09-03,
 // rejected from LEGACY_MANIFEST_KEY_CUTOFF). Both sides of the cutoff run through the date override.
 function withToday(value, callback) {
   const previous = process.env[TODAY_OVERRIDE_ENV]
@@ -149,14 +149,14 @@ const legacyWorkspace = fs.mkdtempSync(path.join(os.tmpdir(), 'kaidera-legacy-ke
 try {
   const legacyPath = path.join(legacyWorkspace, 'skills', 'development', 'legacy-key.SKILL.md')
   fs.mkdirSync(path.dirname(legacyPath), { recursive: true })
-  const rejected = /legacy manifest key engenai: is rejected from 2026-12-31/
+  const rejected = new RegExp(`legacy manifest key ${LEGACY_MANIFEST_KEY}: is rejected from 2026-12-31`)
 
-  fs.writeFileSync(legacyPath, manifestSkill(['engenai']))
+  fs.writeFileSync(legacyPath, manifestSkill([LEGACY_MANIFEST_KEY]))
   const before = withToday('2026-12-30', () => validateSkill(legacyPath))
   assert.deepEqual(before.errors, [], 'legacy key must validate before the cutoff')
-  assert(before.warnings.some(warning => /legacy manifest key engenai: normalised to kaidera:/.test(warning)),
+  assert(before.warnings.some(warning => warning.includes(`legacy manifest key ${LEGACY_MANIFEST_KEY}: normalised to kaidera:`)),
     'legacy key must warn before the cutoff')
-  assert.equal(before.parsed.frontmatter.engenai, undefined)
+  assert.equal(before.parsed.frontmatter[LEGACY_MANIFEST_KEY], undefined)
   assert.equal(before.parsed.frontmatter.kaidera.category, 'development')
   for (const today of ['2026-12-31', '2027-01-01']) {
     const after = withToday(today, () => validateSkill(legacyPath))
@@ -170,7 +170,7 @@ try {
   assert(malformed.errors.some(error => error.includes(TODAY_OVERRIDE_ENV)), 'malformed override must be an error')
   assert(malformed.errors.some(error => rejected.test(error)), 'malformed override must not accept the legacy key')
 
-  fs.writeFileSync(legacyPath, manifestSkill(['kaidera', 'engenai']))
+  fs.writeFileSync(legacyPath, manifestSkill(['kaidera', LEGACY_MANIFEST_KEY]))
   for (const today of ['2026-12-30', '2027-01-01']) {
     const combined = withToday(today, () => validateSkill(legacyPath))
     assert(combined.errors.some(error => /cannot be combined with kaidera:/.test(error)),
@@ -186,5 +186,23 @@ try {
 } finally {
   fs.rmSync(legacyWorkspace, { force: true, recursive: true })
 }
+
+// The old name of the company does not come back: not in a text, not in a file name. The one
+// place that needs it is the manifest key above, which the validator must know to refuse it.
+function placesOfTheOldName(directory, relative = '') {
+  const places = []
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (['.git', 'node_modules', '__pycache__'].includes(entry.name)) continue
+    const name = path.posix.join(relative, entry.name)
+    const full = path.join(directory, entry.name)
+    const count = text => text.toLowerCase().split(LEGACY_MANIFEST_KEY).length - 1
+    if (count(entry.name) > 0) places.push(name)
+    if (entry.isDirectory()) places.push(...placesOfTheOldName(full, name))
+    else if (entry.isFile()) places.push(...Array(count(fs.readFileSync(full, 'latin1'))).fill(name))
+  }
+  return places
+}
+assert.deepEqual(placesOfTheOldName(path.join(__dirname, '..')), ['scripts/validate-skill.js'],
+  'the old name of the company stands in the repository again; write Kaidera')
 
 console.log('David-inspired skill adaptation contracts and validator legacy-key cutoff cases passed')

@@ -111,8 +111,7 @@ The posture below is a portfolio judgement and is separate from the manifest's
 | **Manual-only** | Describes operational, approval-sensitive, external, or destructive work. A separately authorised workflow and human gate are mandatory. |
 | **Rework before use** | Known stale product assumptions or manifest/body capability mismatch makes runtime use unsafe or misleading. |
 
-`Legacy` in this guide means the skill still names EnGenAI-era repositories,
-services, branches, roles, endpoints, or architecture. All 21 such skills are filed
+`Legacy` in this guide means the skill describes the repositories, services, branches, roles, endpoints, or architecture. All 21 such skills are filed
 under `legacy/`, so the classification is visible in the path and not only in this
 guide. Legacy material can be useful research context, but it is not current
 Kaidera truth until reconciled against the owning repository and Cortex.
@@ -205,27 +204,27 @@ Use `design-selection` for the initial static/deck/3D/UI/native/video route, `ui
 | DevOps | `infra-naming-gate` | `1.1.0` | A reusable lowercase, hyphen-separated naming rule for infrastructure | Manual-only | low / file read |
 | Documentation | `clear-english` | `1.0.0` | Write or check technical English that someone acts on or relies on | Reference-only | low / none |
 | Documentation | `human-voice` | `1.0.3` | Rewrite, audit, or draft public-facing prose so it uses checkable specifics | Reference-only | low / none |
-| Legacy | `agent-platform-context` | `1.0.1` | Legacy agent executor, team, mailbox, Redis memory, and lifecycle reference | Reference-only, legacy | low / none |
-| Legacy | `api-design` | `1.0.1` | Legacy FastAPI URL, schema, auth, error, pagination, and OpenAPI patterns | Reference-only, legacy | low / none |
-| Legacy | `api-test` | `1.0.1` | Legacy FastAPI contract/integration testing and async mock patterns | Reference-only, legacy | low / none |
-| Legacy | `backend-context` | `1.0.2` | Legacy FastAPI, service, DB, auth, middleware, and security conventions | Reference-only, legacy | low / none |
-| Legacy | `code-review` | `2.1.1` | Legacy lightweight checklist with unauthorised merge/log postconditions | Rework before use, legacy | low / none declared |
-| Legacy | `container-build` | `1.0.2` | Legacy hardening-oriented multi-stage image and CI build examples | Reference-only, legacy | low / none |
-| Legacy | `database-migration` | `1.0.1` | Legacy Alembic/PostgreSQL migration and rollback patterns | Rework before use, legacy | low / none declared |
-| Legacy | `dependency-audit` | `1.0.2` | Legacy dependency scan, install, remediation, and report workflow | Rework before use, legacy | low / none declared |
-| Legacy | `deploy-to-dev` | `3.0.3` | Legacy sprint-branch GitOps deployment runbook | Manual-only, legacy | medium / none declared |
-| Legacy | `frontend-context` | `1.0.2` | Legacy Next.js, React Flow, Tailwind, Zustand, and TypeScript conventions | Reference-only, legacy | low / none |
-| Legacy | `git-workflow` | `1.0.2` | Legacy branch, commit, PR, and sprint Git conventions | Rework before use, legacy | low / none declared |
-| Legacy | `incident-response` | `1.0.3` | Legacy containment/evidence runbook with unsafe preservation ordering | Rework before use, legacy | low / none declared |
-| Legacy | `infrastructure-context` | `1.0.3` | Legacy GKE, ArgoCD, Terraform, Helm, CI/CD, and hardening overview | Reference-only, legacy | low / none |
-| Legacy | `k8s-deploy` | `1.0.2` | Legacy Kubernetes, ArgoCD, GKE, probes, resources, and network policy patterns | Reference-only, legacy | low / none |
-| Legacy | `performance-profiling` | `1.0.3` | Legacy live API/Kubernetes/DB/Redis profiling workflow | Rework before use, legacy | low / none declared |
-| Legacy | `security-context` | `1.0.1` | Legacy threat model, OWASP, forbidden patterns, SIEM, and trust rules | Reference-only, legacy | low / none |
-| Legacy | `security-review-checklist` | `1.1.1` | Legacy EnGenAI security checklist with unverified control claims | Rework before use, legacy | low / none declared |
-| Legacy | `sprint-closing` | `2.0.2` | Legacy six-phase sprint closure, commit, push, and PR procedure | Manual-only, legacy | low / none declared |
-| Legacy | `sprint-context` | `1.0.2` | Legacy sprint files, status protocol, quality gates, and commit conventions | Rework before use, legacy | low / none declared |
-| Legacy | `tdd-workflow` | `2.0.1` | Legacy red-green-refactor and five-step verification workflow | Rework before use, legacy | low / none declared |
-| Legacy | `workspace-context` | `1.0.2` | Legacy workspace identity, stack, structure, terminology, and principles | Reference-only, legacy | low / none |
+| Legacy | `agent-platform-context` | `1.0.2` | Legacy agent executor, team, mailbox, Redis memory, and lifecycle reference | Reference-only, legacy | low / none |
+| Legacy | `api-design` | `1.0.2` | Legacy FastAPI URL, schema, auth, error, pagination, and OpenAPI patterns | Reference-only, legacy | low / none |
+| Legacy | `api-test` | `1.0.2` | Legacy FastAPI contract/integration testing and async mock patterns | Reference-only, legacy | low / none |
+| Legacy | `backend-context` | `1.0.3` | Legacy FastAPI, service, DB, auth, middleware, and security conventions | Reference-only, legacy | low / none |
+| Legacy | `code-review` | `2.1.2` | Legacy lightweight checklist with unauthorised merge/log postconditions | Rework before use, legacy | low / none declared |
+| Legacy | `container-build` | `1.0.3` | Legacy hardening-oriented multi-stage image and CI build examples | Reference-only, legacy | low / none |
+| Legacy | `database-migration` | `1.0.2` | Legacy Alembic/PostgreSQL migration and rollback patterns | Rework before use, legacy | low / none declared |
+| Legacy | `dependency-audit` | `1.0.3` | Legacy dependency scan, install, remediation, and report workflow | Rework before use, legacy | low / none declared |
+| Legacy | `deploy-to-dev` | `3.0.4` | Legacy sprint-branch GitOps deployment runbook | Manual-only, legacy | medium / none declared |
+| Legacy | `frontend-context` | `1.0.3` | Legacy Next.js, React Flow, Tailwind, Zustand, and TypeScript conventions | Reference-only, legacy | low / none |
+| Legacy | `git-workflow` | `1.0.3` | Legacy branch, commit, PR, and sprint Git conventions | Rework before use, legacy | low / none declared |
+| Legacy | `incident-response` | `1.0.4` | Legacy containment/evidence runbook with unsafe preservation ordering | Rework before use, legacy | low / none declared |
+| Legacy | `infrastructure-context` | `1.0.4` | Legacy GKE, ArgoCD, Terraform, Helm, CI/CD, and hardening overview | Reference-only, legacy | low / none |
+| Legacy | `k8s-deploy` | `1.0.3` | Legacy Kubernetes, ArgoCD, GKE, probes, resources, and network policy patterns | Reference-only, legacy | low / none |
+| Legacy | `performance-profiling` | `1.0.4` | Legacy live API/Kubernetes/DB/Redis profiling workflow | Rework before use, legacy | low / none declared |
+| Legacy | `security-context` | `1.0.2` | Legacy threat model, OWASP, forbidden patterns, SIEM, and trust rules | Reference-only, legacy | low / none |
+| Legacy | `security-review-checklist` | `1.1.2` | Legacy security checklist with unverified control claims | Rework before use, legacy | low / none declared |
+| Legacy | `sprint-closing` | `2.0.3` | Legacy six-phase sprint closure, commit, push, and PR procedure | Manual-only, legacy | low / none declared |
+| Legacy | `sprint-context` | `1.0.3` | Legacy sprint files, status protocol, quality gates, and commit conventions | Rework before use, legacy | low / none declared |
+| Legacy | `tdd-workflow` | `2.0.2` | Legacy red-green-refactor and five-step verification workflow | Rework before use, legacy | low / none declared |
+| Legacy | `workspace-context` | `1.0.3` | Legacy workspace identity, stack, structure, terminology, and principles | Reference-only, legacy | low / none |
 | Research | `marketing-web-research` | `0.2.0` | Customer-configurable company and professional-profile research with separate action receipts | Manual-only | high / file read, file write, web search, external connector |
 | Research | `research-brief` | `1.0.1` | Drafts a self-contained decision-led brief without executing research | Bounded candidate | low / file read |
 | Research | `research-document` | `1.0.1` | Documents completed research with a recommendation, sources, alternatives and open checks | Bounded candidate | medium / file read, file write, web search |
@@ -327,7 +326,7 @@ counts; CC-BY-4.0 of the repository counts only where a skill declares none.
 
 Both context skills are ownership gates rather than environment descriptions: they
 check that work belongs where it is about to go before it goes there. Both are
-manual-only, low risk, and declare read-only access. The EnGenAI-era environment
+manual-only, low risk, and declare read-only access. The environment
 references that used to sit in this category are filed under `legacy/`.
 
 ### `route-handoff-gate`
@@ -362,7 +361,7 @@ reference and the vendored `prompt-master`), and one skill held for rework
 (`ultrareview`, whose opt-in fix mode sits in the same skill as the audit). It is also
 the only category whose manifests declare write, interpreter and web-search access,
 so capability boundaries matter here more than anywhere else in the portfolio. Every
-entry is current-source; the EnGenAI-era development material is filed under
+entry is current-source; the development material of the earlier platform is filed under
 `legacy/`.
 
 ### `agent-skill-onboarding`
@@ -735,7 +734,7 @@ Three gates, all manual-only and all read-only: cloud portability, deployment
 authority, and infrastructure naming. None of them provisions, deploys, renames or
 mutates anything. Each one demands that a separately authorised workflow supply
 exact target identity, current approval, quality evidence and rollback readiness
-first. The EnGenAI-era deployment runbooks and platform patterns are filed under
+first. The deployment runbooks and patterns of the earlier platform are filed under
 `legacy/`.
 
 ### `web-interface-guidelines`
@@ -816,12 +815,8 @@ Writing and documentation guidance. Reference-only unless a manifest says otherw
 ## Legacy skills
 
 Legacy material is kept because it is still useful research context, not because it
-is current Kaidera truth. Nineteen of the twenty-one still name the retired product or its
-domains outright. The two that do not are legacy for different reasons: `code-review`
-never named it and carries stale CTO-escalation, kill-switch, organisation-scope and
-sprint-log controls instead, and `deploy-to-dev` stopped naming it when its hostnames and
-project identifiers were redacted, so its redaction comment and its `.invalid`
-placeholders are now the only in-body signal that it is not current.
+is current Kaidera truth. All twenty-one describe an earlier platform or
+its rules, and each description begins with “Legacy, not current.”
 
 No manifest in this category declares any capability, yet several bodies describe
 installs, live production diagnostics, database and cluster access, Git mutation or
@@ -835,7 +830,7 @@ Kaidera-native skills that will replace them.
 
 ### `agent-platform-context`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"agent-platform-context","path":"skills/legacy/agent-platform-context.SKILL.md","posture":"reference-only","review_fingerprint":"37fb769d389e9e95b1eaf826c54bca557d223113a81ad3c8966f8170af574042","risk_level":"low","trust_tier":"unvetted","version":"1.0.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"agent-platform-context","path":"skills/legacy/agent-platform-context.SKILL.md","posture":"reference-only","review_fingerprint":"68d52d0c9bd87431ba404d1826d13e7d99e8651ea4d86f100f3a1286bc728c32","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
 
 - **Manifest:** [agent-platform-context.SKILL.md](../skills/legacy/agent-platform-context.SKILL.md)
 - **Function:** Explains the legacy AgentExecutor, execution lifecycle, steering
@@ -855,7 +850,7 @@ Kaidera-native skills that will replace them.
 
 ### `api-design`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"api-design","path":"skills/legacy/api-design.SKILL.md","posture":"reference-only","review_fingerprint":"2a72f97bf4e03f221d7c333b8f8f68004a644eb924f4aa04551dfb9a94920d0a","risk_level":"low","trust_tier":"unvetted","version":"1.0.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"api-design","path":"skills/legacy/api-design.SKILL.md","posture":"reference-only","review_fingerprint":"6bcc11fa6ac69352ad70dde33e5f62e4160a5c2401562006f2291f268314b3c0","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
 
 - **Manifest:** [api-design.SKILL.md](../skills/legacy/api-design.SKILL.md)
 - **Function:** Provides legacy FastAPI conventions for URLs, Pydantic request
@@ -874,7 +869,7 @@ Kaidera-native skills that will replace them.
 
 ### `api-test`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"api-test","path":"skills/legacy/api-test.SKILL.md","posture":"reference-only","review_fingerprint":"25a8b4527452657b255a2694976daeb7497417ab0ba2a531b8084a929e58a578","risk_level":"low","trust_tier":"unvetted","version":"1.0.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"api-test","path":"skills/legacy/api-test.SKILL.md","posture":"reference-only","review_fingerprint":"cf738eaf819585e9d681a7c57e50f5e461958831e49643be83ac6b7a859c28f5","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
 
 - **Manifest:** [api-test.SKILL.md](../skills/legacy/api-test.SKILL.md)
 - **Function:** Provides legacy FastAPI service/unit/integration test structure,
@@ -891,7 +886,7 @@ Kaidera-native skills that will replace them.
 
 ### `backend-context`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"backend-context","path":"skills/legacy/backend-context.SKILL.md","posture":"reference-only","review_fingerprint":"a6d7b26b85be0c0263db7b9a5f75ed34fcb35e484fbf7993bed32c30ba8d73f4","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"backend-context","path":"skills/legacy/backend-context.SKILL.md","posture":"reference-only","review_fingerprint":"012f6e4379dbd9c35ba43001be58e9eaccae0d36ec007c20fdbeba89c061ca11","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
 
 - **Manifest:** [backend-context.SKILL.md](../skills/legacy/backend-context.SKILL.md)
 - **Function:** Summarises the legacy FastAPI layout, service layer, async DB
@@ -910,7 +905,7 @@ Kaidera-native skills that will replace them.
 
 ### `code-review`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"code-review","path":"skills/legacy/code-review.SKILL.md","posture":"rework-before-use","review_fingerprint":"89ce432855eb25b14860f2203d03eb77a09718807f356fc4efce41fc19656a59","risk_level":"low","trust_tier":"unvetted","version":"2.1.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"code-review","path":"skills/legacy/code-review.SKILL.md","posture":"rework-before-use","review_fingerprint":"06e151251419c75ce5fdb81b40a9d50812d3f1988baf73f48b9b1e1d71ef51ff","risk_level":"low","trust_tier":"unvetted","version":"2.1.2"} -->
 
 - **Manifest:** [code-review.SKILL.md](../skills/legacy/code-review.SKILL.md)
 - **Function:** Applies a legacy two-stage checklist: specification compliance
@@ -932,7 +927,7 @@ Kaidera-native skills that will replace them.
 
 ### `container-build`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"container-build","path":"skills/legacy/container-build.SKILL.md","posture":"reference-only","review_fingerprint":"8ca68581cef7abe35c80541aea191526bff4ab4f93860c738c13cf2e04b35eb0","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"container-build","path":"skills/legacy/container-build.SKILL.md","posture":"reference-only","review_fingerprint":"de7d9cf3dc6c144cf3dbe40a50b02ece2ec8a8f058cd7ca1831dae3e93fc23a7","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
 
 - **Manifest:** [container-build.SKILL.md](../skills/legacy/container-build.SKILL.md)
 - **Function:** Provides legacy multi-stage container build, numeric non-root
@@ -953,7 +948,7 @@ Kaidera-native skills that will replace them.
 
 ### `database-migration`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"database-migration","path":"skills/legacy/database-migration.SKILL.md","posture":"rework-before-use","review_fingerprint":"6fe3f2c62b55ab13643fcb1fbc0b0a232711279c0c6f0ded2810e2190a33ff0a","risk_level":"low","trust_tier":"unvetted","version":"1.0.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"database-migration","path":"skills/legacy/database-migration.SKILL.md","posture":"rework-before-use","review_fingerprint":"85fb3bfd8cc7190ebb0b35ad390d151d48d5e3f588fda1ea2f0c85e6d69b9311","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
 
 - **Manifest:** [database-migration.SKILL.md](../skills/legacy/database-migration.SKILL.md)
 - **Function:** Provides legacy Alembic/PostgreSQL patterns for filenames,
@@ -975,7 +970,7 @@ Kaidera-native skills that will replace them.
 
 ### `dependency-audit`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"dependency-audit","path":"skills/legacy/dependency-audit.SKILL.md","posture":"rework-before-use","review_fingerprint":"8126967c23a74eb05d7683782b6d67d9df020431a4b29def67bb35350dc86610","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"dependency-audit","path":"skills/legacy/dependency-audit.SKILL.md","posture":"rework-before-use","review_fingerprint":"c88a8e7d0ccadc1ac363e2053be32f0567739bbf191ee90e2946c000b8c56f9c","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
 
 - **Manifest:** [dependency-audit.SKILL.md](../skills/legacy/dependency-audit.SKILL.md)
 - **Function:** Describes Python/npm vulnerability scanning, Bandit, package
@@ -999,7 +994,7 @@ Kaidera-native skills that will replace them.
 
 ### `deploy-to-dev`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"deploy-to-dev","path":"skills/legacy/deploy-to-dev.SKILL.md","posture":"manual-only","review_fingerprint":"c559780eaccfbfd3813923b52b1ef7767c583530037afcf4cc170dd1a0614ff0","risk_level":"medium","trust_tier":"unvetted","version":"3.0.3"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"deploy-to-dev","path":"skills/legacy/deploy-to-dev.SKILL.md","posture":"manual-only","review_fingerprint":"e08e2a97f6bad693b8d394879a076c9494004317ed56f8e6a02289ae8d9bb344","risk_level":"medium","trust_tier":"unvetted","version":"3.0.4"} -->
 
 - **Manifest:** [deploy-to-dev.SKILL.md](../skills/legacy/deploy-to-dev.SKILL.md)
 - **Function:** Describes a legacy sprint-branch push, GitHub Actions build,
@@ -1021,7 +1016,7 @@ Kaidera-native skills that will replace them.
 
 ### `frontend-context`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"frontend-context","path":"skills/legacy/frontend-context.SKILL.md","posture":"reference-only","review_fingerprint":"ab7a5f29b120b521f5702c2321d05e2bc9a131419ef2b3b3f5c2f5eb783c92dd","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"frontend-context","path":"skills/legacy/frontend-context.SKILL.md","posture":"reference-only","review_fingerprint":"279cdff4daf73b3c734f9054dc8c46b6d131456834bbda605bb661495630a61b","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
 
 - **Manifest:** [frontend-context.SKILL.md](../skills/legacy/frontend-context.SKILL.md)
 - **Function:** Describes legacy Next.js App Router, TypeScript, Tailwind,
@@ -1039,7 +1034,7 @@ Kaidera-native skills that will replace them.
 
 ### `git-workflow`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"git-workflow","path":"skills/legacy/git-workflow.SKILL.md","posture":"rework-before-use","review_fingerprint":"2a940702e66d0690c89b5b5028a238b306e9e82fbd149549dad805598edbb12a","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"git-workflow","path":"skills/legacy/git-workflow.SKILL.md","posture":"rework-before-use","review_fingerprint":"fd07015f89cd9a3a47f57f83cfe02f0b4619864fa891bb852168e9a6c7a9c58d","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
 
 - **Manifest:** [git-workflow.SKILL.md](../skills/legacy/git-workflow.SKILL.md)
 - **Function:** Describes legacy branch strategy, sprint naming, conventional
@@ -1056,7 +1051,7 @@ Kaidera-native skills that will replace them.
 
 ### `incident-response`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"incident-response","path":"skills/legacy/incident-response.SKILL.md","posture":"rework-before-use","review_fingerprint":"74adba088680b413c5176d52302a2eee7217b2efc55f87f2fe6c4d12abd9b5d0","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"incident-response","path":"skills/legacy/incident-response.SKILL.md","posture":"rework-before-use","review_fingerprint":"c944fa1a1acfa2163aff4f62f743c41a843f8f8662421bafa5a4da94414db4f4","risk_level":"low","trust_tier":"unvetted","version":"1.0.4"} -->
 
 - **Manifest:** [incident-response.SKILL.md](../skills/legacy/incident-response.SKILL.md)
 - **Function:** Defines legacy severity classification, SIEM/Kubernetes triage,
@@ -1080,7 +1075,7 @@ Kaidera-native skills that will replace them.
 
 ### `infrastructure-context`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"infrastructure-context","path":"skills/legacy/infrastructure-context.SKILL.md","posture":"reference-only","review_fingerprint":"b6d366f5de2e71d97c210c8ccff09e9b53fb6ccbd6f64ff22cf846b46f6ee13e","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"infrastructure-context","path":"skills/legacy/infrastructure-context.SKILL.md","posture":"reference-only","review_fingerprint":"860eba7dddedd194eee115631879f7a1f4fb11c57a4512aa5209e947def26881","risk_level":"low","trust_tier":"unvetted","version":"1.0.4"} -->
 
 - **Manifest:** [infrastructure-context.SKILL.md](../skills/legacy/infrastructure-context.SKILL.md)
 - **Function:** Summarises legacy GKE, ArgoCD GitOps, branch, image, Kubernetes,
@@ -1098,7 +1093,7 @@ Kaidera-native skills that will replace them.
 
 ### `k8s-deploy`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"k8s-deploy","path":"skills/legacy/k8s-deploy.SKILL.md","posture":"reference-only","review_fingerprint":"63d060907cf3e8d533a188e2692b1b4cf76b9c36406876f61714448bd28cb039","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"k8s-deploy","path":"skills/legacy/k8s-deploy.SKILL.md","posture":"reference-only","review_fingerprint":"c6ad1869cebacbe17753fd3e35fc05b2bae7a4fdaa1277beebc675d5dc6bf768","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
 
 - **Manifest:** [k8s-deploy.SKILL.md](../skills/legacy/k8s-deploy.SKILL.md)
 - **Function:** Provides legacy Kubernetes deployment and network-policy
@@ -1118,7 +1113,7 @@ Kaidera-native skills that will replace them.
 
 ### `performance-profiling`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"performance-profiling","path":"skills/legacy/performance-profiling.SKILL.md","posture":"rework-before-use","review_fingerprint":"0681b024f3f86fe25d428ece917409e9ba6e67b39b851ad38da873d45e8cea3f","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"performance-profiling","path":"skills/legacy/performance-profiling.SKILL.md","posture":"rework-before-use","review_fingerprint":"a8545a9b8b0c5ef8abb9dc3ce721c8e9dc72c974ba7c088622a07b4989efcaa4","risk_level":"low","trust_tier":"unvetted","version":"1.0.4"} -->
 
 - **Manifest:** [performance-profiling.SKILL.md](../skills/legacy/performance-profiling.SKILL.md)
 - **Function:** Describes baseline timing, Python profiling, SQL analysis,
@@ -1138,13 +1133,13 @@ Kaidera-native skills that will replace them.
 
 ### `security-context`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"security-context","path":"skills/legacy/security-context.SKILL.md","posture":"reference-only","review_fingerprint":"aabf2dbabcf0f9885d7e1da7911ce0a2674c2d91e95d38ab9afefd8721500fa8","risk_level":"low","trust_tier":"unvetted","version":"1.0.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"security-context","path":"skills/legacy/security-context.SKILL.md","posture":"reference-only","review_fingerprint":"0cb35aed24c09875e884485bf9698dceffaebeb6a6b32b635448d4ec3b2f7733","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
 
 - **Manifest:** [security-context.SKILL.md](../skills/legacy/security-context.SKILL.md)
 - **Function:** Summarises the legacy Lethal Trifecta threat model, Sprint 22
   controls, OWASP checklist, forbidden patterns, secure coding examples, SIEM
   events, and trust-tier injection rules.
-- **Use when:** Reviewing legacy EnGenAI security assumptions and comparing them
+- **Use when:** Reviewing the security assumptions of the earlier platform and comparing them
   with current implementation evidence.
 - **Do not use when:** Treating named controls/events as deployed, promoting a
   trust tier, or replacing current Kaidera threat models and security policy.
@@ -1157,13 +1152,13 @@ Kaidera-native skills that will replace them.
 
 ### `security-review-checklist`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"security-review-checklist","path":"skills/legacy/security-review-checklist.SKILL.md","posture":"rework-before-use","review_fingerprint":"af8ea835e8656b0e3f93c13214e8445e2561b9887e413843fe715b62d3a4f555","risk_level":"low","trust_tier":"unvetted","version":"1.1.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"security-review-checklist","path":"skills/legacy/security-review-checklist.SKILL.md","posture":"rework-before-use","review_fingerprint":"6e1a5acbf386419c184d15aca483c46577baa4a5dfad5767f5eec81b5341f37c","risk_level":"low","trust_tier":"unvetted","version":"1.1.2"} -->
 
 - **Manifest:** [security-review-checklist.SKILL.md](../skills/legacy/security-review-checklist.SKILL.md)
-- **Function:** Supplies an EnGenAI-specific OWASP, authentication,
+- **Function:** Supplies the earlier platform's OWASP, authentication,
   authorisation, secrets, tenant-isolation, skill-security, and supply-chain
   checklist, plus optional analyzer signals.
-- **Use when:** Analysing the exact legacy EnGenAI implementation, and only
+- **Use when:** Analysing the implementation of the earlier platform, and only
   after each selected check is independently reverified against current source.
 - **Do not use when:** Reviewing current Kaidera by default, creating a second
   verdict engine, implying files were inspected, running analyzers, or replacing
@@ -1171,12 +1166,12 @@ Kaidera-native skills that will replace them.
   to enumeration.
 - **Inputs and output:** No parameters/tools; supporting checklist only.
 - **Authority and effects:** Read-only and non-operational.
-- **Kaidera action:** Rework before use. Reconcile obsolete EnGenAI controls and
+- **Kaidera action:** Rework before use. Reconcile obsolete controls and
   retain only checks evidenced by current Kaidera architecture.
 
 ### `sprint-closing`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"sprint-closing","path":"skills/legacy/sprint-closing.SKILL.md","posture":"manual-only","review_fingerprint":"4dd97679eec480fbc7f0551ed1811387a903231694b6e33166fdd7995a4666da","risk_level":"low","trust_tier":"unvetted","version":"2.0.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"sprint-closing","path":"skills/legacy/sprint-closing.SKILL.md","posture":"manual-only","review_fingerprint":"a979e4f8325312b23a274fc835e1bdec4fa68989af39f9e76771bda61b9859a2","risk_level":"low","trust_tier":"unvetted","version":"2.0.3"} -->
 
 - **Manifest:** [sprint-closing.SKILL.md](../skills/legacy/sprint-closing.SKILL.md)
 - **Function:** Defines six legacy phases: verify work, update docs, record
@@ -1195,7 +1190,7 @@ Kaidera-native skills that will replace them.
 
 ### `sprint-context`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"sprint-context","path":"skills/legacy/sprint-context.SKILL.md","posture":"rework-before-use","review_fingerprint":"3036168e2335fc97e58806875896d8c8897c0212a453885d4c87734ef7e14790","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"sprint-context","path":"skills/legacy/sprint-context.SKILL.md","posture":"rework-before-use","review_fingerprint":"2dafb4f2b5b23d01c20ac9a1692903d85d387ae8865347a229f5a92cdf148a4a","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
 
 - **Manifest:** [sprint-context.SKILL.md](../skills/legacy/sprint-context.SKILL.md)
 - **Function:** Documents the legacy three-file sprint pattern, task-status
@@ -1215,7 +1210,7 @@ Kaidera-native skills that will replace them.
 
 ### `tdd-workflow`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"tdd-workflow","path":"skills/legacy/tdd-workflow.SKILL.md","posture":"rework-before-use","review_fingerprint":"95644dfea47c482168bf45885584efec0d08449e867b1cf76e6219520b1a1bd8","risk_level":"low","trust_tier":"unvetted","version":"2.0.1"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"tdd-workflow","path":"skills/legacy/tdd-workflow.SKILL.md","posture":"rework-before-use","review_fingerprint":"904fb034cb6d1e84926ed1bc511f22f013a9ea43a6cfdb57fd7a2e18af207fee","risk_level":"low","trust_tier":"unvetted","version":"2.0.2"} -->
 
 - **Manifest:** [tdd-workflow.SKILL.md](../skills/legacy/tdd-workflow.SKILL.md)
 - **Function:** Defines design, red test, minimal implementation, five-step
@@ -1236,13 +1231,13 @@ Kaidera-native skills that will replace them.
 
 ### `workspace-context`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"workspace-context","path":"skills/legacy/workspace-context.SKILL.md","posture":"reference-only","review_fingerprint":"6878dea8418c55192c93e6153c4e1ea8d5e4d4d89c162138614e22b49c00ead2","risk_level":"low","trust_tier":"unvetted","version":"1.0.2"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"legacy","legacy":true,"name":"workspace-context","path":"skills/legacy/workspace-context.SKILL.md","posture":"reference-only","review_fingerprint":"061847e0b6e5d642e3f1fb8856a0c6d5b58d6fd8c64d5592edd9107d459bc537","risk_level":"low","trust_tier":"unvetted","version":"1.0.3"} -->
 
 - **Manifest:** [workspace-context.SKILL.md](../skills/legacy/workspace-context.SKILL.md)
 - **Function:** Describes legacy product identity, stack, repository structure,
   terminology, plan tiers, development principles, impact gate, and commit
   format.
-- **Use when:** Recovering historical context for EnGenAI-era code or migration
+- **Use when:** Recovering historical context for code of the earlier platform or migration
   analysis.
 - **Do not use when:** Establishing current Kaidera identity, provider policy,
   repository structure, commercial entitlements, or release status.
@@ -1392,7 +1387,7 @@ systems, regions and approvals stay outside this public repository.
 
 One current-source skill, and it designs a test rather than running one: a read-only
 checklist for a skill-content injection boundary, with no declared capabilities and
-no payloads embedded. The EnGenAI-era security checklists and runbooks are filed
+no payloads embedded. The security checklists and runbooks are filed
 under `legacy/`. Kaidera's operational scanning and pentesting capability is consumed
 from third-party skills that this repository does not publish.
 
@@ -1433,7 +1428,7 @@ capability gates.
 | “Find ten customer prospects in this segment and show why each account is relevant now.” | `marketing-lead-generation`, with an instance naming policy, suppression, CRM and review ownership |
 | “Write the approved first email to each qualified customer and stop when anyone replies.” | `marketing-one-to-one-outreach`, with exact-payload approval, mailbox readback and a named human reply owner |
 | “Post today's approved update on LinkedIn and X with the picture, then tell me whether ChatGPT-style assistants mention us.” | `social-media-ops`, with an instance file naming the approver, the channels and the visibility questions |
-| “Use the EnGenAI security checklist while reviewing this patch.” | No automatic route; reverify individual legacy checks under `open-code-review` |
+| “Use the legacy security checklist while reviewing this patch.” | No automatic route; reverify individual legacy checks under `open-code-review` |
 | “Show the historical branch and PR conventions.” | No runtime route; consult `git-workflow` only as quarantined historical evidence pending rework |
 | “Deploy this to dev now.” | No automatic skill route; separately authorised deployment workflow required |
 | “Shut down the compromised worker fleet.” | No automatic skill route; current incident commander and controlled runbook required |
@@ -1500,17 +1495,16 @@ write path, or sandbox.
 
 ### Legacy identity and architecture
 
-The 21 entries under `legacy/` collectively still name the retired product, fixed sprint
+The 21 entries under `legacy/` describe an earlier platform with fixed sprint
 numbers, old roles, legacy repository paths, branches and deployed controls. Their named
 people, hostnames, and project and registry identifiers are now placeholders — see
-Redaction of legacy material below. Twenty still name the product outright; `code-review`
-never did, and `deploy-to-dev` no longer does, because redaction removed its only product
-reference.
+Redaction of legacy material below. The old
+product name became Kaidera on 2026-12-30, and each description says since then that the
+skill is not current.
 
 Filing them in one category stops a router from treating them as current, but it does
 not migrate them. They should be migrated only after reviewing the owning Kaidera
-source; a global word replacement would destroy useful history and can create false
-current-state claims.
+source. Replacing words, the name of the product included, does not make a text current.
 
 The legacy sources also disagree with one another. `container-build` and
 `k8s-deploy` use `europe-west2` and platform/marketing services, while
@@ -1552,23 +1546,11 @@ the lowercase sweep is what caught them. Re-run that sweep after any future reda
 
 Retained deliberately:
 
-- **The historical product name.** It is provenance, not personal data and not live
-  infrastructure. Removing it is exactly the global replacement that destroys useful
-  history and creates false current-state claims.
 - **Component and service names, and cloud regions.** The disagreement recorded above —
   `europe-west2` in two files against `us-central1` in a third — is the evidence that no
   combined legacy bundle is coherent, and redacting the regions would destroy it.
-- **Document filenames** such as `docs/ENGENAI_MASTER_DESIGN.md`. A redacted filename is a
-  broken historical reference rather than a protected one.
 - **Copyright and attribution notices** elsewhere in this repository, which name their
   rights holder by design.
-- **The product's root domain**, in one legacy organisation-chart entry. `LICENSE` and
-  `NOTICE` already publish it as the copyright holder's domain, which those files must do,
-  so retaining it in a legacy body adds no exposure this repository does not already make.
-  Ruled on explicitly rather than left to a case-sensitivity accident.
-- **Product-name-derived code identifiers**, such as a legacy design-token class prefix.
-  These name the product rather than a host, project, bucket or account, and resolve to
-  nothing.
 
 Each redacted file carries a comment saying so at the top of its body, and each took a
 patch version bump because its instructions changed. Redaction is not migration: the stale
@@ -1696,7 +1678,7 @@ explicit pointer here.
 5. Replace the `legacy/` set with current repository-bound Kaidera context. The separate
    preservation half of this item is done: the 22 entries are quarantined in `legacy/`,
    labelled in the manifest, the marketplace record and the path, and the category agrees
-   with the reviewed marker by assertion. What remains is the replacement — the EnGenAI text
+   with the reviewed marker by assertion. What remains is the replacement — the text of the earlier platform
    is still inside them, and no current Kaidera-native equivalent exists for any of the 22.
 6. Create one `systematic-diagnosis` skill after proving it does not collide
    with performance profiling, incident response, or review routes.

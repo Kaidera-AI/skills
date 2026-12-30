@@ -1,8 +1,8 @@
 ---
 name: security-review-checklist
-version: 1.1.1
+version: 1.1.2
 description: |
-  Optional EnGenAI-specific security checklist for authentication,
+  Legacy, not current. Optional Kaidera-specific security checklist for authentication,
   authorisation, secrets, tenant isolation, and supply-chain review. Use only
   when that product-specific lens is explicitly requested; use
   open-code-review as the evidence-gated authority for a bounded diff and treat
@@ -21,7 +21,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-10-07
+updated: 2026-12-30
 tags: []
 safety_constraints:
   - Read-only reference. No tool access required.
@@ -30,7 +30,7 @@ safety_constraints:
 
 # Security Review Checklist
 
-Use this as supporting context for an explicitly requested EnGenAI security
+Use this as supporting context for an explicitly requested Kaidera security
 review. For a workspace, commit, range, or PR diff, `open-code-review` owns the
 target receipt, evidence, refutation, and verdict. Checklist matches are not
 findings until verified against the frozen change.
@@ -90,7 +90,7 @@ findings until verified against the frozen change.
 - [ ] No user-controlled URLs passed to `httpx.get()` without validation
 - [ ] Internal metadata endpoints (169.254.169.254) blocked at NetworkPolicy level
 
-## EnGenAI-Specific Checks
+## Kaidera-Specific Checks
 
 ### Skill Security
 - [ ] New skill endpoints validate `trust_tier` before injection

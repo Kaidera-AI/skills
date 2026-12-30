@@ -774,7 +774,7 @@ function addSuiteSemanticErrors(wrapper, allSkillNames, allSuites, errors) {
 
   const content = afterRead.source
   const { frontmatter, body } = parseSkillContent(content)
-  // The legacy engenai: key goes through the validator's single cutoff path (warning before
+  // The legacy manifest key goes through the validator's single cutoff path (warning before
   // 2026-12-31, error from then on); this evaluator never reads it directly.
   const legacyErrors = []
   require('./validate-skill').normalizeLegacyManifestKey(frontmatter, legacyErrors, [])

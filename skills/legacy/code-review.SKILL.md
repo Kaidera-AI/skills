@@ -1,8 +1,8 @@
 ---
 name: code-review
-version: 2.1.1
+version: 2.1.2
 description: |
-  Lightweight, no-tool, two-stage checklist for an already completed change
+  Legacy, not current. Lightweight, no-tool, two-stage checklist for an already completed change
   when the user explicitly wants specification compliance to gate a subsequent
   code-quality pass. It does not construct immutable diff receipts or perform
   adversarial evidence review; use open-code-review for those bounded-change
@@ -21,7 +21,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-08-24
+updated: 2026-12-30
 tags: [review, quality, spec-compliance, code-quality]
 
 safety_constraints:

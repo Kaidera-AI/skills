@@ -1,10 +1,10 @@
 ---
 name: workspace-context
-version: 1.0.2
+version: 1.0.3
 description: |
-  EnGenAI platform workspace overview — project identity, tech stack, team
+  Legacy, not current. Kaidera platform workspace overview — project identity, tech stack, team
   structure, terminology, and development principles. Read-only reference for
-  all agents operating in the EnGenAI codebase.
+  all agents operating in the Kaidera codebase.
 
 kaidera:
   category: legacy
@@ -19,7 +19,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-10-07
+updated: 2026-12-30
 tags: [context, workspace, stack, conventions]
 
 safety_constraints:
@@ -30,21 +30,21 @@ safety_constraints:
 <!-- Personal names and reachable infrastructure identifiers in this file were redacted on
      2026-10-07. Hostnames became reserved `.invalid` names, project, registry, namespace and
      service identifiers became `REDACTED-*` placeholders, and named people became their role.
-     The historical product name, component names and cloud regions are retained on purpose:
-     they are provenance, and the catalogue documents their disagreement as evidence. See
+     The product's old name became Kaidera on 2026-12-30.
+     Component names and cloud regions are retained on purpose: they are provenance, and the catalogue documents their disagreement as evidence. See
      "Redaction of legacy material" under Known portfolio debt. -->
 
-# EnGenAI Workspace Context
+# Kaidera Workspace Context
 
 ## Project Identity
 
-**Project:** EnGenAI (AI-Native Software Development Orchestration Platform)
+**Project:** Kaidera (AI-Native Software Development Orchestration Platform)
 **Tagline:** "The Machine That Builds Machines"
-**Domain:** EnGenAI.app
+**Domain:** kaidera.ai
 **CTO/Chief Architect:** (name redacted)
 **CPO:** (name redacted)
 
-EnGenAI = Engineering Generative AI. We are building the machine that creates machines.
+We are building the machine that creates machines.
 
 ## Tech Stack
 
@@ -85,12 +85,12 @@ Platform/
 | PROMI (ALL CAPS) | Promi, promi |
 | Company (new code/UI) | Organization (new code) |
 | Organization (API paths only) | Don't create new /companies/ paths |
-| Provider = EnGenAI platform | — |
+| Provider = Kaidera platform | — |
 | Company Admin = customer's admin | — |
-| Provider Admin = EnGenAI staff admin | — |
+| Provider Admin = Kaidera staff admin | — |
 | Starter / Pro / Enterprise | basic, premium, free |
 | USD / $ | £, €, GBP |
-| EnGenAI Skills Marketplace | ClawHub, OpenClaw, OpenHub |
+| Kaidera Skills Marketplace | ClawHub, OpenClaw, OpenHub |
 
 ## Plan Tiers
 

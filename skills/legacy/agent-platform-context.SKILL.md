@@ -1,8 +1,8 @@
 ---
 name: agent-platform-context
-version: 1.0.1
+version: 1.0.2
 description: |
-  EnGenAI agent platform internals — AgentExecutor, mailbox messaging,
+  Legacy, not current. Kaidera agent platform internals — AgentExecutor, mailbox messaging,
   lead/worker team model, working memory, Celery task infrastructure,
   and the full execution lifecycle. Reference for platform and agent-aware code.
 
@@ -19,7 +19,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-08-24
+updated: 2026-12-30
 tags: [context, agents, executor, memory, celery, teams]
 
 safety_constraints:

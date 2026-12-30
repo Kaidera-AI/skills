@@ -1,8 +1,8 @@
 ---
 name: performance-profiling
-version: 1.0.3
+version: 1.0.4
 description: |
-  Performance profiling workflow for EnGenAI: Python async profiling,
+  Legacy, not current. Performance profiling workflow for Kaidera: Python async profiling,
   PostgreSQL query analysis, K8s resource metrics, and systematic
   diagnosis of latency regressions.
 
@@ -20,7 +20,7 @@ kaidera:
 
 author: kaidera
 license: Apache-2.0
-updated: 2026-10-07
+updated: 2026-12-30
 tags: []
 safety_constraints:
   - Read-only reference. No tool access required.
@@ -30,8 +30,8 @@ safety_constraints:
 <!-- Personal names and reachable infrastructure identifiers in this file were redacted on
      2026-10-07. Hostnames became reserved `.invalid` names, project, registry, namespace and
      service identifiers became `REDACTED-*` placeholders, and named people became their role.
-     The historical product name, component names and cloud regions are retained on purpose:
-     they are provenance, and the catalogue documents their disagreement as evidence. See
+     The product's old name became Kaidera on 2026-12-30.
+     Component names and cloud regions are retained on purpose: they are provenance, and the catalogue documents their disagreement as evidence. See
      "Redaction of legacy material" under Known portfolio debt. -->
 
 # Performance Profiling Workflow
@@ -137,7 +137,7 @@ LIMIT 20;
 -- Confirm index is being used (check "Index Scan" in EXPLAIN output)
 -- If "Seq Scan" on large table → add index
 
--- Common missing indexes on EnGenAI schema:
+-- Common missing indexes on Kaidera schema:
 CREATE INDEX CONCURRENTLY ix_agents_org_created
   ON agents (org_id, created_at DESC)
   WHERE is_active = TRUE;
