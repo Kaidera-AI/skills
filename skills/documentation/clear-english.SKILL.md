@@ -245,17 +245,17 @@ Missing: the date of the release.
 
 ## STE rules
 
-Use these rules only for the entry [Rule or instruction in STE](#rule-or-instruction-in-ste). They state in our own words what the writing rules of ASD-STE100, Issue 9, ask for. The numbers in brackets are the rule numbers of the standard. “Ours” marks a rule that is not in the standard.
+Use these rules only for the entry [Rule or instruction in STE](#rule-or-instruction-in-ste). They state in our own words what the writing rules of ASD-STE100, Issue 9, ask for. They are a selection, not all of its rules. The numbers in brackets are the rule numbers of the standard. “Ours” marks a rule that is not in the standard.
 
 This skill does not contain the dictionary of the standard and does not check words against it. Do not write “conforms to ASD-STE100”. Write “in the form of Simplified Technical English”. For a text that must conform, use the standard itself.
 
 ### Sentences
 
 1. Use at most 20 words in a sentence of a procedure or a warning, and at most 25 in a description or a note. (5.1, 6.3)
-2. Put one instruction in each sentence. A sentence can hold two actions only when they happen together. (5.2)
+2. Write one action in a sentence. Two actions can share it only when they happen together. (5.2)
 3. Split a long sentence, also when its second part carries a limit. Put the limit in the next sentence of the same step. (5.1, 6.3; the second sentence is ours)
 4. After a split, name the subject again, so that each sentence is clear alone. (ours)
-5. When the reader must know a condition first, start with the condition, then a comma, then the command. (5.4)
+5. A condition goes in front, a comma closes it, and the order comes after. (5.4)
 6. Use the active voice. Use the passive voice only in a description, when nobody knows who did the action. A state such as “is closed” is not passive. (3.6, 3.3)
 7. Use the command form, the infinitive, the simple present, the simple past and the simple future. Use a past participle as an adjective. Do not use perfect or progressive forms. Do not put “can be”, “must be” or “will be” before a passive verb. (3.2, 3.4)
 8. Do not use a word that ends in -ing as a verb, a general adjective or an ordinary noun. It can be part of a technical name. The dictionary of the standard also approves a few such words. (3.5)
@@ -269,7 +269,7 @@ This skill does not contain the dictionary of the standard and does not check wo
 13. Use one name for one thing and one meaning for each word. (1.3, 1.11)
 14. Write a step as a command. Use “must” for a duty. In a step, use it only for safety or an important condition. Use “can” for what is possible or permitted. Do not use “may”, “should” or “shall”. Use “could” only as the past of “can”. (5.3 and the dictionary)
 15. Keep the technical names and technical verbs of the project in its word list. Do not use a technical name as a verb. Keep interface labels, commands and output exact. (1.5, 1.7, 1.12, 1.13)
-16. Name the level of a safety instruction: “warning” for a risk to people, “caution” for a risk to things. Start with the command or the condition. Then give the risk. (7.1 to 7.3) Put it before the step. (ours) If the project uses “warning” for the loss of data too, follow the project. (ours)
+16. Name the level of a safety instruction: “warning” for a risk to people, “caution” for a risk to things. Say what to do or when it applies. Then say what can go wrong. (7.1 to 7.3) Put it before the step. (ours) If the project uses “warning” for the loss of data too, follow the project. (ours)
 17. Give each action its own step, in the order of the work. A step can hold more than one sentence when actions happen together or a result comes at once. Use a vertical list for a complex text. (5.2, 4.3)
 
 ### How to count words

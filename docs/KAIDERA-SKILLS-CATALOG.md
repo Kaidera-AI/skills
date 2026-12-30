@@ -791,7 +791,7 @@ first. The deployment runbooks and patterns of the earlier platform are filed un
 Writing and documentation guidance. Reference-only unless a manifest says otherwise.
 ### `clear-english`
 
-<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"clear-english","path":"skills/documentation/clear-english.SKILL.md","posture":"reference-only","review_fingerprint":"231a9dc3dbdaf4c051356af0803640d1642bc05670803a6e95078f2f6ce21701","risk_level":"low","trust_tier":"unvetted","version":"1.1.0"} -->
+<!-- kaidera-skill-catalog-entry {"capabilities_required":[],"category":"documentation","legacy":false,"name":"clear-english","path":"skills/documentation/clear-english.SKILL.md","posture":"reference-only","review_fingerprint":"082d998eacf2b678c98a8ac919a89765ce43ade140babf851911df0e0affa7a7","risk_level":"low","trust_tier":"unvetted","version":"1.1.0"} -->
 
 - **Manifest:** [clear-english.SKILL.md](../skills/documentation/clear-english.SKILL.md)
 - **Function:** Rules and text types for technical English: orders, questions, handovers, reports, decisions, warnings, steps, product messages and release notes.
